@@ -127,7 +127,7 @@ So back to the score retrieving code:
         AN_Logger.Log("------------------------------------------------");
     }
 ```
-As you may notice the **AN_Leaderboard** object contains **IconImageUri** property**.** The URL will be formatted similarly to the example below:
+As you may notice the **AN_Leaderboard** object contains **IconImageUri** property. The URL will be formatted similarly to the example below:
 
     content://com.google.android.gms.games.background/images/b4d1b8fd/2956
 

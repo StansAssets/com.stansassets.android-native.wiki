@@ -129,7 +129,7 @@ If instead of using the default Google Play UI, you would like to build your own
         AN_Logger.Log("------------------------------------------------");
     }
 ```
-As you may notice the **AN_SnapshotMetadata** object contains **CoverImageUri** property**.** The URL will be formatted similarly to the example below:
+As you may notice the **AN_SnapshotMetadata** object contains **CoverImageUri** property. The URL will be formatted similarly to the example below:
 
     content://com.google.android.gms.games.background/images/b4d1b8fd/2956
 

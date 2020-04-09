@@ -37,7 +37,7 @@ For example, the [`READ_EXTERNAL_STORAGE`](/redirect?url=https%3A%2F%2Fdeveloper
 
 So I tried to use [Runtime Permissions](https://unionassets.com/android-native-pro/runtime-permissions-687) API to request permission before using it. No luck as well. API was telling me that I do not have this permission, but when I tried to start and approval dialog, there was no dialog box shown by a system.
 
-After a little bit more investigation, I found that I only have this issue when Unity build set to **Gradle**, If I build with **Internal**, there is no issue like this, and I my output from **aapt**looks like this:
+After a little bit more investigation, I found that I only have this issue when Unity build set to **Gradle**, If I build with **Internal**, there is no issue like this, and I my output from **aapt** looks like this:
 ```csharp
     uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE'
     uses-permission: name='android.permission.READ_EXTERNAL_STORAGE'

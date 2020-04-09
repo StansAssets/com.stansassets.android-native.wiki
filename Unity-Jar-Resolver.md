@@ -4,9 +4,9 @@ Many Unity plugins have dependencies upon Android specific libraries, iOS CocoaP
 *   The process of resolving conflicting dependencies on platform-specific libraries is pushed to the developer attempting to use a Unity plugin. The developer trying to use your plugin is very likely to give up when faced with Android or iOS-specific build errors.
 *   The process of resolving conflicting Unity plugins (due to shared Unity plugin components) is pushed to the developer attempting to use your Unity plugin. In an effort to resolve conflicts, the developer will very likely attempt to resolve problems by deleting random files in your plugin, report bugs when that doesn't work and finally give up.
 
-The Play Services Resolver plugin (the name comes from its origin of just handling [Google Play Services](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fandroid%2Fguides%2Foverview) dependencies on Android) provides solutions for each of these problems.
+The Play Services Resolver plugin (the name comes from its origin of just handling [Google Play Services](https://developers.google.com/android/guides/overview) dependencies on Android) provides solutions for each of these problems.
 
-Get the latest **[unity-jar-resolver](/redirect?url=https%3A%2F%2Fgithub.com%2Fgooglesamples%2Funity-jar-resolver) [here](/redirect?url=https%3A%2F%2Fgithub.com%2Fgooglesamples%2Funity-jar-resolver).**
+Get the latest **[unity-jar-resolver here](https://github.com/googlesamples/unity-jar-resolver).**
 
 ### Using With Android Native
 
@@ -56,7 +56,7 @@ Analyze **Assets/Plugins/Android** folder content.
 
 The folder will contain *.aar files and it also may contain lib project - I personally do not recommend to keep lib project under that folder since it creates confusion. But you can't always control the way external plugins are placing the resources.
 
-To give you an idea, here is how the [lib project](/redirect?url=https%3A%2F%2Fdocs.unity3d.com%2FManual%2FAndroidAARPlugins.html) would look like
+To give you an idea, here is how the [lib project](https://docs.unity3d.com/Manual/AndroidAARPlugins.html) would look like
 
 ![UnityJarResolver3](https://user-images.githubusercontent.com/63166821/78915489-acbc6e00-7a94-11ea-80b6-f7d5edd4f34a.jpg)
 

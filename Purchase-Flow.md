@@ -10,7 +10,7 @@ To start a purchase request from your app, call the **AN_Billing.Purchase** meth
     paramsBuilder.SetSkuDetails(sku);
     m_BillingClient.LaunchBillingFlow(paramsBuilder.Build());
 ```
-    To get the result of the purchasing your class should implement interface AN_iPurchasesUpdatedListener to work with onPurchasesUpdated:
+To get the result of the purchasing your class should implement interface AN_iPurchasesUpdatedListener to work with onPurchasesUpdated:
 ```csharp
     public void onPurchasesUpdated(SA_iResult billingResult, List<AN_Purchase> purchases)   {
         if(billingResult.IsSucceeded)  {
@@ -45,7 +45,7 @@ After use has successfully purchased the product, it will stay inside the user i
     paramsBuilder.SetPurchaseToken(productPurchasedInfo.PurchaseToken);                        
     m_BillingClient.ConsumeAsync(paramsBuilder.Build(), this);
 ```
-    To get the result of the consuming your class should implement interface AN_iConsumeResponseListener to work with OnConsumeResponse:
+To get the result of the consuming your class should implement interface AN_iConsumeResponseListener to work with OnConsumeResponse:
 ```csharp
     public void OnConsumeResponse(SA_iResult billingResult, string purchaseToken){
         if (billingResult.IsSucceeded) {

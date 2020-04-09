@@ -1,4 +1,4 @@
-When you [configure Google Sign-In](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fidentity%2Fsign-in%2Fandroid%2Fsign-in%23configure_google_sign-in_and_the_googleapiclient_object), build the **`AN_GoogleSignInOptions`object** with the **`RequestServerAuthCode` **method and specify the scopes that your app's backend needs to access with the **RrequestScopes** method.
+When you [configure Google Sign-In](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fidentity%2Fsign-in%2Fandroid%2Fsign-in%23configure_google_sign-in_and_the_googleapiclient_object), build the **`AN_GoogleSignInOptions`object** with the **`RequestServerAuthCode`** method and specify the scopes that your app's backend needs to access with the **RrequestScopes** method.
 
 Pass your [server's client ID](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fidentity%2Fsign-in%2Fandroid%2Fstart-integrating%23get_your_backend_servers_oauth_20_client_id) to the **`RequestServerAuthCode`** method.
 ```csharp

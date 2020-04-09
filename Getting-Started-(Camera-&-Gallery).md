@@ -4,4 +4,4 @@ The following API allows you to get or take picture and videos from user device 
 
 After that, you are good to go. Check out other articles in this chapter to learn how can you use the gallery API.
 
-Please note that activating Camera & Gallery service will require `**READ_EXTERNAL_STORAGE**` and `**WRITE_EXTERNAL_STORAGE**` permissions.
+Please note that activating Camera & Gallery service will require **`READ_EXTERNAL_STORAGE`** and **`WRITE_EXTERNAL_STORAGE`** permissions.

@@ -9,7 +9,7 @@ Wich looks like I do not have proper permission to work with the external storag
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 ```
-But since AndroidManifests are merged when you''re making an apk build, I was wondering if my permissions are 100% there. So I used an **aapt**to find out if I have permissions set in my apk.
+But since AndroidManifests are merged when you''re making an apk build, I was wondering if my permissions are 100% there. So I used an **aapt** to find out if I have permissions set in my apk.
 
 The **aapt** tool can be found inside android SDK build tools. In my case, it was located under
 

@@ -1,6 +1,6 @@
 When plugin needs to have a valid URI for an image, it can be saved using the Internal or External storage. In case saving attempt is failed, an alternative option will be used. You can define if Internal or External storage should be a preferred option.
 
-In most cases, you would need to have a valid image URL when you are suing [Camer](https://unionassets.com/android-native-pro/manual#camera-gallery) <span>or</span> [Sharing](https://unionassets.com/android-native-pro/manual#social) API.
+In most cases, you would need to have a valid image URL when you are suing Camer or Sharing API.
 
 ## Internal storage
 
@@ -8,13 +8,13 @@ By default, files saved to the internal storage are private to your app, and oth
 
 When the user uninstalls your app, the files saved on the internal storage are removed. Because of this behavior, you should not use internal storage to save anything the user expects to persist independenly of your app. For example, if your app allows users to capture photos, the user would expect that they can access those photos even after they uninstall your app. So you should instead save those types of files to the public external storage.
 
-To learn more, read how to [save a file on internal storage](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Ftraining%2Fdata-storage%2Ffiles.html%23WriteInternalStorage).
+To learn more, read how to [save a file on internal storage](https://developer.android.com/training/data-storage/files.html#WriteInternalStorage).
 
 ### Internal cache files
 
 If you'd like to keep some data temporarily, rather than store it persistently, you should use the special cache directory to save the data. Each app has a private cache directory specifically for these kinds of files. When the device is low on internal storage space, Android may delete these cache files to recover space. However, you should not rely on the system to clean up these files for you. You should always maintain the cache files yourself and stay within a reasonable limit of space consumed, such as 1MB. When the user uninstalls your app, these files are removed.
 
-For more information, see how to [write a cache file](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Ftraining%2Fdata-storage%2Ffiles.html%23WriteCacheFileInternal).
+For more information, see how to [write a cache file](https://developer.android.com/training/data-storage/files.html#WriteCacheFileInternal).
 
 ### Force Internal
 
@@ -33,4 +33,4 @@ Most often, you should use external storage for user data that should be accessi
 
 You can also save files to the external storage in an app-specific directory that the system deletes when the user uninstalls your app. This might be a useful alternative to internal storage if you need more space, but the files here aren't guaranteed to be accessible because the user might remove the storage SD card. And the files are still world readable; they're just saved to a location that's not shared with other apps.
 
-For more information, read how to [save a file on external storage](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Ftraining%2Fdata-storage%2Ffiles.html%23WriteExternalStorage).
+For more information, read how to [save a file on external storage](https://developer.android.com/training/data-storage/files.html#WriteExternalStorage).

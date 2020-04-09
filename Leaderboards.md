@@ -6,7 +6,7 @@ To start using the leaderboards API, your game must first obtain a **AN_Leaderbo
 
 ## Updating the player's score
 
-When the player's score changes (for example, when the player finishes the game), your game can update their score on the leaderboard by calling **AN_LeaderboardsClie****nt** **.****SubmitScore()**, and passing in the leaderboard ID and the raw score value. The following code snippet shows how your app can update the player’s score:
+When the player's score changes (for example, when the player finishes the game), your game can update their score on the leaderboard by calling **AN_LeaderboardsClient.SubmitScore()**, and passing in the leaderboard ID and the raw score value. The following code snippet shows how your app can update the player’s score:
 ```csharp
     using SA.Android.GMS.Games;
     ...

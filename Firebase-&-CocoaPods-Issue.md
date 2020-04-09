@@ -17,16 +17,15 @@ pod install output:
     None of your spec sources contain a spec satisfying the dependency: `Firebase/Analytics (= 5.9.0)`.
 ```
 #### Solution
-```csharp
-_Firebase/Editor/MessagingDependencies.xml_
 
+_Firebase/Editor/MessagingDependencies.xml_
+```csharp
     <iosPod name="Firebase/Messaging"  version = 5.9.0 
 ```
 to
 ```csharp
     <iosPod name="Firebase/Messaging"  version = 5.1.0 
-
+```
 same in **Firebase/Editor/AppDependencies.xml** with name=**"Firebase/Core"**
 
 and same in **Firebase/Editor/analyticsDependencies.xml**
-```

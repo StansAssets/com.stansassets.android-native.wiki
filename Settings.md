@@ -16,6 +16,6 @@ WTF Logging. On some Android devices, Log.d or Log.e methods will not print anyt
 
 The plugin manifest is located under _Assets/Plugins/StansAssets/NativePlugins/AndroidNativePro/Android/Core/an_library.bundle/AndroidManifest.xml_
 
-**Unity Jar Resolver.** The Android Resolver plugin will download and integrate Android library dependencies and handle any conflicts between plugins that share the same dependencies. The Resolver is an additional third-paty plugin. You need to download, install and configure it Before Android Native will able to rely on this plugin and disable internal libraries. [More about Jar Resolver.](https://unionassets.com/android-native-pro/unity-jar-resolver-669)
+**Unity Jar Resolver.** The Android Resolver plugin will download and integrate Android library dependencies and handle any conflicts between plugins that share the same dependencies. The Resolver is an additional third-paty plugin. You need to download, install and configure it Before Android Native will able to rely on this plugin and disable internal libraries. [More about Jar Resolver.](https://github.com/StansAssets/com.stansassets.android-native/wiki/Unity-Jar-Resolver)
 
 ![Settings3](https://user-images.githubusercontent.com/63166821/78915723-091f8d80-7a95-11ea-8635-db8d47e1f6a9.jpg)

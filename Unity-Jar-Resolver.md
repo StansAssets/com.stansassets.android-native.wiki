@@ -66,7 +66,7 @@ Try to remove everything from that folder except things that aren't just simple 
 
 ![UnityJarResolver4](https://user-images.githubusercontent.com/63166821/78915487-ab8b4100-7a94-11ea-984c-f4ae8cbcea3a.gif)
 
-If that will not help, try to locate duplicates in your project. **For example**, If you already have **aar**lib inside that folder with name: **com.android.support.support-v4-27.1.1**
+If that will not help, try to locate duplicates in your project. **For example**, If you already have **aar** lib inside that folder with name: **com.android.support.support-v4-27.1.1**
 
 Make sure that there is no other Android support **aar**, **jar** or **library** it not necessarily will be named the same way, could be something like **com.android.support.support-v4, support-v4, android_support_v4,** etc.
 

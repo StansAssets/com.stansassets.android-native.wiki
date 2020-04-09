@@ -123,7 +123,7 @@ If instead of using the default Google Play UI, you would like to build your own
         INCREMENTAL = 1,
     }
 ```
-As you may notice the **AN_Achievement** object contains **UnlockedImageUri** property**.** The URL will be formatted similarly to the example below:
+As you may notice the **AN_Achievement** object contains **UnlockedImageUri** property. The URL will be formatted similarly to the example below:
 
     content://com.google.android.gms.games.background/images/b4d1b8fd/2956
 

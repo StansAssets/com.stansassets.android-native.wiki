@@ -7,9 +7,9 @@ he SDK logs two primary types of information:
 
 ### Before you begin
 
-Before you can use the [Google Analytics for Firebase](/redirect?url=https%3A%2F%2Ffirebase.google.com%2Fdocs%2Freference%2Funity%2Fclass%2Ffirebase%2Fanalytics%2Ffirebase-analytics), you will need to create a Firebase project, and add the Firebase Unity SDK packages to your Unity project. To use the API, you must first [configure your game](https://unionassets.com/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fgames%2Fservices%2Fconsole%2Fenabling) [](https://unionassets.com/redirect?url=https%3A%2F%2Ffirebase.google.com%2Fdocs%2Fcloud-messaging%2Funity%2Fclient%23set_up_your_app_in_the) in the Firebase console. Import [Firebase Unity SDK](https://unionassets.com/redirect?url=https%3A%2F%2Ffirebase.google.com%2Fdocs%2Fcloud-messaging%2Funity%2Fclient%23add_the_firebase_unity_sdk_to_your_app) to your project. You only need **FirebaseAnalytics.package.** from the Firebase SDK.
+Before you can use the [Google Analytics for Firebase](https://firebase.google.com/docs/reference/unity/class/firebase/analytics/firebase-analytics), you will need to create a Firebase project, and add the Firebase Unity SDK packages to your Unity project. To use the API, you must first [configure your game](https://developers.google.com/games/services/console/enabling) [](https://firebase.google.com/docs/cloud-messaging/unity/client#set_up_your_app_in_the) in the Firebase console. Import [Firebase Unity SDK](https://firebase.google.com/docs/cloud-messaging/unity/client#add_the_firebase_unity_sdk_to_your_app) to your project. You only need **FirebaseAnalytics.package.** from the Firebase SDK.
 
-Also, check out [Google guide](/redirect?url=https%3A%2F%2Ffirebase.google.com%2Fdocs%2Fanalytics%2Funity%2Fstart) of how to set up **FirebaseAnalytics.package.**
+Also, check out [Google guide](https://firebase.google.com/docs/analytics/unity/start) of how to set up **FirebaseAnalytics.package.**
 
 ### API References
 

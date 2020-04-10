@@ -1,4 +1,4 @@
-The article will describe camera related API available with the plugin. Make sure that camera service is enabled inside the [Plugin Editor UI](https://unionassets.com/android-native-pro/how-to-use-android-native-pro-666#plugin-editor-ui).
+The article will describe camera related API available with the plugin. Make sure that camera service is enabled inside the [Plugin Editor UI](https://github.com/StansAssets/com.stansassets.android-native/wiki/How-to-use-Android-Native-Pro#plugin-editor-ui).
 
 ### Camera Image Capture
 
@@ -70,7 +70,7 @@ You may use the same approach for the video capturing
 ```
 ### Clean Up Resources
 
-There is one more thing you should know. Since the native part is transferring only scale thumbnails of captured media (scaled according to the **maxSize** property value). You may what to have an access to the actually captured media (image or video), that's why we have a Path property inside the **AN_Media** object. When you no longer need a saved media, you can simply delete it using the DeleteCapturedMedia method.
+There is one more thing you should know. Since the native part is transferring only scale thumbnails of captured media (scaled according to the **maxSize** property value). You may what to have an access to the actually captured media (image or video), that's why we have a Path property inside the [**AN_Media**](https://api.stansassets.com/android-native/SA.Android.Gallery.AN_Media.html) object. When you no longer need a saved media, you can simply delete it using the DeleteCapturedMedia method.
 ```csharp
     using SA.Android.Camera;
     ...

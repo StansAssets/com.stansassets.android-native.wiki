@@ -1,4 +1,4 @@
-This guide show's how to make a common Rate Us Dialog with the [Native Dialogs API.](https://unionassets.com/android-native-pro/popups-preloaders-685)
+This guide show's how to make a common Rate Us Dialog with the [Native Dialogs API.](https://github.com/StansAssets/com.stansassets.android-native/wiki/Popups-&-Preloaders)
 
 In the example below we not only will create a dialog with 3 buttons bit also set up a listener to redirect a user to the marked to allow him to rate our app.
 

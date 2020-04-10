@@ -1,12 +1,12 @@
 This guide shows you how to use leaderboards APIs in an Android application to create visual leaderboards, record a player's score, and compare the score against the player's score from previous game sessions.
 
-If you haven't already done so, you might find it helpful to review the [leaderboards game concepts](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fgames%2Fservices%2Fcommon%2Fconcepts%2Fleaderboards).
+If you haven't already done so, you might find it helpful to review the [leaderboards game concepts](https://developers.google.com/games/services/common/concepts/leaderboards).
 
-To start using the leaderboards API, your game must first obtain a **AN_LeaderboardsClient** object. You can do this by calling the **AN_Games.GetLeadeboardsClient()** method.
+To start using the leaderboards API, your game must first obtain a [**AN_LeaderboardsClient**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_LeaderboardsClient.html) object. You can do this by calling the [**AN_Games.GetLeadeboardsClient()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Games.html#SA_Android_GMS_Games_AN_Games_GetLeaderboardsClient) method.
 
 ## Updating the player's score
 
-When the player's score changes (for example, when the player finishes the game), your game can update their score on the leaderboard by calling **AN_LeaderboardsClient.SubmitScore()**, and passing in the leaderboard ID and the raw score value. The following code snippet shows how your app can update the player’s score:
+When the player's score changes (for example, when the player finishes the game), your game can update their score on the leaderboard by calling [**AN_LeaderboardsClient.SubmitScore()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_LeaderboardsClient.html#SA_Android_GMS_Games_AN_LeaderboardsClient_SubmitScore_System_String_System_Int64_System_String_), and passing in the leaderboard ID and the raw score value. The following code snippet shows how your app can update the player’s score:
 ```csharp
     using SA.Android.GMS.Games;
     ...
@@ -15,7 +15,7 @@ When the player's score changes (for example, when the player finishes the game)
     var leaderboards = AN_Games.GetLeaderboardsClient();
     leaderboards.SubmitScore(leaderboardsId, 250);
 ```
-You may also use the **SubmitScoreImmediate** method. This form of the API will attempt to submit the score to the server immediately within the callback, returning a **AN_ScoreSubmissionData** on success with information about the submission. See the snippet below:  
+You may also use the [**SubmitScoreImmediate**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_LeaderboardsClient.html#SA_Android_GMS_Games_AN_LeaderboardsClient_SubmitScoreImmediate_System_String_System_Int64_System_String_Action_AN_LinkedObjectResult_SA_Android_GMS_Games_AN_ScoreSubmissionData___) method. This form of the API will attempt to submit the score to the server immediately within the callback, returning a [**AN_ScoreSubmissionData**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_ScoreSubmissionData.html) on success with information about the submission. See the snippet below:  
 ```csharp
     using SA.Android.GMS.Games;
     ...
@@ -47,7 +47,7 @@ You may also use the **SubmitScoreImmediate** method. This form of the API will 
 ```
 ## Displaying a leaderboard
 
-To display leaderboard, call **AN_LeaderboardsClient.GetLeaderboardIntent()** to get an Intent to create the default leaderboard user interface. Your game can then bring up the UI by calling StartActivityForResult. The following code snippet shows how your app can display the default leaderboards user interface.
+To display leaderboard, call [**AN_LeaderboardsClient.GetLeaderboardIntent()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_LeaderboardsClient.html#SA_Android_GMS_Games_AN_LeaderboardsClient_GetLeaderboardIntent_System_String_Action_SA_Android_GMS_Games_AN_IntentResult__) to get an Intent to create the default leaderboard user interface. Your game can then bring up the UI by calling [StartActivityForResult](https://api.stansassets.com/android-native/SA.Android.App.AN_Activity.html#SA_Android_App_AN_Activity_StartActivityForResult_AN_Intent_Action_SA_Android_App_AN_ActivityResult__). The following code snippet shows how your app can display the default leaderboards user interface.
 ```csharp
     using SA.Android.App;
     using SA.Android.GMS.Games;
@@ -127,13 +127,13 @@ So back to the score retrieving code:
         AN_Logger.Log("------------------------------------------------");
     }
 ```
-As you may notice the **AN_Leaderboard** object contains **IconImageUri** property. The URL will be formatted similarly to the example below:
+As you may notice the [**AN_Leaderboard**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Leaderboard.html) object contains [**IconImageUri**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Leaderboard.html#SA_Android_GMS_Games_AN_Leaderboard_IconImageUri) property. The URL will be formatted similarly to the example below:
 
     content://com.google.android.gms.games.background/images/b4d1b8fd/2956
 
-This means you can't use [UnityWebRequest](/redirect?url=https%3A%2F%2Fdocs.unity3d.com%2FScriptReference%2FNetworking.UnityWebRequest.html) to download the image using this URL. Since google play stores all the images locally. In order to obtain an image that you can use in your game, you need to use [Image Manager](https://unionassets.com/android-native-pro/image-manager-818#load-an-image-by-url).
+This means you can't use [UnityWebRequest](https://docs.unity3d.com/ScriptReference/Networking.UnityWebRequest.html) to download the image using this URL. Since google play stores all the images locally. In order to obtain an image that you can use in your game, you need to use [Image Manager](https://github.com/StansAssets/com.stansassets.android-native/wiki/Image-Manager#load-an-image-by-url).
 
-Once you able to build your own leaderboards UI. You may also want to load leaderboards scores content in order to display it inside your game. And you able to do it with the following methods of **AN_LeaderboardsClient** object:
+Once you able to build your own leaderboards UI. You may also want to load leaderboards scores content in order to display it inside your game. And you able to do it with the following methods of [**AN_LeaderboardsClient**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_LeaderboardsClient.html) object:
 ```csharp
     void LoadPlayerCenteredScores(string leaderboardId, int maxResults, Action<AN_LinkedObjectResult<AN_LeaderboardScores>> callback);
     void LoadPlayerCenteredScores(string leaderboardId, AN_Leaderboard.TimeSpan span, AN_Leaderboard.Collection leaderboardCollection, int maxResults, bool forceReload, Action<AN_LinkedObjectResult<AN_LeaderboardScores>> callback);
@@ -143,7 +143,7 @@ Once you able to build your own leaderboards UI. You may also want to load leade
 
     void LoadMoreScores(AN_LeaderboardScoreBuffer buffer, int maxResults, AN_PageDirection pageDirection, Action<AN_LinkedObjectResult<AN_LeaderboardScores>> callback);
 ```
-Let's, for example, use the **LoadTopScores** method to load top leaderboards scores:
+Let's, for example, use the [**LoadTopScores**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_LeaderboardsClient.html#SA_Android_GMS_Games_AN_LeaderboardsClient_LoadTopScores_System_String_SA_Android_GMS_Games_AN_Leaderboard_TimeSpan_SA_Android_GMS_Games_AN_Leaderboard_Collection_System_Int32_System_Boolean_Action_AN_LinkedObjectResult_SA_Android_GMS_Games_AN_LeaderboardScores___) method to load top leaderboards scores:
 ```csharp
     using SA.Android.GMS.Games;
     ...

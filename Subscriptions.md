@@ -52,4 +52,4 @@ If you query for a subscription after the subscription was successfully renewed 
 "paymentState": 1 # Payment received  
 }
 ```
-If you query the subscription after the grace period has lapsed, you will either find the subscription is on hold (if you enable Account Hold in the Google Play Console) or is cancelled (if you don't enable Account Hold in the Google Play Console). For sample JSON responses for `SUBSCRIPTION_ON_HOLD` and `SUBSCRIPTION_CANCELLED`, refer to the[Account Hold - `SUBSCRIPTION_ON_HOLD`](https://developer.android.com/google/play/billing/billing_subscriptions#on_hold) section.
+If you query the subscription after the grace period has lapsed, you will either find the subscription is on hold (if you enable Account Hold in the Google Play Console) or is cancelled (if you don't enable Account Hold in the Google Play Console). For sample JSON responses for `SUBSCRIPTION_ON_HOLD` and `SUBSCRIPTION_CANCELLED`, refer to the [Account Hold - `SUBSCRIPTION_ON_HOLD`](https://developer.android.com/google/play/billing/billing_subscriptions#on_hold) section.

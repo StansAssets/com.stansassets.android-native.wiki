@@ -29,7 +29,7 @@ To create a sign-in client, follow these steps:
 *   Create a sign-in client via the [**AN_GoogleSignInOptions**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInOptions.html) object. In the [**AN_GoogleSignInOptions.Builder**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInOptions.Builder.html) to configure your sign-in, you must specify [**AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInOptions.html#SA_Android_GMS_Auth_AN_GoogleSignInOptions_DEFAULT_GAMES_SIGN_IN).
 *   Call the [**AN_GoogleSignIn.GetClient()**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignIn.html#SA_Android_GMS_Auth_AN_GoogleSignIn_GetClient_SA_Android_GMS_Auth_AN_GoogleSignInOptions_) method and pass in options you previously configured. If the call is successful, Google Sign-In API returns an instance of [**AN_GoogleSignInClient.**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInClient.html)
 
-To determine if a player has already signed-in, you can call the **AN_GoogleSignIn.getLastSignedInAccount()** method and check if it returns **null**.
+To determine if a player has already signed-in, you can call the [**AN_GoogleSignIn.getLastSignedInAccount()**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignIn.html#SA_Android_GMS_Auth_AN_GoogleSignIn_GetLastSignedInAccount) method and check if it returns **null**.
 ```csharp
     using SA.Android.GMS.Auth;
     ...
@@ -40,11 +40,11 @@ To determine if a player has already signed-in, you can call the **AN_GoogleSign
 ```
 ### Performing silent sign-in
 
-You can call **SilentSignIn()** to retrieve the currently signed-in player’s account, and try to sign players in without displaying a user interface if they have successfully signed in to your app on a different device.
+You can call [**SilentSignIn()**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInClient.html#SA_Android_GMS_Auth_AN_GoogleSignInClient_SilentSignIn_Action_SA_Android_GMS_Auth_AN_GoogleSignInResult__) to retrieve the currently signed-in player’s account, and try to sign players in without displaying a user interface if they have successfully signed in to your app on a different device.
 
-If the silent sign-in attempt fails, you can optionally send the sign-in intent to display a sign-in user interface, as described in [Performing interactive sign-in](https://unionassets.com/android-native-pro/android-games-sing-in-679#performing_interactive_sign-in).
+If the silent sign-in attempt fails, you can optionally send the sign-in intent to display a sign-in user interface, as described in [Performing interactive sign-in](https://github.com/StansAssets/com.stansassets.android-native/wiki/Android-Games-Sing-in#performing-interactive-sign-in).
 
-Since the state of the signed-in player can change when the activity is not in the foreground, Google recommends calling **SilentSignIn()** after the game is resumed. For **Unity** the best place to perform a silent sign in is [when your game is unpaused](/redirect?url=https%3A%2F%2Fdocs.unity3d.com%2FScriptReference%2FMonoBehaviour.OnApplicationPause.html).
+Since the state of the signed-in player can change when the activity is not in the foreground, Google recommends calling [**SilentSignIn()**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInClient.html#SA_Android_GMS_Auth_AN_GoogleSignInClient_SilentSignIn_Action_SA_Android_GMS_Auth_AN_GoogleSignInResult__) after the game is resumed. For **Unity** the best place to perform a silent sign in is [when your game is unpaused](https://docs.unity3d.com/ScriptReference/MonoBehaviour.OnApplicationPause.html).
 
 The following code snippet shows how your app can perform silent sign-in:
 ```csharp
@@ -70,7 +70,7 @@ The following code snippet shows how your app can perform silent sign-in:
         }
     });
 ```
-If the silent sign-in attempt fails, you can analyze the **signInResult.Error.Message** and **signInResult.Error.Code** fields. From example A status code of **AN_CommonStatusCodes.SIGN_IN_REQUIRED** indicates that the player needs to take explicit action to sign-in. In this case, your app should launch an interactive sign-in flow as described in the next section.
+If the silent sign-in attempt fails, you can analyze the **signInResult.Error.Message** and **signInResult.Error.Code** fields. From example A status code of [**AN_CommonStatusCodes.SIGN_IN_REQUIRED**](https://api.stansassets.com/android-native/SA.Android.GMS.Common.AN_CommonStatusCodes.html#fields) indicates that the player needs to take explicit action to sign-in. In this case, your app should launch an interactive sign-in flow as described in the next section.
 
 ### Performing interactive sign-in
 

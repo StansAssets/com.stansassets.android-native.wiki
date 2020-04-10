@@ -8,7 +8,7 @@ Any application that you publish through Google Play can use the Google Play Lic
 
 Before you can use the API, you need to enable the licensing API under the Android Native Vending service.
 
-**Note:** The Google Play Licensing service is primarily intended for paid applications that wish to verify that the current user did in fact pay for the application on Google Play. However, any application (including free apps) may use the licensing service to initiate the download of an APK expansion file. In which case, the request that your application sends to the licensing service is not to check whether the user paid for the app, but to request the URL of the expansion files. For information about downloading expansion files for your application, read the guide to [APK Expansion Files](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Fgoogle%2Fplay%2Fexpansion-files.html).
+**Note:** The Google Play Licensing service is primarily intended for paid applications that wish to verify that the current user did in fact pay for the application on Google Play. However, any application (including free apps) may use the licensing service to initiate the download of an APK expansion file. In which case, the request that your application sends to the licensing service is not to check whether the user paid for the app, but to request the URL of the expansion files. For information about downloading expansion files for your application, read the guide to [APK Expansion Files](https://developer.android.com/google/play/expansion-files.html).
 
 ## Adding Licensing to Your App
 
@@ -39,4 +39,4 @@ The code sample below demonstrates how to get app lincesing policy for a current
         }
     });
 ```
-You may learn more about App Licensing [here](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Fgoogle%2Fplay%2Flicensing%2Fadding-licensing).
+You may learn more about App Licensing [here](https://developer.android.com/google/play/licensing/adding-licensing).

@@ -1,4 +1,4 @@
-The google play **AN_ImageManager** class is used to load images from the network and handles local caching for you.
+The google play [**AN_ImageManager**](https://api.stansassets.com/android-native/SA.Android.GMS.Common.Images.AN_ImageManager.html) class is used to load images from the network and handles local caching for you.
 
 ### Load an Image by URL
 

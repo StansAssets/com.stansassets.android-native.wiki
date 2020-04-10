@@ -1,4 +1,4 @@
-You can allow users to sed pre-defined e-mails with device mail app using the **AN_EmailComposer.** See the example below. For this example, we will be taking the app screen screenshots using **SA_ScreenUtil.TakeScreenshot** method. However, you can use any image or images you like. The only limitation, this image has to be [readable](/redirect?url=https%3A%2F%2Fdocs.unity3d.com%2FScriptReference%2FTextureImporter-isReadable.html).
+You can allow users to sed pre-defined e-mails with device mail app using the [**AN_EmailComposer.**](https://api.stansassets.com/android-native/SA.Android.Social.AN_EmailComposer.html) See the example below. For this example, we will be taking the app screen screenshots using **SA_ScreenUtil.TakeScreenshot** method. However, you can use any image or images you like. The only limitation, this image has to be [readable](https://docs.unity3d.com/ScriptReference/TextureImporter-isReadable.html).
 ```csharp
     using SA.Android.Social;
     ...

@@ -1,4 +1,4 @@
-I was working on some improvements for [Gallery](https://unionassets.com/android-native-pro/save-to-gallery-697) [API](https://unionassets.com/android-native-pro/save-to-gallery-697), and after minor changes, whole [Camera](https://unionassets.com/android-native-pro/capture-image-from-camera-699) & [Gallery](https://unionassets.com/android-native-pro/save-to-gallery-697) API just stopped working.
+I was working on some improvements for [Gallery API](https://github.com/StansAssets/com.stansassets.android-native/wiki/Save-to-Gallery), and after minor changes, whole [Camera](https://github.com/StansAssets/com.stansassets.android-native/wiki/Camera-API) & [Gallery](https://github.com/StansAssets/com.stansassets.android-native/wiki/Save-to-Gallery) API just stopped working.
 
 The reason I was getting from the log was:
 ```csharp
@@ -29,11 +29,11 @@ So maxSdkVersion means, that this permission will only be requested with platfor
 After a bit more googling I found some contradictory statement's..
 
 *   After API level 18 WRITE_EXTERNAL_STORAGE & READ_EXTERNAL_STORAGE are granted automatically. - Well, make sense then why **maxSdkVersion** set to, but why do I have **Permission denied** then.
-*   Starting from Android 6.0 - API level 23 all you may aks user approval before using Dangerous permissions and WRITE_EXTERNAL_STORAGE & READ_EXTERNAL_STORAGE are part of STORAGE permission Group - Well' that's true. Here is an [Android Documentation link](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Fguide%2Ftopics%2Fpermissions%2Foverview). But statement was no matter what you need to request the permissions explicitly (haven't found verification for that statment)
+*   Starting from Android 6.0 - API level 23 all you may aks user approval before using Dangerous permissions and WRITE_EXTERNAL_STORAGE & READ_EXTERNAL_STORAGE are part of STORAGE permission Group - Well' that's true. Here is an [Android Documentation link](https://developer.android.com/guide/topics/permissions/overview). But statement was no matter what you need to request the permissions explicitly (haven't found verification for that statment)
 
 But here is few more lines from Android Documentation, same article link as above:
 
-For example, the [`READ_EXTERNAL_STORAGE`](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Freference%2Fandroid%2FManifest.permission.html%23READ_EXTERNAL_STORAGE) permission is enforced beginning with API level 19 to restrict access to the shared storage space. If your [`targetSdkVersion`](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Fguide%2Ftopics%2Fmanifest%2Fuses-sdk-element.html%23target) is 18 or lower, this permission is added to your app on newer versions of Android.
+For example, the [`READ_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission.html#READ_EXTERNAL_STORAGE) permission is enforced beginning with API level 19 to restrict access to the shared storage space. If your [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.html#target) is 18 or lower, this permission is added to your app on newer versions of Android.
 
 So I tried to use [Runtime Permissions](https://unionassets.com/android-native-pro/runtime-permissions-687) API to request permission before using it. No luck as well. API was telling me that I do not have this permission, but when I tried to start and approval dialog, there was no dialog box shown by a system.
 

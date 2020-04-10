@@ -1,16 +1,16 @@
-Android Sign In can be tricky, since there are a lot of different settings inside Google Play console & Google API console you need to properly set and then sing your app with correspondent keys in order things to work. In case you will not find proper answers for your issue here, I would recommend to check out the [Troubleshooting Issues in Your Android Game](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fgames%2Fservices%2Fandroid%2Ftroubleshooting) Google article.
+Android Sign In can be tricky, since there are a lot of different settings inside Google Play console & Google API console you need to properly set and then sing your app with correspondent keys in order things to work. In case you will not find proper answers for your issue here, I would recommend to check out the [Troubleshooting Issues in Your Android Game](https://developers.google.com/games/services/android/troubleshooting) Google article.
 
 So let's talk about common issues and ways to resolve it.
 
-If sign-in is failed, it will give you the fail code, you can find code decision inside [Common Status Codes](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fandroid%2Freference%2Fcom%2Fgoogle%2Fandroid%2Fgms%2Fcommon%2Fapi%2FCommonStatusCodes) doc. Let's talk about how to resolve some of those.
+If sign-in is failed, it will give you the fail code, you can find code decision inside [Common Status Codes](https://developers.google.com/android/reference/com/google/android/gms/common/api/CommonStatusCodes) doc. Let's talk about how to resolve some of those.
 
-[SIGN_IN_REQUIRED](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fandroid%2Freference%2Fcom%2Fgoogle%2Fandroid%2Fgms%2Fcommon%2Fapi%2FCommonStatusCodes.html%23SIGN_IN_REQUIRED) 4
+[SIGN_IN_REQUIRED](https://developers.google.com/android/reference/com/google/android/gms/common/api/CommonStatusCodes.html#SIGN_IN_REQUIRED) 4
 
-[ERROR](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fandroid%2Freference%2Fcom%2Fgoogle%2Fandroid%2Fgms%2Fcommon%2Fapi%2FCommonStatusCodes.html%23ERROR) 13
+[ERROR](https://developers.google.com/android/reference/com/google/android/gms/common/api/CommonStatusCodes.html#ERROR) 13
 
 Most likely, you are signing your application with the wrong key.
 
-First, make sure that you have followed the instructions to [create your client IDs](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fgames%2Fservices%2Fconsole%2Fenabling) and [configure the games services](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fgames%2Fservices%2Fconsole%2Fconfiguring). If you still encounter sign-in errors, check the following items to make sure that your game is set up correctly.
+First, make sure that you have followed the instructions to [create your client IDs](https://developers.google.com/games/services/console/enabling) and [configure the games services](https://developers.google.com/games/services/console/configuring). If you still encounter sign-in errors, check the following items to make sure that your game is set up correctly.
 
 Nex, Check the certificate fingerprint for the built APK
 

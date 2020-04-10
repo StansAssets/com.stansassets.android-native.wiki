@@ -1,4 +1,4 @@
-With the **AN_Build** class, you can get information about the current build, extracted from system properties. See the example below:
+With the [**AN_Build**](https://api.stansassets.com/android-native/SA.Android.OS.AN_Build.html) class, you can get information about the current build, extracted from system properties. See the example below:
 ```csharp
     using SA.Android.OS;
     ...
@@ -24,7 +24,7 @@ With the **AN_Build** class, you can get information about the current build, ex
     //The user-visible security patch level.
     Debug.Log("AN_Build.VERSION.SECURITY_PATCH: " + AN_Build.VERSION.SECURITY_PATCH);
 ```
-The most common use case of AN_Build class is to check the current device API level. See the simple example below how you can do it using Android Native Pro:
+The most common use case of [AN_Build](https://api.stansassets.com/android-native/SA.Android.OS.AN_Build.html) class is to check the current device API level. See the simple example below how you can do it using Android Native Pro:
 ```csharp
     using SA.Android.OS;
     ...

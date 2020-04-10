@@ -1,6 +1,6 @@
 This guide shows you how to implement saved games using the snapshots API provided by Google Play games services.
 
-If you haven't already done so, you might find it helpful to review the [Saved Games game concepts](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fgames%2Fservices%2Fcommon%2Fconcepts%2Fsavedgames). Familiarize yourself with the recommendations described in [Quality Checklist](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fgames%2Fservices%2Fchecklist).
+If you haven't already done so, you might find it helpful to review the [Saved Games game concepts](https://developers.google.com/games/services/common/concepts/savedgames). Familiarize yourself with the recommendations described in [Quality Checklist](https://developers.google.com/games/services/checklist).
 
 ### Important Notes
 
@@ -10,15 +10,15 @@ Before using the Saved Games service, you must first enable it from the Google P
 
 **Warning!!!**
 
-When [saving a game snapshot](https://unionassets.com/android-native-pro/saved-games-682#writing_saved_games), you should provide an **AN_SnapshotMetadataChange** object. Make sure you set **ProgressValue** and **PlayedTime** are always **<u>ABOVE ZERO</u>**. Otherwise, your whole snapshot may not be saved.
+When [saving a game snapshot](https://github.com/StansAssets/com.stansassets.android-native/wiki/Saved-Games#reading-and-writing-saved-games), you should provide an [**AN_SnapshotMetadataChange**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotMetadataChange.html) object. Make sure you set **ProgressValue** and **PlayedTime** are always **ABOVE ZERO**. Otherwise, your whole snapshot may not be saved.
 
 ### Getting the snapshots client
 
-To start using the snapshots API, your game must first obtain a **AN_SnapshotsClient**object. You can do this by calling the **AN_Games.GetSnapshotsClient()** method.
+To start using the snapshots API, your game must first obtain a [**AN_SnapshotsClient**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotsClient.html) object. You can do this by calling the [**AN_Games.GetSnapshotsClient()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Games.html#SA_Android_GMS_Games_AN_Games_GetSnapshotsClient) method.
 
 ### Specifying the Drive scope
 
-Your app must specify the **AN_Drive.SCOPE_APPFOLDER** scope when building the Google sign-in client. Here’s an example of how to do this in your Sign-in flow. Also, remember that you need to always do the Non-interactive sing-in when your app resumes. You can read more about it in [Android Games Sing-in guide.](https://unionassets.com/android-native-pro/android-games-sing-in-679)
+Your app must specify the [**AN_Drive.SCOPE_APPFOLDER**](https://api.stansassets.com/android-native/SA.Android.GMS.Drive.AN_Drive.html#SA_Android_GMS_Drive_AN_Drive_SCOPE_APPFOLDER) scope when building the Google sign-in client. Here’s an example of how to do this in your Sign-in flow. Also, remember that you need to always do the Non-interactive sing-in when your app resumes. You can read more about it in [Android Games Sing-in guide.](https://github.com/StansAssets/com.stansassets.android-native/wiki/Android-Games-Sing-in)
 ```csharp
     using SA.Android.GMS.Auth;
     using SA.Android.GMS.Games;
@@ -129,19 +129,19 @@ If instead of using the default Google Play UI, you would like to build your own
         AN_Logger.Log("------------------------------------------------");
     }
 ```
-As you may notice the **AN_SnapshotMetadata** object contains **CoverImageUri** property. The URL will be formatted similarly to the example below:
+As you may notice the [**AN_SnapshotMetadata**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotMetadata.html) object contains [**CoverImageUri**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotMetadata.html#SA_Android_GMS_Games_AN_SnapshotMetadata_CoverImageUri) property. The URL will be formatted similarly to the example below:
 
     content://com.google.android.gms.games.background/images/b4d1b8fd/2956
 
-This means you can't use [UnityWebRequest](/redirect?url=https%3A%2F%2Fdocs.unity3d.com%2FScriptReference%2FNetworking.UnityWebRequest.html) to download the image using such URL. Since google play stores all the images locally. In order to obtain an image that you can use in your game, you need to use [Image Manager](https://unionassets.com/android-native-pro/image-manager-818#load-an-image-by-url).
+This means you can't use [UnityWebRequest](https://docs.unity3d.com/ScriptReference/Networking.UnityWebRequest.html) to download the image using such URL. Since google play stores all the images locally. In order to obtain an image that you can use in your game, you need to use [Image Manager](https://github.com/StansAssets/com.stansassets.android-native/wiki/Image-Manager#load-an-image-by-url).
 
 ### Reading and Writing Saved Games
 
 To store content to a saved game:
 
-*   Asynchronously open a snapshot via **AN_SnapshotsClient.Open().** Then, retrieve the **AN_Snapshot** object from the callback result.
-*   Call **AN_Snapshot.WriteBytes()** to store the player's data in byte format.
-*   Once all your changes are written, call **AN_SnapshotsClient.CommitAndClose()** to send your changes to Google's servers. In the method call, your game can optionally provide additional information to tell Google Play games services how to present this saved game to players. This information is represented in an **AN_SnapshotMetaDataChange** object, which your game creates using **AN_SnapshotMetadataChange.Builder**.
+*   Asynchronously open a snapshot via [**AN_SnapshotsClient.Open().**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotsClient.html#SA_Android_GMS_Games_AN_SnapshotsClient_Open_System_String_System_Boolean_SA_Android_GMS_Games_AN_SnapshotsClient_ResolutionPolicy_Action_AN_LinkedObjectResult_SA_Android_GMS_Games_AN_DataOrConflictResult___) Then, retrieve the [**AN_Snapshot**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Snapshot.html) object from the callback result.
+*   Call [**AN_Snapshot.WriteBytes()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Snapshot.html#SA_Android_GMS_Games_AN_Snapshot_WriteBytes_System_Byte___) to store the player's data in byte format.
+*   Once all your changes are written, call [**AN_SnapshotsClient.CommitAndClose()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotsClient.html#SA_Android_GMS_Games_AN_SnapshotsClient_CommitAndClose_SA_Android_GMS_Games_AN_Snapshot_SA_Android_GMS_Games_AN_SnapshotMetadataChange_Action_SA_Android_GMS_Games_AN_SnapshotMetadataResult__) to send your changes to Google's servers. In the method call, your game can optionally provide additional information to tell Google Play games services how to present this saved game to players. This information is represented in an [**AN_SnapshotMetaDataChange**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotMetadataChange.html) object, which your game creates using [**AN_SnapshotMetadataChange.Builder**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotMetadataChange.Builder.html).
 
 The following snippet shows how your game might commit changes to a saved game:
 ```csharp
@@ -199,19 +199,19 @@ The following snippet shows how your game might commit changes to a saved game:
         }
     });
 ```
-If the player's device is not connected to a network when your app calls **AN_SnapshotsClient.CommitAndClose()**, Google Play games services stores the saved game data locally on the device. Upon device re-connection, Google Play games services sync the locally cached saved game changes to Google's servers.
+If the player's device is not connected to a network when your app calls [**AN_SnapshotsClient.CommitAndClose()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotsClient.html#SA_Android_GMS_Games_AN_SnapshotsClient_CommitAndClose_SA_Android_GMS_Games_AN_Snapshot_SA_Android_GMS_Games_AN_SnapshotMetadataChange_Action_SA_Android_GMS_Games_AN_SnapshotMetadataResult__), Google Play games services stores the saved game data locally on the device. Upon device re-connection, Google Play games services sync the locally cached saved game changes to Google's servers.
 
 ### Handling saved game conflicts
 
-Android native does not support manual conflicts resolution so far. If for some reason you need this feature, please do not hesitate to request it via contacting us directly at [https://stansassets.com/](/redirect?url=https%3A%2F%2Fstansassets.com%2F). But Google Play provides auto resolution policy when you try to open the snapshot. Here is the following audio resolution option you have with the Android Native plugin.
+Android native does not support manual conflicts resolution so far. If for some reason you need this feature, please do not hesitate to request it via contacting us directly at [https://stansassets.com/](https://stansassets.com/). But Google Play provides auto resolution policy when you try to open the snapshot. Here is the following audio resolution option you have with the Android Native plugin.
 
-**LONGEST_PLAYTIME** - In the case of a conflict, the snapshot with the longest playing time will be used. In the case of a tie, the last known good snapshot will be chosen instead. This policy is a good choice if the length of play time is a reasonable proxy for the "best" save game. Note that you must use **AN_SnapshotMetadataChange.Builder.SetPlayedTimeMillis(long)** when saving games for this policy to be meaningful.
+**LONGEST_PLAYTIME** - In the case of a conflict, the snapshot with the longest playing time will be used. In the case of a tie, the last known good snapshot will be chosen instead. This policy is a good choice if the length of play time is a reasonable proxy for the "best" save game. Note that you must use [**AN_SnapshotMetadataChange.Builder.SetPlayedTimeMillis(long)**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotMetadataChange.Builder.html#SA_Android_GMS_Games_AN_SnapshotMetadataChange_Builder_SetPlayedTimeMillis_System_Int64_) when saving games for this policy to be meaningful.
 
 **LAST_KNOWN_GOOD** - In the case of a conflict, the last known good version of this snapshot will be used. This policy is a reasonable choice if your game requires stability from the snapshot data. This policy ensures that only writes which are not contested are seen by the player, which guarantees that all clients converge.
 
 **MOST_RECENTLY_MODIFIED** - In the case of a conflict, the most recently modified version of this snapshot will be used. This policy is a reasonable choice if your game can tolerate players on multiple devices clobbering their own changes. Because this policy blindly chooses the most recent data, it is possible that a player's changes may get lost.
 
-**POLICY_HIGHEST_PROGRESS** - In the case of a conflict, the snapshot with the highest progress value will be used. In the case of a tie, the last known good snapshot will be chosen instead. This policy is a good choice if your game uses the progress value of the snapshot to determine the best-saved game. Note that you must use **AN_SnapshotMetadataChange.Builder.SetProgressValue(long)** when saving games for this policy to be meaningful.
+**POLICY_HIGHEST_PROGRESS** - In the case of a conflict, the snapshot with the highest progress value will be used. In the case of a tie, the last known good snapshot will be chosen instead. This policy is a good choice if your game uses the progress value of the snapshot to determine the best-saved game. Note that you must use [**AN_SnapshotMetadataChange.Builder.SetProgressValue(long)**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotMetadataChange.Builder.html#SA_Android_GMS_Games_AN_SnapshotMetadataChange_Builder_SetProgressValue_System_Int64_) when saving games for this policy to be meaningful.
 
 ### Delete Saved Game
 

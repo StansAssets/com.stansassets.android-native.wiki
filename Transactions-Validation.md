@@ -20,7 +20,7 @@ y implementing purchase verification logic on a server, you can protect your app
 
 2.  After you get the token from the app:
 
-    1.  Use the [Subscriptions and In-App Purchases](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Fgoogle%2Fplay%2Fdeveloper-api.html%23subscriptions_api_overview) portion of the Google Play Developer API to perform a GET request to retrieve the purchase details from Google Play ([`Purchases.products`](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fandroid-publisher%2Fapi-ref%2Fpurchases%2Fproducts) for a one-time product purchase or[`Purchases.subscriptions`](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fandroid-publisher%2Fapi-ref%2Fpurchases%2Fsubscriptions) for a subscription). The GET request includes the app package name, product ID, and a token (purchase token).
+    1.  Use the [Subscriptions and In-App Purchases](https://developer.android.com/google/play/developer-api.html#subscriptions_api_overview) portion of the Google Play Developer API to perform a GET request to retrieve the purchase details from Google Play ([`Purchases.products`](https://developers.google.com/android-publisher/api-ref/purchases/products) for a one-time product purchase or[`Purchases.subscriptions`](https://developers.google.com/android-publisher/api-ref/purchases/subscriptions) for a subscription). The GET request includes the app package name, product ID, and a token (purchase token).
 
     2.  Google Play returns the purchase details.
 
@@ -28,6 +28,6 @@ y implementing purchase verification logic on a server, you can protect your app
 
     4.  The secure backend server uses the user account credential received in step 1 to associate the purchase token with the user of the app instance where the purchase was made.
 
-    5.  (optional) If you are validating a subscription and the subscription is being upgraded, downgraded, or the user has re-subscribed before the subscription has lapsed, check the `linkedPurchaseToken` field. The `linkedPurchaseToken` field in a [`Purchases.subscriptions`](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fandroid-publisher%2Fapi-ref%2Fpurchases%2Fsubscriptions) resource contains the token of the previous, or “originating” purchase. For more about `linkedPurchaseToken`, refer to [`Purchases.subscriptions`](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fandroid-publisher%2Fapi-ref%2Fpurchases%2Fsubscriptions)).
+    5.  (optional) If you are validating a subscription and the subscription is being upgraded, downgraded, or the user has re-subscribed before the subscription has lapsed, check the `linkedPurchaseToken` field. The `linkedPurchaseToken` field in a [`Purchases.subscriptions`](https://developers.google.com/android-publisher/api-ref/purchases/subscriptions) resource contains the token of the previous, or “originating” purchase. For more about `linkedPurchaseToken`, refer to [`Purchases.subscriptions`](https://developers.google.com/android-publisher/api-ref/purchases/subscriptions).
 
     6.  The in-app product is made available to the user.

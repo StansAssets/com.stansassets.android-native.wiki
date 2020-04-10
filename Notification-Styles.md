@@ -2,7 +2,7 @@ A basic notification usually includes a title, a line of text, and one or more a
 
 ## Add a large image
 
-To add an image in your notification, pass an instance of **AN_NotificationCompat.BigPictureStyle** to **SetStyle**().
+To add an image in your notification, pass an instance of [**AN_NotificationCompat.BigPictureStyle**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationCompat.BigPictureStyle.html) to [**SetStyle**()](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationCompat.Builder.html#SA_Android_App_AN_NotificationCompat_Builder_SetStyle_SA_Android_App_AN_NotificationCompat_Style_).
 ```csharp
     using SA.Android.App;
     using SA.Android.SupportV4.App;
@@ -23,7 +23,7 @@ To add an image in your notification, pass an instance of **AN_NotificationCompa
 ```
 ## Add a large block of text
 
-Apply **AN_NotificationCompat.BigTextStyle** to display text in the expanded content area of the notification:
+Apply [**AN_NotificationCompat.BigTextStyle**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationCompat.BigTextStyle.html) to display text in the expanded content area of the notification:
 ```csharp
     using SA.Android.App;
     using SA.Android.SupportV4.App;

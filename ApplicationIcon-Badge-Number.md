@@ -6,7 +6,7 @@ These dots appear by default in launcher apps that support them and there's noth
 
 ### Disable badging
 
-There are cases where badges don't make sense for your notifications, so you can disable them on a per-channel basis by calling **SetShowBadge(false)** on your **AN_NotificationChannel** object.
+There are cases where badges don't make sense for your notifications, so you can disable them on a per-channel basis by calling [**SetShowBadge(false)**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationChannel.html#SA_Android_App_AN_NotificationChannel_SetShowBadge_System_Boolean_) on your [**AN_NotificationChannel**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationChannel.html) object.
 
 For example, you might want to disable notification badges in the following situations:
 
@@ -36,7 +36,7 @@ The following sample code illustrates how to hide badges for a notification chan
 
 By default, each notification increments a number displayed on the long- press menu (visible in figure 1), but you can override this number for your app. For example, this might be useful if you're using just one notification to represent multiple new messages but you want the count here to represent the number of total new messages.
 
-To set a custom number, call **setNumber()** on the notification, as shown here:
+To set a custom number, call [**setNumber()**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationCompat.Builder.html#SA_Android_App_AN_NotificationCompat_Builder_SetNumber_System_Int32_) on the notification, as shown here:
 ```csharp
     using SA.Android.App;
     ...
@@ -55,7 +55,7 @@ To set a custom number, call **setNumber()** on the notification, as shown here:
 
 The long-press menu displays the large or small icon associated with a notification if available.
 
-By default, the system displays a large icon, but you can call **AN_NotificationCompat.Builder.setBadgeIconType()** and pass in the **BADGE_ICON_SMALL** constant to display the small icon.
+By default, the system displays a large icon, but you can call [**AN_NotificationCompat.Builder.setBadgeIconType()**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationCompat.Builder.html#SA_Android_App_AN_NotificationCompat_Builder_SetBadgeIconType_System_Int32_) and pass in the [**BADGE_ICON_SMALL**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationCompat.html#SA_Android_App_AN_NotificationCompat_BADGE_ICON_SMALL) constant to display the small icon.
 ```csharp
     using SA.Android.App;
     ...

@@ -1,6 +1,6 @@
-The **AN_PackageManager** class an analog to Native Android [PackageManager](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Freference%2Fandroid%2Fcontent%2Fpm%2FPackageManager) class and can be used for retrieving various kinds of information related to the application packages that are currently installed on the device.
+The [**AN_PackageManager**](https://api.stansassets.com/android-native/SA.Android.Content.Pm.AN_PackageManager.html) class an analog to Native Android [PackageManager](https://developer.android.com/reference/android/content/pm/PackageManager) class and can be used for retrieving various kinds of information related to the application packages that are currently installed on the device.
 
-First of all, you need to get **AN_PackageManager** instance. See the example below:
+First of all, you need to get [**AN_PackageManager**](https://api.stansassets.com/android-native/SA.Android.Content.Pm.AN_PackageManager.html) instance. See the example below:
 ```csharp
     using SA.Android.App;
     using SA.Android.Content.Pm;
@@ -12,7 +12,7 @@ Then you can retrieve information about any installed application, including you
 
 ### Package Info
 
-Use the **GetPackageInfo** method when you need to retrieve overall information about any applications package that is installed on the system.
+Use the [**GetPackageInfo**](https://api.stansassets.com/android-native/SA.Android.Content.Pm.AN_PackageManager.html#SA_Android_Content_Pm_AN_PackageManager_GetPackageInfo_System_String_System_Int32_) method when you need to retrieve overall information about any applications package that is installed on the system.
 ```csharp
     using SA.Android.App;
     using SA.Android.Content.Pm;
@@ -27,7 +27,7 @@ Use the **GetPackageInfo** method when you need to retrieve overall information 
 ```
 ### Query Intent Activities
 
-You may use **QueryIntentActivities**, if you need to retrieve all activities that can be performed for the given intent. See the example below.
+You may use [**QueryIntentActivities**](https://api.stansassets.com/android-native/SA.Android.Content.Pm.AN_PackageManager.html#SA_Android_Content_Pm_AN_PackageManager_QueryIntentActivities_SA_Android_Content_AN_Intent_System_Int32_), if you need to retrieve all activities that can be performed for the given intent. See the example below.
 ```csharp
     using SA.Android.App;
     using SA.Android.Content;
@@ -62,7 +62,7 @@ The quick sample how you can check if a certain app is currently installed on th
 ```
 ### Open External App
 
-Use the **GetLaunchIntentForPackage** to get a "good" intent to launch a front-door activity in a package. This is used, for example, to implement an "open" button when browsing through packages. The current implementation looks first for a main activity in the category [`Intent.CATEGORY_INFO`](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Freference%2Fandroid%2Fcontent%2FIntent.html%23CATEGORY_INFO), and next for a main activity in the category [`Intent.CATEGORY_LAUNCHER`](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Freference%2Fandroid%2Fcontent%2FIntent.html%23CATEGORY_LAUNCHER). Returns `null` if neither are found. The example below describes how to launch the [Facebook Android App](/redirect?url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.facebook.katana).
+Use the [**GetLaunchIntentForPackage**](https://api.stansassets.com/android-native/SA.Android.Content.Pm.AN_PackageManager.html#SA_Android_Content_Pm_AN_PackageManager_GetLaunchIntentForPackage_String_) to get a "good" intent to launch a front-door activity in a package. This is used, for example, to implement an "open" button when browsing through packages. The current implementation looks first for a main activity in the category [`Intent.CATEGORY_INFO`](https://developer.android.com/reference/android/content/Intent.html#CATEGORY_INFO), and next for a main activity in the category [`Intent.CATEGORY_LAUNCHER`](https://developer.android.com/reference/android/content/Intent.html#CATEGORY_LAUNCHER). Returns `null` if neither are found. The example below describes how to launch the [Facebook Android App](https://play.google.com/store/apps/details?id=com.facebook.katana).
 ```csharp
     using SA.Android.App;
     using SA.Android.Content;
@@ -79,4 +79,4 @@ Use the **GetLaunchIntentForPackage** to get a "good" intent to launch a front-d
 
     AN_MainActivity.Instance.StartActivity(startAppIntent);
 ```
-If you need more API related to the native Android [PackageManager](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Freference%2Fandroid%2Fcontent%2Fpm%2FPackageManager), do not hesitate to contacts us directly. [https://stansassets.com/](/redirect?url=https%3A%2F%2Fstansassets.com%2F)
+If you need more API related to the native Android [PackageManager](https://developer.android.com/reference/android/content/pm/PackageManager), do not hesitate to contacts us directly. [https://stansassets.com/](https://stansassets.com/)

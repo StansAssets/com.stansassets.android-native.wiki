@@ -35,7 +35,7 @@ But here is few more lines from Android Documentation, same article link as abov
 
 For example, the [`READ_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission.html#READ_EXTERNAL_STORAGE) permission is enforced beginning with API level 19 to restrict access to the shared storage space. If your [`targetSdkVersion`](https://developer.android.com/guide/topics/manifest/uses-sdk-element.html#target) is 18 or lower, this permission is added to your app on newer versions of Android.
 
-So I tried to use [Runtime Permissions](https://unionassets.com/android-native-pro/runtime-permissions-687) API to request permission before using it. No luck as well. API was telling me that I do not have this permission, but when I tried to start and approval dialog, there was no dialog box shown by a system.
+So I tried to use [Runtime Permissions](https://github.com/StansAssets/com.stansassets.android-native/wiki/Runtime-Permissions) API to request permission before using it. No luck as well. API was telling me that I do not have this permission, but when I tried to start and approval dialog, there was no dialog box shown by a system.
 
 After a little bit more investigation, I found that I only have this issue when Unity build set to **Gradle**, If I build with **Internal**, there is no issue like this, and I my output from **aapt** looks like this:
 ```csharp
@@ -44,7 +44,7 @@ After a little bit more investigation, I found that I only have this issue when 
 ```
 And of course, API started to work again.
 
-Make sense for me so far, It means that **maxSdkVersion** was simply removing this permission for my APP since the platform was at a higher API level. And since permission wasn't mentioned for an app [RequestPermissions](https://unionassets.com/android-native-pro/runtime-permissions-687#make-the-request) method will not do a thing.
+Make sense for me so far, It means that **maxSdkVersion** was simply removing this permission for my APP since the platform was at a higher API level. And since permission wasn't mentioned for an app [RequestPermissions](https://github.com/StansAssets/com.stansassets.android-native/wiki/Runtime-Permissions#request-the-permissions-you-need) method will not do a thing.
 
 The next step was to try to add permission modifications like **tools:remove="android:maxSdkVersion"**
 ```csharp

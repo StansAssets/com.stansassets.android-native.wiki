@@ -1,4 +1,4 @@
-When you need to get an Image or a video from the device gallery, create and configure the **AN_MediaPicker** object. Based on what type of content you would like to pick, you may sue following constructors.
+When you need to get an Image or a video from the device gallery, create and configure the [**AN_MediaPicker**](https://api.stansassets.com/android-native/SA.Android.Gallery.AN_MediaPicker.html) object. Based on what type of content you would like to pick, you may sue following constructors.
 
 Allow only image files:
 ```csharp

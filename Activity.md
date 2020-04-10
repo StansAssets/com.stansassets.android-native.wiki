@@ -12,7 +12,7 @@ With Android Native plugin you may interact with Android Activites. Frist of all
     sendIntent.SetType("text/plain");
     AN_MainActivity.Instance.StartActivity(sendIntent);
 ```
-Or you may use **AN_ProxyActivity** activity, to create a new activity on top of the Unity launcher Activity. And for example, to start for result some AN_Intent. See the example.
+Or you may use [**AN_ProxyActivity**](https://api.stansassets.com/android-native/SA.Android.App.AN_ProxyActivity.html) activity, to create a new activity on top of the Unity launcher Activity. And for example, to start for result some [AN_Intent](https://api.stansassets.com/android-native/SA.Android.Content.AN_Intent.html). See the example.
 ```csharp
     using SA.Android.App;
     using SA.Android.Content;
@@ -32,7 +32,7 @@ Or you may use **AN_ProxyActivity** activity, to create a new activity on top of
         proxy.Finish();
     });
 ```
-The **AN_Activity** class is base on Google [Activity](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Freference%2Fandroid%2Fapp%2FActivity) object. Let us know if you need more API related to [Activity](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Freference%2Fandroid%2Fapp%2FActivity). Feel free to contact us at [https://stansassets.com/](/redirect?url=https%3A%2F%2Fstansassets.com%2F)
+The [**AN_Activity**](https://api.stansassets.com/android-native/SA.Android.App.AN_Activity.html) class is base on Google [Activity](https://developer.android.com/reference/android/app/Activity) object. Let us know if you need more API related to [Activity](https://developer.android.com/reference/android/app/Activity). Feel free to contact us at [https://stansassets.com/](https://stansassets.com/)
 
 ## Available Activity methods
 

@@ -1,6 +1,6 @@
-When you [configure Google Sign-In](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fidentity%2Fsign-in%2Fandroid%2Fsign-in%23configure_google_sign-in_and_the_googleapiclient_object), build the **`AN_GoogleSignInOptions`object** with the **`RequestServerAuthCode`** method and specify the scopes that your app's backend needs to access with the **RrequestScopes** method.
+When you [configure Google Sign-In](https://developers.google.com/identity/sign-in/android/sign-in#configure_google_sign-in_and_the_googleapiclient_object), build the [**`AN_GoogleSignInOptions`**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInOptions.html) object with the [**`RequestServerAuthCode`**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInOptions.Builder.html#SA_Android_GMS_Auth_AN_GoogleSignInOptions_Builder_RequestServerAuthCode_System_String_System_Boolean_) method and specify the scopes that your app's backend needs to access with the [**RrequestScopes**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInOptions.Builder.html#SA_Android_GMS_Auth_AN_GoogleSignInOptions_Builder_RequestScope_AN_Scope_) method.
 
-Pass your [server's client ID](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fidentity%2Fsign-in%2Fandroid%2Fstart-integrating%23get_your_backend_servers_oauth_20_client_id) to the **`RequestServerAuthCode`** method.
+Pass your [server's client ID](https://developers.google.com/identity/sign-in/android/start-integrating#get_your_backend_servers_oauth_20_client_id) to the [**`RequestServerAuthCode`**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInOptions.Builder.html#SA_Android_GMS_Auth_AN_GoogleSignInOptions_Builder_RequestServerAuthCode_System_String_System_Boolean_) method.
 ```csharp
     using SA.Android.GMS.Auth;
     using SA.Android.GMS.Drive;
@@ -17,7 +17,7 @@ Pass your [server's client ID](/redirect?url=https%3A%2F%2Fdevelopers.google.com
     builder.RequestServerAuthCode(serverId, false);
     AN_GoogleSignInOptions gso =  builder.Build();
 ```
-After the user [successfully signs in](https://unionassets.com/android-native-pro/android-games-sing-in-679#implementing_player_sign-in), get an auth code for the user using **AN_GoogleSignInAccount**:
+After the user [successfully signs in](https://github.com/StansAssets/com.stansassets.android-native/wiki/Android-Games-Sing-in#implementing-player-sign-in), get an auth code for the user using [**AN_GoogleSignInAccount**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInAccount.html):
 ```csharp
     using SA.Android.GMS.Auth;
     ...
@@ -36,7 +36,7 @@ If you requested profile access, you also get an ID token that contains basic pr
 
 ### Id Token
 
-Make sure you request it when building the **`AN_GoogleSignInOptions`object.**
+Make sure you request it when building the [**`AN_GoogleSignInOptions`**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInOptions.html) object.
 ```csharp
     using SA.Android.GMS.Auth;
     using SA.Android.GMS.Drive;
@@ -51,7 +51,7 @@ Make sure you request it when building the **`AN_GoogleSignInOptions`object.**
 
     AN_GoogleSignInOptions gso =  builder.Build();
 ```
-After the user [successfully signs in](https://unionassets.com/android-native-pro/android-games-sing-in-679#implementing_player_sign-in), get an auth code for the user using **AN_GoogleSignInAccount**:
+After the user [successfully signs in](https://github.com/StansAssets/com.stansassets.android-native/wiki/Android-Games-Sing-in#implementing-player-sign-in), get an auth code for the user using [**AN_GoogleSignInAccount**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInAccount.html):
 ```csharp
     using SA.Android.GMS.Auth;
     ...
@@ -62,4 +62,4 @@ After the user [successfully signs in](https://unionassets.com/android-native-pr
     	Debug.Log("token: " + token);
     }
 ```
-Google ID tokens are issued for one hour validity and will expire, you can simply use [silentSignIn](https://unionassets.com/android-native-pro/android-games-sing-in-679#performing_silent_sign-in) in your app to get a new one without any user interaction. If your existing token hasn't expired yet, you will get the (cached) version back. if it expired already, you will get a refreshed one, but it will take a little longer.
+Google ID tokens are issued for one hour validity and will expire, you can simply use [silentSignIn](https://github.com/StansAssets/com.stansassets.android-native/wiki/Android-Games-Sing-in#performing-silent-sign-in) in your app to get a new one without any user interaction. If your existing token hasn't expired yet, you will get the (cached) version back. if it expired already, you will get a refreshed one, but it will take a little longer.

@@ -1,6 +1,6 @@
-**Warning:** API is deprecated, see [https://unionassets.com/android-native-pro/connecting-to-the-service-674](https://unionassets.com/android-native-pro/connecting-to-the-service-674)
+**Warning:** API is deprecated, see [https://github.com/StansAssets/com.stansassets.android-native/wiki/Connecting-to-The-Service](https://github.com/StansAssets/com.stansassets.android-native/wiki/Connecting-to-The-Service)
 
-To start a purchase request from your app, call the **AN_Billing.Purchase** method Pass a reference to a **AN_Product** object containing the relevant data to complete the purchase, such as the product ID (`skuId`) of the item and product type (`SkuType.INAPP` for a one-time product or `SkuType.SUBS` for a subscription).
+To start a purchase request from your app, call the [**AN_Billing.Purchase**](https://api.stansassets.com/android-native/SA.Android.Vending.Billing.AN_Billing.html#SA_Android_Vending_Billing_AN_Billing_Purchase_SA_Android_Vending_Billing_AN_Product_Action_SA_Android_Vending_Billing_AN_BillingPurchaseResult__) method Pass a reference to a [**AN_Product**](https://api.stansassets.com/android-native/SA.Android.Vending.Billing.AN_Product.html) object containing the relevant data to complete the purchase, such as the product ID (`skuId`) of the item and product type ([`SkuType.INAPP`](https://api.stansassets.com/android-native/SA.Android.Vending.BillingClient.AN_BillingClient.SkuType.html#fields) for a one-time product or [`SkuType.SUBS`](https://api.stansassets.com/android-native/SA.Android.Vending.BillingClient.AN_BillingClient.SkuType.html#fields) for a subscription).
 ```csharp
     using SA.Android.Vending.Billing;
     ...
@@ -10,7 +10,7 @@ To start a purchase request from your app, call the **AN_Billing.Purchase** meth
     paramsBuilder.SetSkuDetails(sku);
     m_BillingClient.LaunchBillingFlow(paramsBuilder.Build());
 ```
-To get the result of the purchasing your class should implement interface AN_iPurchasesUpdatedListener to work with onPurchasesUpdated:
+To get the result of the purchasing your class should implement interface [AN_iPurchasesUpdatedListener](https://api.stansassets.com/android-native/SA.Android.Vending.BillingClient.AN_iPurchasesUpdatedListener.html) to work with [onPurchasesUpdated](https://api.stansassets.com/android-native/SA.Android.Vending.BillingClient.AN_iPurchasesUpdatedListener.html#SA_Android_Vending_BillingClient_AN_iPurchasesUpdatedListener_onPurchasesUpdated_SA_iResult_List_SA_Android_Vending_BillingClient_AN_Purchase__):
 ```csharp
     public void onPurchasesUpdated(SA_iResult billingResult, List<AN_Purchase> purchases)   {
         if(billingResult.IsSucceeded)  {
@@ -27,7 +27,7 @@ To get the result of the purchasing your class should implement interface AN_iPu
 ```
 Successful purchases also generate a purchase token, which is a unique identifier representing the user and the product ID for the in-app product they purchased. Your apps can store the purchase token locally or, ideally, pass it to your secure backend server where it can be used to verify the purchase and protect against fraud. The purchase token is unique for every one-time product purchase. However, because subscriptions are purchased once and automatically renewed on a regular billing period, the purchase token for subscriptions stays the same for each billing period.
 
-The user is also emailed a receipt of the transaction containing an _order ID_ or a unique ID of the transaction. Users receive an email with a unique order ID for each one-time product purchase, and also for the initial subscription purchase and subsequent recurring automatic renewals. You can use the order ID to manage refunds in the Google Play Console. For further details, refer to to[View and refund your app’s orders and subscriptions](/redirect?url=https%3A%2F%2Fsupport.google.com%2Fgoogleplay%2Fandroid-developer%2Fanswer%2F2741495%3Fhl%3Den).
+The user is also emailed a receipt of the transaction containing an _order ID_ or a unique ID of the transaction. Users receive an email with a unique order ID for each one-time product purchase, and also for the initial subscription purchase and subsequent recurring automatic renewals. You can use the order ID to manage refunds in the Google Play Console. For further details, refer to to [View and refund your app’s orders and subscriptions](https://support.google.com/googleplay/android-developer/answer/2741495?hl=en).
 
 **Note:** Order numbers representing recurrences of a subscription have an additional integer representing a specific recurrance of that order. For example, an initial subscription order ID might be `GPA.1234-5678-9012-34567` with subsequent order IDs being `GPA.1234-5678-9012-34567..0`(first recurrence `orderID`), `GPA.1234-5678-9012-34567..1` (second recurrence `orderID`), and so on.
 
@@ -45,7 +45,7 @@ After use has successfully purchased the product, it will stay inside the user i
     paramsBuilder.SetPurchaseToken(productPurchasedInfo.PurchaseToken);                        
     m_BillingClient.ConsumeAsync(paramsBuilder.Build(), this);
 ```
-To get the result of the consuming your class should implement interface AN_iConsumeResponseListener to work with OnConsumeResponse:
+To get the result of the consuming your class should implement interface [AN_iConsumeResponseListener](https://api.stansassets.com/android-native/SA.Android.Vending.BillingClient.AN_iConsumeResponseListener.html) to work with [OnConsumeResponse](https://api.stansassets.com/android-native/SA.Android.Vending.BillingClient.AN_iConsumeResponseListener.html#SA_Android_Vending_BillingClient_AN_iConsumeResponseListener_OnConsumeResponse_SA_iResult_System_String_):
 ```csharp
     public void OnConsumeResponse(SA_iResult billingResult, string purchaseToken){
         if (billingResult.IsSucceeded) {
@@ -81,9 +81,9 @@ It is possible to lose track of what purchases a user has made. Following are tw
 
 ## User Inventory
 
-Once you connected to the billing service, the information about user purchases already been delivered to your application and can be easily retrieved from the connection result. You can find the code example [here](https://unionassets.com/android-native-pro/connecting-to-the-service-674). Also, keep in mind that the AN_Inventory object is always available after the successful connection to the service. So you do not have to cache the connection result in order to keep track of user purchases and available products. We also dynamically update the AN_Inventory object when a purchase or consume operation are made. The example below will print all the inventory information.
+Once you connected to the billing service, the information about user purchases already been delivered to your application and can be easily retrieved from the connection result. You can find the code example [here](https://github.com/StansAssets/com.stansassets.android-native/wiki/Connecting-to-The-Service). Also, keep in mind that the [AN_Inventory](https://api.stansassets.com/android-native/SA.Android.Vending.Billing.AN_Inventory.html) object is always available after the successful connection to the service. So you do not have to cache the connection result in order to keep track of user purchases and available products. We also dynamically update the [AN_Inventory](https://api.stansassets.com/android-native/SA.Android.Vending.Billing.AN_Inventory.html) object when a purchase or consume operation are made. The example below will print all the inventory information.
 
-Note: You can only use **Inventory** after you successfully connected to the billing service. Before it connected to the billing service it always will have zero purchases registered. But it will have a list of the products that you specified inside the console. Once you connected products info will be updated accordingly to your application settings inside the [Google Play Console](/redirect?url=https%3A%2F%2Fplay.google.com%2Fapps%2Fpublish)
+Note: You can only use **Inventory** after you successfully connected to the billing service. Before it connected to the billing service it always will have zero purchases registered. But it will have a list of the products that you specified inside the console. Once you connected products info will be updated accordingly to your application settings inside the [Google Play Console](https://play.google.com/apps/publish)
 ```csharp
     //Purchase info
     AN_Logger.Log("purchase.Sku: " + purchase.Sku);
@@ -150,7 +150,7 @@ To test your implementation with static responses, you make a Google Play Billin
 
 You do not need to list the reserved products in your application's product list. Google Play already knows about the reserved product IDs. Also, you do not need to upload your application to the Play Console to perform static response tests with the reserved product IDs. You can simply install your application on a device, log into the device, and make billing requests using the reserved product IDs.
 
-**Note:** Previously you could test an app by uploading an unpublished "draft" version. This functionality is no longer supported. However, you can test your app with static responses even before you upload it to the Google Play Store. For more information, see [Test with static responses](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Fgoogle%2Fplay%2Fbilling%2Fbilling_testing%23billing-testing-static).
+**Note:** Previously you could test an app by uploading an unpublished "draft" version. This functionality is no longer supported. However, you can test your app with static responses even before you upload it to the Google Play Store. For more information, see [Test with static responses](https://developer.android.com/google/play/billing/billing_testing#billing-testing-static).
 
 There are three reserved product IDs for testing static Google Play Billing responses:
 

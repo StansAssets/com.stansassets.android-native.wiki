@@ -1,6 +1,6 @@
 Firebase gives you the tools to develop high-quality apps, grow your user base, and earn more money. We cover the essentials so you can monetize your business and focus on your users.
 
-Before you begin you will need to create a **Firebase project** via the [Firebase Console](/redirect?url=https%3A%2F%2Fconsole.firebase.google.com) and download the [Firebase Unity SDK](/redirect?url=https%3A%2F%2Ffirebase.google.com%2Fdocs%2Funity%2Fsetup) packages to your Unity project.
+Before you begin you will need to create a **Firebase project** via the [Firebase Console](https://console.firebase.google.com) and download the [Firebase Unity SDK](https://firebase.google.com/docs/unity/setup) packages to your Unity project.
 
 Only import firebase packages to unity that you are going to use. Those packages will be automatically detected by the Android Native plugin.
 

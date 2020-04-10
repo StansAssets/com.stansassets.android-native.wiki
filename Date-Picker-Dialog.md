@@ -1,4 +1,4 @@
-The **UM_DatePickerDialog** is a simple dialog containing native DatePicker component inside that will allow your app user to pick a date. See the use example below:
+The [**AN_DatePickerDialog**](https://api.stansassets.com/android-native/SA.Android.App.AN_DatePickerDialog.html) is a simple dialog containing native DatePicker component inside that will allow your app user to pick a date. See the use example below:
 ```csharp
     using System;
     using UnityEngine;

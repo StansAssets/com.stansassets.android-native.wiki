@@ -1,12 +1,12 @@
 #### Before you begin
 
-Before you can use the [Firebase Cloud Messaging](/redirect?url=https%3A%2F%2Ffirebase.google.com%2Fdocs%2Freference%2Funity%2Fclass%2Ffirebase%2Fmessaging%2Ffirebase-messaging), you will need to create a Firebase project, and add the Firebase Unity SDK packages to your Unity project. To use the API, you must first [configure your game](https://unionassets.com/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fgames%2Fservices%2Fconsole%2Fenabling) [](/redirect?url=https%3A%2F%2Ffirebase.google.com%2Fdocs%2Fcloud-messaging%2Funity%2Fclient%23set_up_your_app_in_the) in the Firebase console. Import [Firebase Unity SDK](/redirect?url=https%3A%2F%2Ffirebase.google.com%2Fdocs%2Fcloud-messaging%2Funity%2Fclient%23add_the_firebase_unity_sdk_to_your_app) to your project. You only need **FirebaseMessaging.package.** from the Firebase SDK.
+Before you can use the [Firebase Cloud Messaging](https://firebase.google.com/docs/reference/unity/class/firebase/messaging/firebase-messaging), you will need to create a Firebase project, and add the Firebase Unity SDK packages to your Unity project. To use the API, you must first [configure your game](https://developers.google.com/games/services/console/enabling) [](https://firebase.google.com/docs/cloud-messaging/unity/client#set_up_your_app_in_the) in the Firebase console. Import [Firebase Unity SDK](https://firebase.google.com/docs/cloud-messaging/unity/client#add_the_firebase_unity_sdk_to_your_app) to your project. You only need **FirebaseMessaging.package.** from the Firebase SDK.
 
 #### Download resources
 
     Important: During the process, you must download a google-services.json file. 
 
-You can [download this file](/redirect?url=https%3A%2F%2Fsupport.google.com%2Ffirebase%2Fanswer%2F7015592) again at any time.
+You can [download this file](https://support.google.com/firebase/answer/7015592) again at any time.
 
 #### API References
 

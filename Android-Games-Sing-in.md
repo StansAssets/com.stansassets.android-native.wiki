@@ -2,7 +2,7 @@ In order to access Google Play games services functionality, your game needs to 
 
 ### Checking Availability
 
-Before you begin to use any GMS API, you should consider checking if you can use GMS API on this device at all. The **AN_GoogleApiAvailability** is a helper class for verifying that the Google Play services APK is available and up-to-date on this device. With its help, you can check if GMS API is available on a current device, and if it's not, you may try to resolve the issue. See the example below:
+Before you begin to use any GMS API, you should consider checking if you can use GMS API on this device at all. The [**AN_GoogleApiAvailability**](https://api.stansassets.com/android-native/SA.Android.GMS.Common.AN_GoogleApiAvailability.html) is a helper class for verifying that the Google Play services APK is available and up-to-date on this device. With its help, you can check if GMS API is available on a current device, and if it's not, you may try to resolve the issue. See the example below:
 ```csharp
     using SA.Android.GMS.Common;
 
@@ -22,12 +22,12 @@ Before you begin to use any GMS API, you should consider checking if you can use
 ```
 ## Implementing player sign-in
 
-The **AN_GoogleSignInClient** class is the main entry point to retrieve the account of the currently signed-in player, and to sign-in the player if they have not previously done so on your app in the device.
+The [**AN_GoogleSignInClient**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInClient.html) ++class is the main entry point to retrieve the account of the currently signed-in player, and to sign-in the player if they have not previously done so on your app in the device.
 
 To create a sign-in client, follow these steps:
 
-*   Create a sign-in client via the **AN_GoogleSignInOptions** object. In the **AN_GoogleSignInOptions.Builder** to configure your sign-in, you must specify **AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN**.
-*   Call the **AN_GoogleSignIn.GetClient()** method and pass in options you previously configured. If the call is successful, Google Sign-In API returns an instance of **AN_GoogleSignInClient.**
+*   Create a sign-in client via the [**AN_GoogleSignInOptions**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInOptions.html) object. In the [**AN_GoogleSignInOptions.Builder**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInOptions.Builder.html) to configure your sign-in, you must specify [**AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInOptions.html#SA_Android_GMS_Auth_AN_GoogleSignInOptions_DEFAULT_GAMES_SIGN_IN).
+*   Call the [**AN_GoogleSignIn.GetClient()**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignIn.html#SA_Android_GMS_Auth_AN_GoogleSignIn_GetClient_SA_Android_GMS_Auth_AN_GoogleSignInOptions_) method and pass in options you previously configured. If the call is successful, Google Sign-In API returns an instance of [**AN_GoogleSignInClient.**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInClient.html)
 
 To determine if a player has already signed-in, you can call the **AN_GoogleSignIn.getLastSignedInAccount()** method and check if it returns **null**.
 ```csharp

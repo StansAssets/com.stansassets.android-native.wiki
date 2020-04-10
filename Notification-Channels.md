@@ -1,6 +1,6 @@
 Starting in Android 8.0 (API level 26), all notifications must be assigned to a channel. For each channel, you can set the visual and auditory behavior that is applied to all notifications in that channel. Then, users can change these settings and decide which notification channels from your app should be intrusive or visible at all.
 
-You can use the [AN_Build](https://unionassets.com/android-native-pro/build-info-715) class API if you want to check current system android API level.
+You can use the [AN_Build](https://api.stansassets.com/android-native/SA.Android.OS.AN_Build.html) class API if you want to check current system android API level.
 
 After you create a notification channel, you cannot change the notification behaviors—the user has complete control at that point. Though you can still change a channel's name and description.
 
@@ -14,9 +14,9 @@ When you target Android 8.0 (API level 26), you must implement one or more notif
 
 To create a notification channel, follow these steps:
 
-1.  Construct an **AN_NotificationChannel** object with a unique channel ID, a user-visible name, and an importance level.
+1.  Construct an [**AN_NotificationChannel**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationChannel.html) object with a unique channel ID, a user-visible name, and an importance level.
 2.  Optionally, specify the description that the user sees in the system settings with **SetDescription**().
-3.  Register the notification channel by passing it to **CreateNotificationChannel**().
+3.  Register the notification channel by passing it to [**CreateNotificationChannel**()](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html#SA_Android_App_AN_NotificationManager_CreateNotificationChannel_SA_Android_App_AN_NotificationChannel_).
 ```csharp
     using SA.Android.OS;
     using SA.Android.App;
@@ -35,15 +35,15 @@ To create a notification channel, follow these steps:
 ```
 Creating an existing notification channel with its original values performs no operation, so it's safe to call this code when starting an app.
 
-By default, all notifications posted to this channel use the visual and auditory behaviors defined by the importance level from the **AN_NotificationManager** class, such as **AN_NotificationManager.Importance.DEFAULT** and **AN_NotificationManager.Importance.HIGH**. (See below for more information about [importance levels](/redirect?url=https%3A%2F%2Fdeveloper.android.com%2Ftraining%2Fnotify-user%2Fchannels%23importance).)
+By default, all notifications posted to this channel use the visual and auditory behaviors defined by the importance level from the [**AN_NotificationManager**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html) class, such as [**AN_NotificationManager.Importance.DEFAULT**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.Importance.html#fields) and [**AN_NotificationManager.Importance.HIGH**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.Importance.html#fields). (See below for more information about [importance levels](https://developer.android.com/training/notify-user/channels#importance).)
 
 ### Notification Channel Sound.
 
-You may also provide a custom notification sound that will be used for all the notifications with this channel. See the [notifications custom sound](https://unionassets.com/android-native-pro/local-notifications-684#providing-a-custom-sound) section.
+You may also provide a custom notification sound that will be used for all the notifications with this channel. See the [notifications custom sound](https://github.com/StansAssets/com.stansassets.android-native/wiki/Scheduling-Notifications#providing-a-custom-sound) section.
 
 ## Read notification channel settings
 
-Users can modify the settings for notification channels, including behaviors such as vibration and alert sound. So if you'd like to know the settings a user has applied to your notification channels, Get the **AN_NotificationChannel** object by calling either **GetNotificationChannel()** or **GetNotificationChannels()**
+Users can modify the settings for notification channels, including behaviors such as vibration and alert sound. So if you'd like to know the settings a user has applied to your notification channels, Get the [**AN_NotificationChannel**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationChannel.html) object by calling either [**GetNotificationChannel()**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html#SA_Android_App_AN_NotificationManager_GetNotificationChannel_System_String_) or [**GetNotificationChannels()**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html#SA_Android_App_AN_NotificationManager_GetNotificationChannels)
 ```csharp
     using SA.Android.OS;
     using SA.Android.App;
@@ -72,7 +72,7 @@ Then, if you detect a channel setting that you believe inhibits the intended beh
 
 ## Delete a notification channel
 
-You can delete notification channels by calling **DeleteNotificationChannel()**. The following sample code demonstrates how to complete this process:
+You can delete notification channels by calling [**DeleteNotificationChannel()**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html#SA_Android_App_AN_NotificationManager_DeleteNotificationChannel_System_String_). The following sample code demonstrates how to complete this process:
 ```csharp
     using SA.Android.OS;
     using SA.Android.App;

@@ -109,11 +109,11 @@ As an example of how to perform the sign-in interactively, see the snippet below
 ```
 ## Retrieving player information
 
-The **AN_GoogleSignInAccount** that the Google Sign-In API returns does not contain any player information. If your game uses player information, such as the player’s display name and player ID, you can follow these steps to retrieve this information:
+The [**AN_GoogleSignInAccount**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInAccount.html) that the Google Sign-In API returns does not contain any player information. If your game uses player information, such as the player’s display name and player ID, you can follow these steps to retrieve this information:
 
-*   Obtain a **AN_PlayersClient** object by calling the **GetPlayersClient()** method, and passing in the **AN_GoogleSignInAccount** as a parameter.
-*   Use the **AN_PlayersClient** methods to asynchronously load the **AN_Player** object that contains a player’s information. For example, you can call **GetCurrentPlayer()** to load the currently signed-in player. If the callback returns an error with status a code of **SIGN_IN_REQUIRED**, this indicates that the player needs to be re-authenticated. To do this, you need [to sign in the player interactively](https://unionassets.com/android-native-pro/android-games-sing-in-679#performing_interactive_sign-in).
-*   If the task successfully returns the **AN_Player** object, you can then call the methods of the **AN_Player** object to retrieve specific player details (for example, **DisplayName** or **Id**).
+*   Obtain a [**AN_PlayersClient**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_PlayersClient.html) object by calling the **GetPlayersClient()** method, and passing in the [**AN_GoogleSignInAccount**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInAccount.html) as a parameter.
+*   Use the [**AN_PlayersClient**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_PlayersClient.html) methods to asynchronously load the [**AN_Player**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html) object that contains a player’s information. For example, you can call [**GetCurrentPlayer()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_PlayersClient.html#SA_Android_GMS_Games_AN_PlayersClient_GetCurrentPlayer_Action_AN_SerializedObjectResult_SA_Android_GMS_Games_AN_Player___) to load the currently signed-in player. If the callback returns an error with status a code of [**SIGN_IN_REQUIRED**](https://api.stansassets.com/android-native/SA.Android.GMS.Common.AN_CommonStatusCodes.html#fields), this indicates that the player needs to be re-authenticated. To do this, you need [to sign in the player interactively](https://github.com/StansAssets/com.stansassets.android-native/wiki/Android-Games-Sing-in#performing-interactive-sign-in).
+*   If the task successfully returns the [**AN_Player**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html) object, you can then call the methods of the [**AN_Player**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html) object to retrieve specific player details (for example, [**DisplayName**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html#SA_Android_GMS_Games_AN_Player_DisplayName) or [**Id**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html#SA_Android_GMS_Games_AN_Player_PlayerId)).
 ```csharp
     using SA.Android.GMS.Games;
     ...
@@ -135,15 +135,15 @@ The **AN_GoogleSignInAccount** that the Google Sign-In API returns does not cont
         }
     });
 ```
-As you may notice the **AN_Player** object contains **HiResImageUri** and **IconImageUri** properties**.** Those URLs will be formatted similar to the example below:
+As you may notice the [**AN_Player**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html) object contains [**HiResImageUri**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html#SA_Android_GMS_Games_AN_Player_HiResImageUri) and [**IconImageUri**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html#SA_Android_GMS_Games_AN_Player_IconImageUri) properties. Those URLs will be formatted similar to the example below:
 
     content://com.google.android.gms.games.background/images/b4d1b8fd/2956
 
-This means you can't use [UnityWebRequest](/redirect?url=https%3A%2F%2Fdocs.unity3d.com%2FScriptReference%2FNetworking.UnityWebRequest.html) to download the image using this URL. Since google play stores all the images locally. In order to obtain an image that you can use in your game, you need to use [Image Manager](https://unionassets.com/android-native-pro/image-manager-818#load-an-image-by-url).
+This means you can't use [UnityWebRequest](https://docs.unity3d.com/ScriptReference/Networking.UnityWebRequest.html) to download the image using this URL. Since google play stores all the images locally. In order to obtain an image that you can use in your game, you need to use [Image Manager](https://github.com/StansAssets/com.stansassets.android-native/wiki/Image-Manager#load-an-image-by-url).
 
 ## Displaying game pop-ups
 
-You can display pop-up views in your game using the **AN_GamesClient** class. For example, your game can display a “Welcome back” or an “Achievements unlocked” pop-up. To allow Google Play games services to launch pop-ups in views in your game, call the **SetViewForPopups()** method. You can further customize where the pop-up appears in the screen by calling **SetGravityForPopups().**
+You can display pop-up views in your game using the [**AN_GamesClient**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_GamesClient.html) class. For example, your game can display a “Welcome back” or an “Achievements unlocked” pop-up. To allow Google Play games services to launch pop-ups in views in your game, call the [**SetViewForPopups()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_GamesClient.html#SA_Android_GMS_Games_AN_GamesClient_SetViewForPopups_AN_Activity_) method. You can further customize where the pop-up appears in the screen by calling [**SetGravityForPopups().**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_GamesClient.html#SA_Android_GMS_Games_AN_GamesClient_SetGravityForPopups_System_Int32_)
 ```csharp
     using SA.Android.App;
     using SA.Android.App.View;
@@ -159,7 +159,7 @@ You can display pop-up views in your game using the **AN_GamesClient** class. Fo
 ```
 ## Signing the player out
 
-Signing-out is done via call the **SignOut()** method on the **AN_GoogleSignInClient.**
+Signing-out is done via call the [**SignOut()**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInClient.html#SA_Android_GMS_Auth_AN_GoogleSignInClient_SignOut_Action_) method on the [**AN_GoogleSignInClient.**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInClient.html)
 ```csharp
     using SA.Android.GMS.Auth;
     ...

@@ -1,12 +1,12 @@
 Achievements can be a great way to increase your users' engagement within your game. You can implement achievements in your game to encourage players to experiment with features they might not normally use, or to approach your game with entirely different play styles. Achievements can also be a fun way for players to compare their progress with each other and engage in light-hearted competition.
 
-If you haven't already done so, you might find it helpful to review the [achievements game concepts](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fgames%2Fservices%2Fcommon%2Fconcepts%2Fachievements).
+If you haven't already done so, you might find it helpful to review the [achievements game concepts](https://developers.google.com/games/services/common/concepts/achievements).
 
-To start using the achievements API, your game must first obtain an **AN_AchievementsClient** object. You can do this by calling the **Games.GetAchievementClient()** method.
+To start using the achievements API, your game must first obtain an [**AN_AchievementsClient**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_AchievementsClient.html) object. You can do this by calling the [**Games.GetAchievementClient()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Games.html#SA_Android_GMS_Games_AN_Games_GetAchievementsClient) method.
 
 ## Unlocking achievements
 
-To unlock an achievement, call the **AN_AchievementsClient.Unlock()** method and pass in the achievement ID. The following code snippet shows how your app can unlock achievements:
+To unlock an achievement, call the [**AN_AchievementsClient.Unlock()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_AchievementsClient.html#SA_Android_GMS_Games_AN_AchievementsClient_Unlock_System_String_) method and pass in the achievement ID. The following code snippet shows how your app can unlock achievements:
 ```csharp
     using SA.Android.GMS.Games;
     ...
@@ -15,7 +15,7 @@ To unlock an achievement, call the **AN_AchievementsClient.Unlock()** method and
     var client = AN_Games.GetAchievementsClient();
     client.Unlock(achievementId);
 ```
-If the achievement is of the incremental type (that is, several steps are required to unlock it), call **AN_AchievementsClient.Increment()** instead. The following code snippet shows how your app can increment the player’s achievement:
+If the achievement is of the incremental type (that is, several steps are required to unlock it), call [**AN_AchievementsClient.Increment()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_AchievementsClient.html#SA_Android_GMS_Games_AN_AchievementsClient_Increment_System_String_System_Int32_) instead. The following code snippet shows how your app can increment the player’s achievement:
 ```csharp
     using SA.Android.GMS.Games;
     ...
@@ -27,7 +27,7 @@ If the achievement is of the incremental type (that is, several steps are requir
 ```
 You do not need to write additional code to unlock the achievement; Google Play games services automatically unlocks the achievement once it reaches its required number of steps.
 
-When making calls to update and load achievements, make sure to also follow these [best practices](/redirect?url=https%3A%2F%2Fdevelopers.google.com%2Fgames%2Fservices%2Fbestpractices) to avoid exceeding your API quota.
+When making calls to update and load achievements, make sure to also follow these [best practices](https://developers.google.com/games/services/bestpractices) to avoid exceeding your API quota.
 
 ### Immediate Operations
 
@@ -55,7 +55,7 @@ The main difference is that this form of the API will attempt to update the user
 ```
 ## Displaying achievements
 
-To show a player's achievements, call **AN_AchievementsClient.GetAchievementsIntent()** to get an **AN_Intent** to create the default achievements user interface. Your game can then bring up the UI by calling **StartActivityForResult**. The following code snippet shows how your app can display the default achievement user interface.
+To show a player's achievements, call [**AN_AchievementsClient.GetAchievementsIntent()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_AchievementsClient.html#SA_Android_GMS_Games_AN_AchievementsClient_GetAchievementsIntent_Action_SA_Android_GMS_Games_AN_IntentResult__) to get an [**AN_Intent**](https://api.stansassets.com/android-native/SA.Android.Content.AN_Intent.html) to create the default achievements user interface. Your game can then bring up the UI by calling [**StartActivityForResult**](https://api.stansassets.com/android-native/SA.Android.App.AN_Activity.html#SA_Android_App_AN_Activity_StartActivityForResult_AN_Intent_Action_SA_Android_App_AN_ActivityResult__). The following code snippet shows how your app can display the default achievement user interface.
 ```csharp
     using SA.Android.App;
     using SA.Android.GMS.Games;
@@ -123,8 +123,8 @@ If instead of using the default Google Play UI, you would like to build your own
         INCREMENTAL = 1,
     }
 ```
-As you may notice the **AN_Achievement** object contains **UnlockedImageUri** property. The URL will be formatted similarly to the example below:
+As you may notice the [**AN_Achievement**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Achievement.html) object contains [**UnlockedImageUri**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Achievement.html#SA_Android_GMS_Games_AN_Achievement_UnlockedImageUri) property. The URL will be formatted similarly to the example below:
 
     content://com.google.android.gms.games.background/images/b4d1b8fd/2956
 
-This means you can't use [UnityWebRequest](/redirect?url=https%3A%2F%2Fdocs.unity3d.com%2FScriptReference%2FNetworking.UnityWebRequest.html) to download the image using this URL. Since google play stores all the images locally. In order to obtain an image that you can use in your game, you need to use [Image Manager](https://unionassets.com/android-native-pro/image-manager-818#load-an-image-by-url).
+This means you can't use [UnityWebRequest](https://docs.unity3d.com/ScriptReference/Networking.UnityWebRequest.html) to download the image using this URL. Since google play stores all the images locally. In order to obtain an image that you can use in your game, you need to use [Image Manager](https://github.com/StansAssets/com.stansassets.android-native/wiki/Image-Manager#load-an-image-by-url).

@@ -1,6 +1,6 @@
 **About**
 
-* [How to use Android Native Pro](https://github.com/StansAssets/com.stansassets.android-native/wiki/How-to-use-Android-Native-Pro)
+* [How to use](https://github.com/StansAssets/com.stansassets.android-native/wiki/How-to-use-Android-Native-Pro)
 * [Compatibility](https://github.com/StansAssets/com.stansassets.android-native/wiki/Compatibility)
 * [Unity Jar Resolver](https://github.com/StansAssets/com.stansassets.android-native/wiki/Unity-Jar-Resolver)
 * [Settings](https://github.com/StansAssets/com.stansassets.android-native/wiki/Settings)
@@ -36,7 +36,7 @@
 **Google Play**
 
 * [Getting Started](https://github.com/StansAssets/com.stansassets.android-native/wiki/Getting-Started)
-* [Android Games Sing-in](https://github.com/StansAssets/com.stansassets.android-native/wiki/Android-Games-Sing-in)
+* [Games Sing-in](https://github.com/StansAssets/com.stansassets.android-native/wiki/Android-Games-Sing-in)
 * [Server-side API Access](https://github.com/StansAssets/com.stansassets.android-native/wiki/Server-side-API-Access)
 * [Leaderboards](https://github.com/StansAssets/com.stansassets.android-native/wiki/Leaderboards)
 * [Achievements](https://github.com/StansAssets/com.stansassets.android-native/wiki/Achievements)
@@ -66,7 +66,7 @@
 * [Responding to Notification](https://github.com/StansAssets/com.stansassets.android-native/wiki/Responding-to-Notification)
 * [Notification Styles](https://github.com/StansAssets/com.stansassets.android-native/wiki/Notification-Styles)
 * [Notification Channels](https://github.com/StansAssets/com.stansassets.android-native/wiki/Notification-Channels)
-* [ApplicationIcon Badge Number](https://github.com/StansAssets/com.stansassets.android-native/wiki/ApplicationIcon-Badge-Number)
+* [App Badge Number](https://github.com/StansAssets/com.stansassets.android-native/wiki/ApplicationIcon-Badge-Number)
 
 **Firebase**
 

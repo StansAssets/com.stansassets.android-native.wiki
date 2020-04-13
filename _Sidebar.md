@@ -1,4 +1,4 @@
-**About**
+#### About
 
 * [How to use](https://github.com/StansAssets/com.stansassets.android-native/wiki/How-to-use-Android-Native-Pro)
 * [Compatibility](https://github.com/StansAssets/com.stansassets.android-native/wiki/Compatibility)

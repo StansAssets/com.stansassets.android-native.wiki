@@ -6,7 +6,7 @@
 * [Settings](https://github.com/StansAssets/com.stansassets.android-native/wiki/Settings)
 * [Preferred Images Storage](https://github.com/StansAssets/com.stansassets.android-native/wiki/Preferred-Images-Storage)
 
-**Application**
+#### Application
 
 * [Build Info](https://github.com/StansAssets/com.stansassets.android-native/wiki/Build-Info)
 * [Package Info](https://github.com/StansAssets/com.stansassets.android-native/wiki/Package-Info)
@@ -24,7 +24,7 @@
 * [Locale](https://github.com/StansAssets/com.stansassets.android-native/wiki/Locale)
 * [Wheel Picker Dialog](https://github.com/StansAssets/com.stansassets.android-native/wiki/Wheel-Picker-Dialog)
 
-**Vending**
+#### Vending
 
 * [Developer Console Setup](https://github.com/StansAssets/com.stansassets.android-native/wiki/Developer-Console-Setup)
 * [Connecting to The Service](https://github.com/StansAssets/com.stansassets.android-native/wiki/Connecting-to-The-Service)
@@ -33,7 +33,7 @@
 * [Subscriptions](https://github.com/StansAssets/com.stansassets.android-native/wiki/Subscriptions)
 * [Licensing](https://github.com/StansAssets/com.stansassets.android-native/wiki/Licensing)
 
-**Google Play**
+#### Google Play
 
 * [Getting Started](https://github.com/StansAssets/com.stansassets.android-native/wiki/Getting-Started)
 * [Games Sing-in](https://github.com/StansAssets/com.stansassets.android-native/wiki/Android-Games-Sing-in)
@@ -43,7 +43,7 @@
 * [Saved Games](https://github.com/StansAssets/com.stansassets.android-native/wiki/Saved-Games)
 * [Image Manager](https://github.com/StansAssets/com.stansassets.android-native/wiki/Image-Manager)
 
-**Social**
+#### Social
 
 * [Native Sharing](https://github.com/StansAssets/com.stansassets.android-native/wiki/Native-Sharing)
 * [Facebook](https://github.com/StansAssets/com.stansassets.android-native/wiki/Facebook)
@@ -52,14 +52,14 @@
 * [WhatsApp](https://github.com/StansAssets/com.stansassets.android-native/wiki/WhatsApp)
 * [E-mail](https://github.com/StansAssets/com.stansassets.android-native/wiki/E-mail)
 
-**Camera & Gallery**
+#### Camera & Gallery
 
 * [Getting Started](https://github.com/StansAssets/com.stansassets.android-native/wiki/Getting-Started-(Camera-&-Gallery))
 * [Save to Gallery](https://github.com/StansAssets/com.stansassets.android-native/wiki/Save-to-Gallery)
 * [Get Image or Video](https://github.com/StansAssets/com.stansassets.android-native/wiki/Get-Image-or-Video)
 * [Camera API](https://github.com/StansAssets/com.stansassets.android-native/wiki/Camera-API)
 
-**Local Notifications**
+#### Local Notifications
 
 * [Getting Started](https://github.com/StansAssets/com.stansassets.android-native/wiki/Getting-Started-(Local-Notifications))
 * [Scheduling Notifications](https://github.com/StansAssets/com.stansassets.android-native/wiki/Scheduling-Notifications)
@@ -68,18 +68,18 @@
 * [Notification Channels](https://github.com/StansAssets/com.stansassets.android-native/wiki/Notification-Channels)
 * [App Badge Number](https://github.com/StansAssets/com.stansassets.android-native/wiki/ApplicationIcon-Badge-Number)
 
-**Firebase**
+#### Firebase
 
 * [Getting Started](https://github.com/StansAssets/com.stansassets.android-native/wiki/Getting-Started-(Firebase))
 * [Cloud Messaging](https://github.com/StansAssets/com.stansassets.android-native/wiki/Cloud-Messaging)
 * [Analytics](https://github.com/StansAssets/com.stansassets.android-native/wiki/Analytics)
 
-**Contacts**
+#### Contacts
 
 * [Getting Started](https://github.com/StansAssets/com.stansassets.android-native/wiki/Getting-Started-(Contacts))
 * [Retrieving Phone Contacts](https://github.com/StansAssets/com.stansassets.android-native/wiki/Retrieving-Phone-Contacts)
 
-**Knowledge Base**
+#### Knowledge Base
 
 * [Unity Gradle & maxSdkVersion](https://github.com/StansAssets/com.stansassets.android-native/wiki/Unity-Gradle-&-maxSdkVersion)
 * [Firebase & CocoaPods Issue](https://github.com/StansAssets/com.stansassets.android-native/wiki/Firebase-&-CocoaPods-Issue)

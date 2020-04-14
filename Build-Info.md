@@ -26,10 +26,10 @@ With the [**AN_Build**](https://api.stansassets.com/android-native/SA.Android.OS
 ```
 The most common use case of [AN_Build](https://api.stansassets.com/android-native/SA.Android.OS.AN_Build.html) class is to check the current device API level. See the simple example below how you can do it using Android Native Pro:
 ```csharp
-    using SA.Android.OS;
-    ...
+using SA.Android.OS;
+...
 
-    if (AN_Build.VERSION.SDK_INT >= AN_Build.VERSION_CODES.O) {
-        //Current system runs android 8.0 oreo (api 26)
-    }
+if (AN_Build.VERSION.SDK_INT >= AN_Build.VERSION_CODES.O) {
+    //Current system runs android 8.0 oreo (api 26)
+}
 ```

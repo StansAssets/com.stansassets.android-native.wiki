@@ -15,68 +15,68 @@ Also, check out [Google guide](https://firebase.google.com/docs/analytics/unity/
 
 Use AN_FirebaseAnalytics class as an access point. See the code sample below:
 ```csharp
-    using SA.Android.Firebase.Analytics;
-    ...
+using SA.Android.Firebase.Analytics;
+...
 
-    AN_FirebaseAnalytics.LogEvent("my_event");
+AN_FirebaseAnalytics.LogEvent("my_event");
 ```
 The full methods list will be described below:
 
 **Events:**
 ```csharp
-    /// <summary>
-    /// Logs an app event.
-    /// </summary>
-    /// <param name="eventName">event name.</param>
-    public static void LogEvent(string eventName);
+/// <summary>
+/// Logs an app event.
+/// </summary>
+/// <param name="eventName">event name.</param>
+public static void LogEvent(string eventName);
 
-    /// <summary>
-    /// Logs an app event.
-    /// </summary>
-    /// <param name="eventName">event name.</param>
-    /// <param name="data">event data.</param>
-    public static void LogEvent(string eventName, IDictionary<string, object> data);
+/// <summary>
+/// Logs an app event.
+/// </summary>
+/// <param name="eventName">event name.</param>
+/// <param name="data">event data.</param>
+public static void LogEvent(string eventName, IDictionary<string, object> data);
 
-    /// <summary>
-    /// Tracking Monetization (optional).
-    /// </summary>
-    /// <param name="productId">The id of the purchased item.</param>
-    /// <param name="amount">The price of the item.</param>
-    /// <param name="currency">
-    ///  Abbreviation of the currency used for the transaction. For example “USD” (United
-    ///  States Dollars). See http:en.wikipedia.orgwikiISO_4217 for a standardized list
-    ///  of currency abbreviations.
-    /// </param>
-    public static void Transaction(string productId, float amount, string currency);
+/// <summary>
+/// Tracking Monetization (optional).
+/// </summary>
+/// <param name="productId">The id of the purchased item.</param>
+/// <param name="amount">The price of the item.</param>
+/// <param name="currency">
+///  Abbreviation of the currency used for the transaction. For example “USD” (United
+///  States Dollars). See http:en.wikipedia.orgwikiISO_4217 for a standardized list
+///  of currency abbreviations.
+/// </param>
+public static void Transaction(string productId, float amount, string currency);
 ```
 **User properties:**
 ```csharp
-    /// <summary>
-    /// Sets the minimum engagement time required before starting a session. 
-    /// The default value 10 seconds.
-    /// </summary>
-    /// <param name="timeSpan">time span</param>
-    public static void SetMinimumSessionDuration(TimeSpan timeSpan);
+/// <summary>
+/// Sets the minimum engagement time required before starting a session. 
+/// The default value 10 seconds.
+/// </summary>
+/// <param name="timeSpan">time span</param>
+public static void SetMinimumSessionDuration(TimeSpan timeSpan);
 
-    /// <summary>
-    /// Sets the duration of inactivity that terminates the current session. 
-    /// The default value is (30 minutes).
-    /// </summary>
-    /// <param name="timeSpan">time span<</param>
-    public static void SetSessionTimeoutDuration(TimeSpan timeSpan);
+/// <summary>
+/// Sets the duration of inactivity that terminates the current session. 
+/// The default value is (30 minutes).
+/// </summary>
+/// <param name="timeSpan">time span<</param>
+public static void SetSessionTimeoutDuration(TimeSpan timeSpan);
 ```
 **Tracking settings:**
 ```csharp
-    /// <summary>
-    /// Sets the user ID property.
-    /// </summary>
-    /// <param name="userId">user id.</param>
-    public static void SetUserId(string userId);
+/// <summary>
+/// Sets the user ID property.
+/// </summary>
+/// <param name="userId">user id.</param>
+public static void SetUserId(string userId);
 
-    /// <summary>
-    /// Sets a user property to a given value.
-    /// </summary>
-    /// <param name="name">property name.</param>
-    /// <param name="property">property value.</param>
-    public static void SetUserProperty(string name, string property);
+/// <summary>
+/// Sets a user property to a given value.
+/// </summary>
+/// <param name="name">property name.</param>
+/// <param name="property">property value.</param>
+public static void SetUserProperty(string name, string property);
 ```

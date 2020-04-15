@@ -17,26 +17,26 @@ Before you begin to use C# API, make sure that app licensing is enabled under th
 
 The code sample below demonstrates how to get app lincesing policy for a currently running app:
 ```csharp
-    using SA.Android.Vending.Licensing;
-    ...
+using SA.Android.Vending.Licensing;
+...
 
-    AN_LicenseChecker.CheckAccess((result) => {
-        switch(result.PolicyCode) {
-            case AN_Policy.LICENSED:
-                AN_Logger.Log("AN_LicenseChecker: LICENSED");
-                break;
-            case AN_Policy.NOT_LICENSED:
-                AN_Logger.Log("AN_LicenseChecker: NOT_LICENSED");
-                break;
-            case AN_Policy.RETRY:
-                AN_Logger.Log("AN_LicenseChecker: RETRY");
-                break;
+AN_LicenseChecker.CheckAccess((result) => {
+    switch(result.PolicyCode) {
+        case AN_Policy.LICENSED:
+            AN_Logger.Log("AN_LicenseChecker: LICENSED");
+            break;
+        case AN_Policy.NOT_LICENSED:
+            AN_Logger.Log("AN_LicenseChecker: NOT_LICENSED");
+            break;
+        case AN_Policy.RETRY:
+            AN_Logger.Log("AN_LicenseChecker: RETRY");
+            break;
 
-        }
+    }
 
-        if(result.IsFailed) {
-            Debug.Log("AN_LicenseChecker error: " + result.ErrorCode.ToString());
-        }
-    });
+    if(result.IsFailed) {
+        Debug.Log("AN_LicenseChecker error: " + result.ErrorCode.ToString());
+    }
+});
 ```
 You may learn more about App Licensing [here](https://developer.android.com/google/play/licensing/adding-licensing).

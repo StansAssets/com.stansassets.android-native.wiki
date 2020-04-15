@@ -11,7 +11,7 @@ The steps for configuring a local notification are as follows:
 
 See the code example below:
 ```csharp
-    using SA.Android.App;
+using SA.Android.App;
 using SA.Android.SupportV4.App;
 ...
 

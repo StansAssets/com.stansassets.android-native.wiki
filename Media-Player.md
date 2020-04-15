@@ -8,11 +8,11 @@ Make sure Media Player API state is **Enabled** before you use it.
 
 The [ShowRemoteVideo](https://api.stansassets.com/android-native/SA.Android.Media.AN_MediaPlayer.html#SA_Android_Media_AN_MediaPlayer_ShowRemoteVideo_System_String_Action_) method will open full-screen video player and will automatically play the video by a given URL. See the snippet below:
 ```csharp
-    using SA.Android.Media;
-    ...
+using SA.Android.Media;
+...
 
-    var movieURL = "https://videocdn.bodybuilding.com/video/mp4/62000/62792m.mp4";
-    AN_MediaPlayer.ShowRemoteVideo(movieURL, () => {
-        Debug.Log("Video closed");
-    });
+var movieURL = "https://videocdn.bodybuilding.com/video/mp4/62000/62792m.mp4";
+AN_MediaPlayer.ShowRemoteVideo(movieURL, () => {
+    Debug.Log("Video closed");
+});
 ```

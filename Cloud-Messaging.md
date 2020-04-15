@@ -4,7 +4,7 @@ Before you can use the [Firebase Cloud Messaging](https://firebase.google.com/do
 
 #### Download resources
 
-    Important: During the process, you must download a google-services.json file. 
+Important: During the process, you must download a google-services.json file. 
 
 You can [download this file](https://support.google.com/firebase/answer/7015592) again at any time.
 
@@ -14,38 +14,38 @@ The Firebase Cloud Message library will be initialized when adding handlers for 
 
 The entire setup looks like this:
 ```csharp
-    AN_FirebaseMessaging.Initialize((token) => {
-        m_tokenText.text = token;
-        AN_Logger.Log("FB Token: " + m_tokenText.text);
-    });
+AN_FirebaseMessaging.Initialize((token) => {
+    m_tokenText.text = token;
+    AN_Logger.Log("FB Token: " + m_tokenText.text);
+});
 ```
 In addition, you will need to register for the _OnMessageReceived_ event if you want to be able to receive incoming messages.
 ```csharp
-    AN_FirebaseMessaging.OnFbMessageReceived.AddListener((message) => {
-        AN_Logger.Log("msg.CollapseKey " + message.CollapseKey);
-        AN_Logger.Log("msg.Error " + message.Error);
-        AN_Logger.Log("msg.ErrorDescription " + message.ErrorDescription);
-        AN_Logger.Log("msg.MessageId " + message.MessageId);
-        AN_Logger.Log("msg.MessageType " + message.MessageType);
-        AN_Logger.Log("msg.NotificationOpened " + message.NotificationOpened);
-        AN_Logger.Log("msg.Priority " + message.Priority);
-        AN_Logger.Log("msg.RawData " + message.RawData);
-        AN_Logger.Log("msg.TO " + message.To);
+AN_FirebaseMessaging.OnFbMessageReceived.AddListener((message) => {
+    AN_Logger.Log("msg.CollapseKey " + message.CollapseKey);
+    AN_Logger.Log("msg.Error " + message.Error);
+    AN_Logger.Log("msg.ErrorDescription " + message.ErrorDescription);
+    AN_Logger.Log("msg.MessageId " + message.MessageId);
+    AN_Logger.Log("msg.MessageType " + message.MessageType);
+    AN_Logger.Log("msg.NotificationOpened " + message.NotificationOpened);
+    AN_Logger.Log("msg.Priority " + message.Priority);
+    AN_Logger.Log("msg.RawData " + message.RawData);
+    AN_Logger.Log("msg.TO " + message.To);
 
-        foreach (KeyValuePair<string, string> data in message.Data) {
-            AN_Logger.Log("data key: " + data.Key + " data value: " + data.Value);
-        }
+    foreach (KeyValuePair<string, string> data in message.Data) {
+        AN_Logger.Log("data key: " + data.Key + " data value: " + data.Value);
+    }
 
-        AN_Logger.Log("msg.link " + message.Link);
-        AN_Logger.Log("msg.TimeToLive " + message.TimeToLive);
+    AN_Logger.Log("msg.link " + message.Link);
+    AN_Logger.Log("msg.TimeToLive " + message.TimeToLive);
 
-        if (message.Notification == null)
-            return;
+    if (message.Notification == null)
+        return;
 
-        AN_Logger.Log("msg.Notification.Title " + message.Notification.Title);
-        AN_Logger.Log("msg.TitleLocalizationKey " + message.Notification.TitleLocalizationKey);
-        AN_Logger.Log("msg.Body " + message.Notification.Body);
+    AN_Logger.Log("msg.Notification.Title " + message.Notification.Title);
+    AN_Logger.Log("msg.TitleLocalizationKey " + message.Notification.TitleLocalizationKey);
+    AN_Logger.Log("msg.Body " + message.Notification.Body);
 
-        m_messageText.text = message.Notification.Body;
-    });
+    m_messageText.text = message.Notification.Body;
+});
 ```

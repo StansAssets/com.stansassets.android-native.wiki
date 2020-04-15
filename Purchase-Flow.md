@@ -2,28 +2,28 @@
 
 To start a purchase request from your app, call the [**AN_Billing.Purchase**](https://api.stansassets.com/android-native/SA.Android.Vending.Billing.AN_Billing.html#SA_Android_Vending_Billing_AN_Billing_Purchase_SA_Android_Vending_Billing_AN_Product_Action_SA_Android_Vending_Billing_AN_BillingPurchaseResult__) method Pass a reference to a [**AN_Product**](https://api.stansassets.com/android-native/SA.Android.Vending.Billing.AN_Product.html) object containing the relevant data to complete the purchase, such as the product ID (`skuId`) of the item and product type ([`SkuType.INAPP`](https://api.stansassets.com/android-native/SA.Android.Vending.BillingClient.AN_BillingClient.SkuType.html#fields) for a one-time product or [`SkuType.SUBS`](https://api.stansassets.com/android-native/SA.Android.Vending.BillingClient.AN_BillingClient.SkuType.html#fields) for a subscription).
 ```csharp
-    using SA.Android.Vending.Billing;
-    ...
+using SA.Android.Vending.Billing;
+...
 
-    var sku = new AN_SkuDetails("your.product.sku", AN_BillingClient.SkuType.inapp);  
-    var paramsBuilder = AN_BillingFlowParams.NewBuilder();
-    paramsBuilder.SetSkuDetails(sku);
-    m_BillingClient.LaunchBillingFlow(paramsBuilder.Build());
+var sku = new AN_SkuDetails("your.product.sku", AN_BillingClient.SkuType.inapp);  
+var paramsBuilder = AN_BillingFlowParams.NewBuilder();
+paramsBuilder.SetSkuDetails(sku);
+m_BillingClient.LaunchBillingFlow(paramsBuilder.Build());
 ```
 To get the result of the purchasing your class should implement interface [AN_iPurchasesUpdatedListener](https://api.stansassets.com/android-native/SA.Android.Vending.BillingClient.AN_iPurchasesUpdatedListener.html) to work with [onPurchasesUpdated](https://api.stansassets.com/android-native/SA.Android.Vending.BillingClient.AN_iPurchasesUpdatedListener.html#SA_Android_Vending_BillingClient_AN_iPurchasesUpdatedListener_onPurchasesUpdated_SA_iResult_List_SA_Android_Vending_BillingClient_AN_Purchase__):
 ```csharp
-    public void onPurchasesUpdated(SA_iResult billingResult, List<AN_Purchase> purchases)   {
-        if(billingResult.IsSucceeded)  {
-            foreach (var purchase in purchases) {
-                if (purchase.PurchaseState == AN_Purchase.State.Purchased)   {
-                    //Reward user for the item purchase
-                }                     
-            }
+public void onPurchasesUpdated(SA_iResult billingResult, List<AN_Purchase> purchases)   {
+    if(billingResult.IsSucceeded)  {
+        foreach (var purchase in purchases) {
+            if (purchase.PurchaseState == AN_Purchase.State.Purchased)   {
+                //Reward user for the item purchase
+            }                     
         }
-        else  {
-            //error
-        }
-     }
+    }
+    else  {
+        //error
+    }
+ }
 ```
 Successful purchases also generate a purchase token, which is a unique identifier representing the user and the product ID for the in-app product they purchased. Your apps can store the purchase token locally or, ideally, pass it to your secure backend server where it can be used to verify the purchase and protect against fraud. The purchase token is unique for every one-time product purchase. However, because subscriptions are purchased once and automatically renewed on a regular billing period, the purchase token for subscriptions stays the same for each billing period.
 
@@ -37,24 +37,24 @@ The user is also emailed a receipt of the transaction containing an _order ID_ o
 
 After use has successfully purchased the product, it will stay inside the user inventory, until you consume it. Also if the user will not able to purchase the same product before you consume it from the inventory. The code snippet below demonstrates how to consume the first item from user purchases.
 ```csharp
-    using SA.Android.Vending.Billing;;
-    ...
+using SA.Android.Vending.Billing;;
+...
 
-    var productPurchasedInfo = IsProductPurchased(sku);
-    var paramsBuilder = AN_ConsumeParams.NewBuilder();
-    paramsBuilder.SetPurchaseToken(productPurchasedInfo.PurchaseToken);                        
-    m_BillingClient.ConsumeAsync(paramsBuilder.Build(), this);
+var productPurchasedInfo = IsProductPurchased(sku);
+var paramsBuilder = AN_ConsumeParams.NewBuilder();
+paramsBuilder.SetPurchaseToken(productPurchasedInfo.PurchaseToken);                        
+m_BillingClient.ConsumeAsync(paramsBuilder.Build(), this);
 ```
 To get the result of the consuming your class should implement interface [AN_iConsumeResponseListener](https://api.stansassets.com/android-native/SA.Android.Vending.BillingClient.AN_iConsumeResponseListener.html) to work with [OnConsumeResponse](https://api.stansassets.com/android-native/SA.Android.Vending.BillingClient.AN_iConsumeResponseListener.html#SA_Android_Vending_BillingClient_AN_iConsumeResponseListener_OnConsumeResponse_SA_iResult_System_String_):
 ```csharp
-    public void OnConsumeResponse(SA_iResult billingResult, string purchaseToken){
-        if (billingResult.IsSucceeded) {
-            //Success
-        }
-        else {
-            //billingResult.Error
-        }
+public void OnConsumeResponse(SA_iResult billingResult, string purchaseToken){
+    if (billingResult.IsSucceeded) {
+        //Success
     }
+    else {
+        //billingResult.Error
+    }
+}
 ```
 ## Keep purchases up-to-date
 
@@ -85,60 +85,60 @@ Once you connected to the billing service, the information about user purchases 
 
 Note: You can only use **Inventory** after you successfully connected to the billing service. Before it connected to the billing service it always will have zero purchases registered. But it will have a list of the products that you specified inside the console. Once you connected products info will be updated accordingly to your application settings inside the [Google Play Console](https://play.google.com/apps/publish)
 ```csharp
-    //Purchase info
-    AN_Logger.Log("purchase.Sku: " + purchase.Sku);
-    AN_Logger.Log("purchase.Type: " + purchase.Type);
-    AN_Logger.Log("purchase.PurchaseToken: " + purchase.PurchaseToken);
-    AN_Logger.Log("purchase.IsAcknowledged: " + purchase.IsAcknowledged);
-    AN_Logger.Log("purchase.IsAutoRenewing: " + purchase.IsAutoRenewing);
-    AN_Logger.Log("purchase.Signature: " + purchase.Signature);
-    AN_Logger.Log("purchase.OrderId: " + purchase.OrderId);
-    AN_Logger.Log("purchase.PackageName: " + purchase.PackageName);
-    AN_Logger.Log("purchase.PurchaseState: " + purchase.PurchaseState);
-    AN_Logger.Log("purchase.DeveloperPayload: " + purchase.DeveloperPayload);
+//Purchase info
+AN_Logger.Log("purchase.Sku: " + purchase.Sku);
+AN_Logger.Log("purchase.Type: " + purchase.Type);
+AN_Logger.Log("purchase.PurchaseToken: " + purchase.PurchaseToken);
+AN_Logger.Log("purchase.IsAcknowledged: " + purchase.IsAcknowledged);
+AN_Logger.Log("purchase.IsAutoRenewing: " + purchase.IsAutoRenewing);
+AN_Logger.Log("purchase.Signature: " + purchase.Signature);
+AN_Logger.Log("purchase.OrderId: " + purchase.OrderId);
+AN_Logger.Log("purchase.PackageName: " + purchase.PackageName);
+AN_Logger.Log("purchase.PurchaseState: " + purchase.PurchaseState);
+AN_Logger.Log("purchase.DeveloperPayload: " + purchase.DeveloperPayload);
 
-    //Product info
-    AN_Logger.Log("skuDetails.Sku: " + skuDetails.Sku);
-    AN_Logger.Log("skuDetails.Price: " + skuDetails.Price);
-    AN_Logger.Log("skuDetails.Title: " + skuDetails.Title);
-    AN_Logger.Log("skuDetails.Description: " + skuDetails.Description);
-    AN_Logger.Log("skuDetails.FreeTrialPeriod: " + skuDetails.FreeTrialPeriod);
-    AN_Logger.Log("skuDetails.IntroductoryPrice: " + skuDetails.IntroductoryPrice);
-    AN_Logger.Log("skuDetails.IntroductoryPriceAmountMicros: " + skuDetails.IntroductoryPriceAmountMicros);
-    AN_Logger.Log("skuDetails.IntroductoryPriceCycles: " + skuDetails.IntroductoryPriceCycles);
-    AN_Logger.Log("skuDetails.IntroductoryPricePeriod: " + skuDetails.IntroductoryPricePeriod);
-    AN_Logger.Log("skuDetails.OriginalPrice: " + skuDetails.OriginalPrice);
-    AN_Logger.Log("skuDetails.OriginalPriceAmountMicros: " + skuDetails.OriginalPriceAmountMicros);
-    AN_Logger.Log("skuDetails.PriceAmountMicros: " + skuDetails.PriceAmountMicros);
-    AN_Logger.Log("skuDetails.PriceCurrencyCode: " + skuDetails.PriceCurrencyCode);
-    AN_Logger.Log("skuDetails.SubscriptionPeriod: " + skuDetails.SubscriptionPeriod);
-    AN_Logger.Log("skuDetails.IsRewarded: " + skuDetails.IsRewarded);
-    AN_Logger.Log("skuDetails.OriginalJson: " + skuDetails.OriginalJson);
+//Product info
+AN_Logger.Log("skuDetails.Sku: " + skuDetails.Sku);
+AN_Logger.Log("skuDetails.Price: " + skuDetails.Price);
+AN_Logger.Log("skuDetails.Title: " + skuDetails.Title);
+AN_Logger.Log("skuDetails.Description: " + skuDetails.Description);
+AN_Logger.Log("skuDetails.FreeTrialPeriod: " + skuDetails.FreeTrialPeriod);
+AN_Logger.Log("skuDetails.IntroductoryPrice: " + skuDetails.IntroductoryPrice);
+AN_Logger.Log("skuDetails.IntroductoryPriceAmountMicros: " + skuDetails.IntroductoryPriceAmountMicros);
+AN_Logger.Log("skuDetails.IntroductoryPriceCycles: " + skuDetails.IntroductoryPriceCycles);
+AN_Logger.Log("skuDetails.IntroductoryPricePeriod: " + skuDetails.IntroductoryPricePeriod);
+AN_Logger.Log("skuDetails.OriginalPrice: " + skuDetails.OriginalPrice);
+AN_Logger.Log("skuDetails.OriginalPriceAmountMicros: " + skuDetails.OriginalPriceAmountMicros);
+AN_Logger.Log("skuDetails.PriceAmountMicros: " + skuDetails.PriceAmountMicros);
+AN_Logger.Log("skuDetails.PriceCurrencyCode: " + skuDetails.PriceCurrencyCode);
+AN_Logger.Log("skuDetails.SubscriptionPeriod: " + skuDetails.SubscriptionPeriod);
+AN_Logger.Log("skuDetails.IsRewarded: " + skuDetails.IsRewarded);
+AN_Logger.Log("skuDetails.OriginalJson: " + skuDetails.OriginalJson);
 ```
 There is also a couple of useful methods we made for your convenience:
 
 You can check if the product was already purchased by a user. The purchase information is shared across all user devices. So this is a good practice to iterate through user purchases, to make sure all the content in your game is unlocked accordingly.
 ```csharp
-    private AN_Purchase IsProductPurchased(AN_SkuDetails skuDetails){
-        //Let's get the purchase details:
-        foreach (var purchase in m_Purchases)  {
-           if (purchase.Sku.Equals(skuDetails.Sku)) {
-              return purchase;
-           }
-        }
-        return null;
+private AN_Purchase IsProductPurchased(AN_SkuDetails skuDetails){
+    //Let's get the purchase details:
+    foreach (var purchase in m_Purchases)  {
+       if (purchase.Sku.Equals(skuDetails.Sku)) {
+          return purchase;
+       }
     }
+    return null;
+}
 ```
 You may also get the product details by its id as well:
 ```csharp
-    public static AN_SkuDetails GetSkuDetails(string sku){
-        foreach (var product in AN_Settings.Instance.InAppProducts) {
-           if (product.Sku.Equals(sku)){
-                return product;
-           }
-        }
-        return null;
+public static AN_SkuDetails GetSkuDetails(string sku){
+    foreach (var product in AN_Settings.Instance.InAppProducts) {
+       if (product.Sku.Equals(sku)){
+            return product;
+       }
     }
+    return null;
+}
 ```
 ## Test with static responses
 
@@ -156,12 +156,12 @@ There are three reserved product IDs for testing static Google Play Billing resp
 
 *   **android.test.purchased**
 
-    When you make an Google Play Billing request with this product ID, Google Play responds as though you successfully purchased an item. The response includes a JSON string, which contains fake purchase information (for example, a fake order ID).
+When you make an Google Play Billing request with this product ID, Google Play responds as though you successfully purchased an item. The response includes a JSON string, which contains fake purchase information (for example, a fake order ID).
 
 *   **android.test.canceled**
 
-    When you make an Google Play Billing request with this product ID Google Play responds as though the purchase was canceled. This can occur when an error is encountered in the order process, such as an invalid credit card, or when you cancel a user's order before it is charged.
+When you make an Google Play Billing request with this product ID Google Play responds as though the purchase was canceled. This can occur when an error is encountered in the order process, such as an invalid credit card, or when you cancel a user's order before it is charged.
 
 *   **android.test.item_unavailable**
 
-    When you make an Google Play Billing request with this product ID, Google Play responds as though the item being purchased was not listed in your application's product list.
+When you make an Google Play Billing request with this product ID, Google Play responds as though the item being purchased was not listed in your application's product list.

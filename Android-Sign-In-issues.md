@@ -27,15 +27,15 @@ Next, check that your build tool is using this certificate:
 1.  Generate your game's APK from your build tool and sign it with the desired certificate. Copy the generated APK to a temporary directory.
 2.  In the temporary directory, run the following command to unzip your APK.
 ```csharp
-    unzip YourGame.apk
+unzip YourGame.apk
 ```
 3.  Generate a private key using an RSA certificate file:
 ```csharp
-    keytool -printcert -file META-INF/CERT.RSA
+keytool -printcert -file META-INF/CERT.RSA
 ```
 Alternatively, you can generate the private key using a DSA certificate file
 ```csharp
-    keytool -printcert -file META-INF/CERT.DSA
+keytool -printcert -file META-INF/CERT.DSA
 ```
 4.  Note the sequence of hexadecimal digits on the line labeled `SHA1`
 

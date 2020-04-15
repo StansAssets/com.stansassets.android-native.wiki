@@ -16,7 +16,7 @@ Nex, Check the certificate fingerprint for the built APK
 
 1.  Find your certificate file and obtain its SHA1 fingerprint. To obtain the SHA1 fingerprint, run this command:
 
-        keytool -exportcert -alias your-key-name -keystore /path/to/your/keystore/file -list -v
+    keytool -exportcert -alias your-key-name -keystore /path/to/your/keystore/file -list -v
 
 2.  Take note of the sequence of hexadecimal digits labeled `SHA1:` in the output. That is your certificate's fingerprint.
 
@@ -27,19 +27,19 @@ Next, check that your build tool is using this certificate:
 1.  Generate your game's APK from your build tool and sign it with the desired certificate. Copy the generated APK to a temporary directory.
 2.  In the temporary directory, run the following command to unzip your APK.
 ```csharp
-        unzip YourGame.apk
+    unzip YourGame.apk
 ```
 3.  Generate a private key using an RSA certificate file:
 ```csharp
-        keytool -printcert -file META-INF/CERT.RSA
+    keytool -printcert -file META-INF/CERT.RSA
 ```
-    Alternatively, you can generate the private key using a DSA certificate file
+Alternatively, you can generate the private key using a DSA certificate file
 ```csharp
-        keytool -printcert -file META-INF/CERT.DSA
+    keytool -printcert -file META-INF/CERT.DSA
 ```
 4.  Note the sequence of hexadecimal digits on the line labeled `SHA1`
 
-    This sequence of digits should match your certificate fingerprint from the previous step. If there is a mismatch, your build tool or system is not configured to sign your application with your certificate. In this case, consult your build environment's documentation to determine how to configure it correctly and try to sign in again.
+This sequence of digits should match your certificate fingerprint from the previous step. If there is a mismatch, your build tool or system is not configured to sign your application with your certificate. In this case, consult your build environment's documentation to determine how to configure it correctly and try to sign in again.
 
 Next, check if the certificate fingerprint matches the fingerprint configured in your client ID. To do this:
 

@@ -4,8 +4,8 @@ You might be tempted to enable fullscreen mode just to maximize screen space for
 
 With Android Native Pro the full-screen mode can be enabled with few lines of code, as shown below:
 ```csharp
-    using SA.Android.App.View;
-    ...
+using SA.Android.App.View;
+...
 
-    AN_ImmersiveMode.Enable();
+AN_ImmersiveMode.Enable();
 ```

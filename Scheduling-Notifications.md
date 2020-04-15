@@ -12,22 +12,22 @@ The steps for configuring a local notification are as follows:
 See the code example below:
 ```csharp
     using SA.Android.App;
-    using SA.Android.SupportV4.App;
-    ...
+using SA.Android.SupportV4.App;
+...
 
-    var builder = new AN_NotificationCompat.Builder();
-    builder.SetContentText("Text 2");
-    builder.SetContentTitle("Title 2");
+var builder = new AN_NotificationCompat.Builder();
+builder.SetContentText("Text 2");
+builder.SetContentTitle("Title 2");
 
-    var trigger = new AN_AlarmNotificationTrigger();
-    trigger.SetDate(TimeSpan.FromSeconds(5));
+var trigger = new AN_AlarmNotificationTrigger();
+trigger.SetDate(TimeSpan.FromSeconds(5));
 
-    // Make sure you provide an unique notification requiest id
-    // for eatch request you schedule
-    int id = 1; 
-    var request = new AN_NotificationRequest(id, builder, trigger);
+// Make sure you provide an unique notification requiest id
+// for eatch request you schedule
+int id = 1; 
+var request = new AN_NotificationRequest(id, builder, trigger);
 
-    AN_NotificationManager.Schedule(request);
+AN_NotificationManager.Schedule(request);
 ```
 #### Providing a custom Icon
 
@@ -39,18 +39,18 @@ Register your icon inside editor settings as shown on a screenshot below. The ic
 
 **The icon name must contain only lowercase a-z, 0-9, or underscore.** You can now provide this icon name to a builder. Make sure you only providing a filename without path or extension. See the example below.
 ```csharp
-    using SA.Android.App;
-    using SA.Android.SupportV4.App;
-    ...
+using SA.Android.App;
+using SA.Android.SupportV4.App;
+...
 
-    var builder = new AN_NotificationCompat.Builder();
-    builder.SetContentText("Text");
-    builder.SetContentTitle("Title")
+var builder = new AN_NotificationCompat.Builder();
+builder.SetContentText("Text");
+builder.SetContentTitle("Title")
 
-    builder.SetSmallIcon("isn_icon");
+builder.SetSmallIcon("isn_icon");
 
-    var notification = builder.Build();
-    AN_NotificationManager.Notify(notification);
+var notification = builder.Build();
+AN_NotificationManager.Notify(notification);
 ```
 #### Custom icon with Android 7 or lower
 
@@ -78,45 +78,45 @@ You may provide the notification sound the same way you do this for an icon. Reg
 
 Move the resource if required. And then feel free to use it with the builder.
 ```csharp
-    using SA.Android.App;
-    using SA.Android.SupportV4.App;
-    ...
+using SA.Android.App;
+using SA.Android.SupportV4.App;
+...
 
-    var builder = new AN_NotificationCompat.Builder();
-    builder.SetContentText("Text");
-    builder.SetContentTitle("Title")
+var builder = new AN_NotificationCompat.Builder();
+builder.SetContentText("Text");
+builder.SetContentTitle("Title")
 
-    builder.SetSound("beep");
+builder.SetSound("beep");
 
-    var notification = builder.Build();
-    AN_NotificationManager.Notify(notification);
+var notification = builder.Build();
+AN_NotificationManager.Notify(notification);
 ```
 On Android 8 and later, however, the notification sound is part of the channels. If you not using [Notification Channels API](https://github.com/StansAssets/com.stansassets.android-native/wiki/Notification-Channels) you have nothing to worry about. Since Android Native plugin will automatically create and configure the channel for your notification. But if you decide to use [Notification Channels API](https://github.com/StansAssets/com.stansassets.android-native/wiki/Notification-Channels) you'll need to provide a custom sound for the notification build (for Android versions below 8) and to the notification channel (for Android version >=8). See the example below:
 ```csharp
-    using SA.Android.App;
-    using SA.Android.SupportV4.App;
-    ...
+using SA.Android.App;
+using SA.Android.SupportV4.App;
+...
 
-    string channelId = "my_channel_id";
-    string name = "My Channel Name";
-    string description = "My Channel Description";
-    var importance = AN_NotificationManager.Importance.DEFAULT;
+string channelId = "my_channel_id";
+string name = "My Channel Name";
+string description = "My Channel Description";
+var importance = AN_NotificationManager.Importance.DEFAULT;
 
-    AN_NotificationChannel channel = new AN_NotificationChannel(channelId, name, importance);
-    channel.Description = description;
-    channel.Sound = "beep";
-    // you can check if channel exists before re-recreating it
-    AN_NotificationManager.CreateNotificationChannel(channel);
+AN_NotificationChannel channel = new AN_NotificationChannel(channelId, name, importance);
+channel.Description = description;
+channel.Sound = "beep";
+// you can check if channel exists before re-recreating it
+AN_NotificationManager.CreateNotificationChannel(channel);
 
-    var builder = new AN_NotificationCompat.Builder();
-    builder.SetChanelId(channelId);
-    builder.SetContentText("Text");
-    builder.SetContentTitle("Title")
+var builder = new AN_NotificationCompat.Builder();
+builder.SetChanelId(channelId);
+builder.SetContentText("Text");
+builder.SetContentTitle("Title")
 
-    builder.SetSound("beep");
+builder.SetSound("beep");
 
-    var notification = builder.Build();
-    AN_NotificationManager.Notify(notification);
+var notification = builder.Build();
+AN_NotificationManager.Notify(notification);
 ```
 ### Canceling Notifications
 
@@ -126,31 +126,31 @@ There are several methods you can operate.
 
 If you need to remove already delivered notification. You may use the [**Cancel(int Identifier)**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html#SA_Android_App_AN_NotificationManager_Cancel_System_Int32_) method for that purpose:
 ```csharp
-    using SA.Android.App;
-    ...
+using SA.Android.App;
+...
 
-    AN_NotificationManager.Cancel(your_request_id);
+AN_NotificationManager.Cancel(your_request_id);
 ```
 Or you can remove all of the delivered notifications with the [**CancelAll**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html#SA_Android_App_AN_NotificationManager_CancelAll) method.
 ```csharp
-    using SA.Android.App;
-    ...
+using SA.Android.App;
+...
 
-    AN_NotificationManager.CancelAll();
+AN_NotificationManager.CancelAll();
 ```
 When you need to unschedule notification that wasn't yet delivered, use [**Unschedule(int Identifier)**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html#SA_Android_App_AN_NotificationManager_Unschedule_SA_Android_App_AN_NotificationRequest_) method
 ```csharp
-    using SA.Android.App;
-    ...
+using SA.Android.App;
+...
 
-    AN_NotificationManager.Unschedule(your_request_id);
+AN_NotificationManager.Unschedule(your_request_id);
 ```
 We also provide [**UnscheduleAll**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html#SA_Android_App_AN_NotificationManager_UnscheduleAll) method, but with certain limitations. The Android platform does not provide scheduling /unscheduled API. So we have to implement it on our own. Android Native will requests id's you schedule using Unity [PlayerPrefs](https://docs.unity3d.com/ScriptReference/PlayerPrefs.html), and will use that saved list when you call the [**UnscheduleAll**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html#SA_Android_App_AN_NotificationManager_Unschedule_SA_Android_App_AN_NotificationRequest_) method. Request Id is saved when [**Schedule**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html#SA_Android_App_AN_NotificationManager_Schedule_SA_Android_App_AN_NotificationRequest_) method is called. I will not use [PlayerPrefs](https://docs.unity3d.com/ScriptReference/PlayerPrefs.html)[. Save](https://docs.unity3d.com/ScriptReference/PlayerPrefs.Save.html) to not cause any potential hiccups. But you are welcome to add [PlayerPrefs](https://docs.unity3d.com/ScriptReference/PlayerPrefs.html)[.Save](https://docs.unity3d.com/ScriptReference/PlayerPrefs.Save.html) after notification is Scheduled, to make sure that plugin 100% will not lose that record, but make sure you not doing this during a gameplay.
 
 Also if you call [PlayerPrefs.DeleteAll](https://docs.unity3d.com/ScriptReference/PlayerPrefs.html) it will also a clear list of saved id's used by a plugin, and can potential y prevent some notifications to be unscheduled when [**UnscheduleAll**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html#SA_Android_App_AN_NotificationManager_UnscheduleAll) is called.
 ```csharp
-    using SA.Android.App;
-    ...
+using SA.Android.App;
+...
 
-    AN_NotificationManager.UnscheduleAll();
+AN_NotificationManager.UnscheduleAll();
 ```

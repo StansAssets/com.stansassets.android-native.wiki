@@ -20,20 +20,20 @@ If your app needs a dangerous permission, you must check whether you have that p
 
 To check if you have a permission, call the [**AN_PermissionsManager.CheckSelfPermission**](https://api.stansassets.com/android-native/SA.Android.App.AN_PermissionsManager.html#SA_Android_App_AN_PermissionsManager_CheckSelfPermission_AMM_ManifestPermission_) method. For example, this snippet shows how to check if the activity has permission to write to read contacts:
 ```csharp
-    using SA.Android.Manifest;
-    using SA.Android.Content.Pm;
-    using SA.Android.SupportV4.App;
-    ...
+using SA.Android.Manifest;
+using SA.Android.Content.Pm;
+using SA.Android.SupportV4.App;
+...
 
-    var state = AN_PermissionsManager.CheckSelfPermission(AMM_ManifestPermission.READ_CONTACTS);
-    switch (state) {
-        case AN_PackageManager.PermissionState.Granted:
-            Debug.Log("READ_CONTACTS Permission Granted");
-            break;
-        case AN_PackageManager.PermissionState.Denied:
-            Debug.Log("READ_CONTACTS Permission Denied");
-            break;
-    }
+var state = AN_PermissionsManager.CheckSelfPermission(AMM_ManifestPermission.READ_CONTACTS);
+switch (state) {
+    case AN_PackageManager.PermissionState.Granted:
+        Debug.Log("READ_CONTACTS Permission Granted");
+        break;
+    case AN_PackageManager.PermissionState.Denied:
+        Debug.Log("READ_CONTACTS Permission Denied");
+        break;
+}
 ```
 If the app has the permission, the method returns **Granted** and the app can proceed with the operation. If the app does not have the permission, the method returns **Denied**, and the app has to explicitly ask the user for permission.
 
@@ -43,13 +43,13 @@ In some circumstances, you want to help the user understand why your app needs a
 
 One approach you might use is to provide an explanation only if the user has already denied that permission request. Android provides a utility method, [**ShouldShowRequestPermissionRationale**](https://api.stansassets.com/android-native/SA.Android.App.AN_PermissionsManager.html#SA_Android_App_AN_PermissionsManager_ShouldShowRequestPermissionRationale_AMM_ManifestPermission_), that returns `true` if the user has previously denied the request, and returns `false` if a user has denied a permission and selected the **Don't ask again** option in the permission request dialog, or if a device policy prohibits the permission.
 ```csharp
-    using SA.Android.Manifest;
-    using SA.Android.Content.Pm;
-    using SA.Android.SupportV4.App;
-    ...
+using SA.Android.Manifest;
+using SA.Android.Content.Pm;
+using SA.Android.SupportV4.App;
+...
 
-    bool result = AN_PermissionsManager.ShouldShowRequestPermissionRationale(AMM_ManifestPermission.READ_CONTACTS);
-    Debug.Log("ShouldShowRequestPermissionRationale: " + result.ToString());
+bool result = AN_PermissionsManager.ShouldShowRequestPermissionRationale(AMM_ManifestPermission.READ_CONTACTS);
+Debug.Log("ShouldShowRequestPermissionRationale: " + result.ToString());
 ```
 If a user keeps trying to use functionality that requires a permission, but keeps denying the permission request, that probably means the user doesn't understand why the app needs permission to provide that functionality. In a situation like that, it's probably a good idea to show an explanation.
 
@@ -61,22 +61,22 @@ If your app doesn't already have the permission it needs, the app must call one 
 
 The following code checks if the app has permission to read the user's contacts. If it does not have permission it checks if it should show an explanation for needing the permission, and if no explanation is needed, it requests the permission:
 ```csharp
-    using SA.Android.Manifest;
-    using SA.Android.Content.Pm;
-    using SA.Android.SupportV4.App;
-    ...
+using SA.Android.Manifest;
+using SA.Android.Content.Pm;
+using SA.Android.SupportV4.App;
+...
 
-    List<AMM_ManifestPermission> permissions = new List<AMM_ManifestPermission>();
+List<AMM_ManifestPermission> permissions = new List<AMM_ManifestPermission>();
 
-    permissions.Add(AMM_ManifestPermission.READ_CONTACTS);
-    permissions.Add(AMM_ManifestPermission.WRITE_CONTACTS);
+permissions.Add(AMM_ManifestPermission.READ_CONTACTS);
+permissions.Add(AMM_ManifestPermission.WRITE_CONTACTS);
 
-    AN_PermissionsManager.RequestPermissions(permissions.ToArray(), (result) => {
-        foreach(var responce in result.GrantResults) {
-            Debug.Log("RequestPermissions:");
-            Debug.Log(responce.Permission.ToString() + " / " + responce.GrantResult.ToString());
-        }
-    });
+AN_PermissionsManager.RequestPermissions(permissions.ToArray(), (result) => {
+    foreach(var responce in result.GrantResults) {
+        Debug.Log("RequestPermissions:");
+        Debug.Log(responce.Permission.ToString() + " / " + responce.GrantResult.ToString());
+    }
+});
 ```
 The dialog box shown by the system describes the [permission group](https://developer.android.com/guide/topics/security/permissions.html#perm-groups) your app needs access to; it does not list the specific permission. For example, if you request the [`READ_CONTACTS`](https://developer.android.com/reference/android/Manifest.permission.html#READ_CONTACTS) permission, the system dialog box just says your app needs access to the device's contacts. The user only needs to grant permission once for each permission group. If your app requests any other permissions in that group (that are listed in your app manifest), the system automatically grants them.
 
@@ -92,25 +92,25 @@ Simplified API
 
 The plugin also provides the simplified API for work with permissions.
 ```csharp
-    using SA.Android.App;
-    ...
+using SA.Android.App;
+...
 
-    AN_PermissionsUtility.TryToResolvePermission(AMM_ManifestPermission.READ_CONTACTS, (granted) => {
-        if(granted) {
-            //authorized
-        } else {
-           //declined
-        }
-    });
+AN_PermissionsUtility.TryToResolvePermission(AMM_ManifestPermission.READ_CONTACTS, (granted) => {
+    if(granted) {
+        //authorized
+    } else {
+       //declined
+    }
+});
 
-    AN_PermissionsUtility.TryToResolvePermission(
-    new [] { AMM_ManifestPermission.READ_EXTERNAL_STORAGE, AMM_ManifestPermission.WRITE_EXTERNAL_STORAGE },
-    (granted) => {
-        if(granted) {
-        	 //authorized
-        } else {
-        	//declined
-        }
-    });
+AN_PermissionsUtility.TryToResolvePermission(
+new [] { AMM_ManifestPermission.READ_EXTERNAL_STORAGE, AMM_ManifestPermission.WRITE_EXTERNAL_STORAGE },
+(granted) => {
+    if(granted) {
+         //authorized
+    } else {
+        //declined
+    }
+});
 ```
 To provide the best user experience when asking for app permissions, also see [App Permissions Best Practices](https://developer.android.com/training/permissions/usage-notes.html).

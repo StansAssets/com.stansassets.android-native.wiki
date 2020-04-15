@@ -16,21 +16,21 @@ For example, you might want to disable notification badges in the following situ
 
 The following sample code illustrates how to hide badges for a notification channel:
 ```csharp
-    using SA.Android.App;
-    ...
+using SA.Android.App;
+...
 
-    var channelId = "my_channel_id";
-    var name = "My Channel Name";
-    var description = "My Channel Description";
-    var importance = AN_NotificationManager.Importance.DEFAULT;
+var channelId = "my_channel_id";
+var name = "My Channel Name";
+var description = "My Channel Description";
+var importance = AN_NotificationManager.Importance.DEFAULT;
 
-    AN_NotificationChannel channel = new AN_NotificationChannel(channelId, name, importance);
-    channel.Description = description;
-    channel.SetShowBadge(false);
+AN_NotificationChannel channel = new AN_NotificationChannel(channelId, name, importance);
+channel.Description = description;
+channel.SetShowBadge(false);
 
-    // Register the channel with the system; you can't change the importance
-    // or other notification behaviors after this
-    AN_NotificationManager.CreateNotificationChannel(channel);
+// Register the channel with the system; you can't change the importance
+// or other notification behaviors after this
+AN_NotificationManager.CreateNotificationChannel(channel);
 ```
 ### Set custom notification count
 
@@ -38,18 +38,18 @@ By default, each notification increments a number displayed on the long- press m
 
 To set a custom number, call [**setNumber()**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationCompat.Builder.html#SA_Android_App_AN_NotificationCompat_Builder_SetNumber_System_Int32_) on the notification, as shown here:
 ```csharp
-    using SA.Android.App;
-    ...
+using SA.Android.App;
+...
 
-    var channelId = "my_channel_id";
-    var builder = new AN_NotificationCompat.Builder();
-    builder.SetChanelId(channelId);
-    builder.SetContentTitle("New Messages");
-    builder.SetContentText("You've received 3 new messages.");
-    builder.SetSmallIcon("custom_icon");
-    builder.SetNumber(messageCount);
+var channelId = "my_channel_id";
+var builder = new AN_NotificationCompat.Builder();
+builder.SetChanelId(channelId);
+builder.SetContentTitle("New Messages");
+builder.SetContentText("You've received 3 new messages.");
+builder.SetSmallIcon("custom_icon");
+builder.SetNumber(messageCount);
 
-    var notification = builder.Build();
+var notification = builder.Build();
 ```
 ### Modify a notification's long-press menu icon
 
@@ -57,16 +57,16 @@ The long-press menu displays the large or small icon associated with a notificat
 
 By default, the system displays a large icon, but you can call [**AN_NotificationCompat.Builder.setBadgeIconType()**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationCompat.Builder.html#SA_Android_App_AN_NotificationCompat_Builder_SetBadgeIconType_System_Int32_) and pass in the [**BADGE_ICON_SMALL**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationCompat.html#SA_Android_App_AN_NotificationCompat_BADGE_ICON_SMALL) constant to display the small icon.
 ```csharp
-    using SA.Android.App;
-    ...
+using SA.Android.App;
+...
 
-    var channelId = "my_channel_id";
-    var builder = new AN_NotificationCompat.Builder();
-    builder.SetChanelId(channelId);
-    builder.SetContentTitle("New Messages");
-    builder.SetContentText("You've received 3 new messages.");
-    builder.SetSmallIcon("custom_icon");
-    builder.SetBadgeIconType(AN_NotificationCompat.BADGE_ICON_SMALL);
+var channelId = "my_channel_id";
+var builder = new AN_NotificationCompat.Builder();
+builder.SetChanelId(channelId);
+builder.SetContentTitle("New Messages");
+builder.SetContentText("You've received 3 new messages.");
+builder.SetSmallIcon("custom_icon");
+builder.SetBadgeIconType(AN_NotificationCompat.BADGE_ICON_SMALL);
 
-    var notification = builder.Build();
+var notification = builder.Build();
 ```

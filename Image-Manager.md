@@ -6,11 +6,11 @@ Note that this does not support arbitrary URIs - the URI must be something that 
 
 Provided URL format should be similar to the example below:
 
-content://com.google.android.gms.games.background/images/b4d1b8fd/2956
+    content://com.google.android.gms.games.background/images/b4d1b8fd/2956
 
 So for example, we have the RawImage object
 
-[SerializeField] RawImage m_userAvatar;
+    [SerializeField] RawImage m_userAvatar;
 
 and we want to assign a current signed player <span>avatar</span> image to it. See the code sample below:
 ```csharp

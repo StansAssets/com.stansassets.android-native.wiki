@@ -4,21 +4,21 @@ In order to access Google Play games services functionality, your game needs to 
 
 Before you begin to use any GMS API, you should consider checking if you can use GMS API on this device at all. The [**AN_GoogleApiAvailability**](https://api.stansassets.com/android-native/SA.Android.GMS.Common.AN_GoogleApiAvailability.html) is a helper class for verifying that the Google Play services APK is available and up-to-date on this device. With its help, you can check if GMS API is available on a current device, and if it's not, you may try to resolve the issue. See the example below:
 ```csharp
-    using SA.Android.GMS.Common;
+using SA.Android.GMS.Common;
 
-    int responce =  AN_GoogleApiAvailability.IsGooglePlayServicesAvailable();
-    if(responce == AN_ConnectionResult.SUCCESS) {
-        // All good you can use GMS API
-    } else {
-        Debug.Log("Google Api not avaliable on current device, trying to resolve");
-        AN_GoogleApiAvailability.MakeGooglePlayServicesAvailable((result) => {
-            if(result.IsSucceeded) {
-               // Issue resolved you can use GMS API now
-            } else {
-               // Failed to resolve, all attempts to use GMS API on this device will fail
-            }
-        });
-    }
+int responce =  AN_GoogleApiAvailability.IsGooglePlayServicesAvailable();
+if(responce == AN_ConnectionResult.SUCCESS) {
+    // All good you can use GMS API
+} else {
+    Debug.Log("Google Api not avaliable on current device, trying to resolve");
+    AN_GoogleApiAvailability.MakeGooglePlayServicesAvailable((result) => {
+        if(result.IsSucceeded) {
+           // Issue resolved you can use GMS API now
+        } else {
+           // Failed to resolve, all attempts to use GMS API on this device will fail
+        }
+    });
+}
 ```
 ## Implementing player sign-in
 
@@ -31,12 +31,12 @@ To create a sign-in client, follow these steps:
 
 To determine if a player has already signed-in, you can call the [**AN_GoogleSignIn.getLastSignedInAccount()**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignIn.html#SA_Android_GMS_Auth_AN_GoogleSignIn_GetLastSignedInAccount) method and check if it returns **null**.
 ```csharp
-    using SA.Android.GMS.Auth;
-    ...
+using SA.Android.GMS.Auth;
+...
 
-    private boolean isSignedIn() {
-      return AN_GoogleSignIn.GetLastSignedInAccount() != null;
-    }
+private boolean isSignedIn() {
+  return AN_GoogleSignIn.GetLastSignedInAccount() != null;
+}
 ```
 ### Performing silent sign-in
 
@@ -48,27 +48,27 @@ Since the state of the signed-in player can change when the activity is not in t
 
 The following code snippet shows how your app can perform silent sign-in:
 ```csharp
-    using SA.Android.GMS.Auth;
-    ...
+using SA.Android.GMS.Auth;
+...
 
-    AN_GoogleSignInOptions.Builder builder = new AN_GoogleSignInOptions.Builder(AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN);
-    builder.RequestId();
-    builder.RequestEmail();
-    builder.RequestProfile();
+AN_GoogleSignInOptions.Builder builder = new AN_GoogleSignInOptions.Builder(AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN);
+builder.RequestId();
+builder.RequestEmail();
+builder.RequestProfile();
 
-    AN_GoogleSignInOptions gso = builder.Build();
-    AN_GoogleSignInClient client = AN_GoogleSignIn.GetClient(gso);
-    AN_Logger.Log("SignInNoSilent Start ");
+AN_GoogleSignInOptions gso = builder.Build();
+AN_GoogleSignInClient client = AN_GoogleSignIn.GetClient(gso);
+AN_Logger.Log("SignInNoSilent Start ");
 
-    client.SilentSignIn((signInResult) => {
-        AN_Logger.Log("Sign In StatusCode: " + signInResult.StatusCode);
-        if (signInResult.IsSucceeded) {
-            AN_Logger.Log("SignIn Succeeded");
-            UpdateUIWithAccount(signInResult.Account);
-        } else {
-            AN_Logger.Log("SignIn filed: " + signInResult.Error.FullMessage);
-        }
-    });
+client.SilentSignIn((signInResult) => {
+    AN_Logger.Log("Sign In StatusCode: " + signInResult.StatusCode);
+    if (signInResult.IsSucceeded) {
+        AN_Logger.Log("SignIn Succeeded");
+        UpdateUIWithAccount(signInResult.Account);
+    } else {
+        AN_Logger.Log("SignIn filed: " + signInResult.Error.FullMessage);
+    }
+});
 ```
 If the silent sign-in attempt fails, you can analyze the **signInResult.Error.Message** and **signInResult.Error.Code** fields. From example A status code of [**AN_CommonStatusCodes.SIGN_IN_REQUIRED**](https://api.stansassets.com/android-native/SA.Android.GMS.Common.AN_CommonStatusCodes.html#fields) indicates that the player needs to take explicit action to sign-in. In this case, your app should launch an interactive sign-in flow as described in the next section.
 
@@ -78,34 +78,34 @@ To sign in with player interaction, your app needs to launch the sign-in intent.
 
 As an example of how to perform the sign-in interactively, see the snippet below:
 ```csharp
-    using SA.Android.GMS.Auth;
-    ...
+using SA.Android.GMS.Auth;
+...
 
-    AN_GoogleSignInOptions.Builder builder = new AN_GoogleSignInOptions.Builder(AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN);
+AN_GoogleSignInOptions.Builder builder = new AN_GoogleSignInOptions.Builder(AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN);
 
-    //Google play documentation syas that
-    // you don't need to use this, however, we recommend you still
-    // add those option to your Sing In builder. Some version of play service lib
-    // may retirn a signed account with all fileds empty if you will not add this.
-    // However according to the google documentation this step isn't required
-    // So the decision is up to you.
-    builder.RequestId();
-    builder.RequestEmail();
-    builder.RequestProfile();
+//Google play documentation syas that
+// you don't need to use this, however, we recommend you still
+// add those option to your Sing In builder. Some version of play service lib
+// may retirn a signed account with all fileds empty if you will not add this.
+// However according to the google documentation this step isn't required
+// So the decision is up to you.
+builder.RequestId();
+builder.RequestEmail();
+builder.RequestProfile();
 
-    AN_GoogleSignInOptions gso = builder.Build();
-    AN_GoogleSignInClient client = AN_GoogleSignIn.GetClient(gso);
+AN_GoogleSignInOptions gso = builder.Build();
+AN_GoogleSignInClient client = AN_GoogleSignIn.GetClient(gso);
 
-    AN_Logger.Log("Starting the default Sign in flow");
-    client.SignIn((signInResult) => {
-        AN_Logger.Log("Sign In StatusCode: " + signInResult.StatusCode);
-        if (signInResult.IsSucceeded) {
-            AN_Logger.Log("SignIn Succeeded");
-            UpdateUIWithAccount(signInResult.Account);
-        } else {
-            AN_Logger.Log("SignIn filed: " + signInResult.Error.FullMessage);
-        }
-    });
+AN_Logger.Log("Starting the default Sign in flow");
+client.SignIn((signInResult) => {
+    AN_Logger.Log("Sign In StatusCode: " + signInResult.StatusCode);
+    if (signInResult.IsSucceeded) {
+        AN_Logger.Log("SignIn Succeeded");
+        UpdateUIWithAccount(signInResult.Account);
+    } else {
+        AN_Logger.Log("SignIn filed: " + signInResult.Error.FullMessage);
+    }
+});
 ```
 ## Retrieving player information
 
@@ -115,29 +115,29 @@ The [**AN_GoogleSignInAccount**](https://api.stansassets.com/android-native/SA.A
 *   Use the [**AN_PlayersClient**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_PlayersClient.html) methods to asynchronously load the [**AN_Player**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html) object that contains a player’s information. For example, you can call [**GetCurrentPlayer()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_PlayersClient.html#SA_Android_GMS_Games_AN_PlayersClient_GetCurrentPlayer_Action_AN_SerializedObjectResult_SA_Android_GMS_Games_AN_Player___) to load the currently signed-in player. If the callback returns an error with status a code of [**SIGN_IN_REQUIRED**](https://api.stansassets.com/android-native/SA.Android.GMS.Common.AN_CommonStatusCodes.html#fields), this indicates that the player needs to be re-authenticated. To do this, you need [to sign in the player interactively](https://github.com/StansAssets/com.stansassets.android-native/wiki/Android-Games-Sing-in#performing-interactive-sign-in).
 *   If the task successfully returns the [**AN_Player**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html) object, you can then call the methods of the [**AN_Player**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html) object to retrieve specific player details (for example, [**DisplayName**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html#SA_Android_GMS_Games_AN_Player_DisplayName) or [**Id**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html#SA_Android_GMS_Games_AN_Player_PlayerId)).
 ```csharp
-    using SA.Android.GMS.Games;
-    ...
+using SA.Android.GMS.Games;
+...
 
-    AN_PlayersClient client = AN_Games.GetPlayersClient();
-    client.GetCurrentPlayer((result) => {
-        if(result.IsSucceeded) {
-            AN_Player player = result.Data;
-            //Printing player info:
-            AN_Logger.Log("player.Id: " + player.Id);
-            AN_Logger.Log("player.Title: " + player.Title);
-            AN_Logger.Log("player.DisplayName: " + player.DisplayName);
-            AN_Logger.Log("player.HiResImageUri: " + player.HiResImageUri);
-            AN_Logger.Log("player.IconImageUri: " + player.IconImageUri);
-            AN_Logger.Log("player.HasIconImage: " + player.HasIconImage);
-            AN_Logger.Log("player.HasHiResImage: " + player.HasHiResImage);
-        } else {
-            AN_Logger.Log("Failed to load Current Player " + result.Error.FullMessage);
-        }
-    });
+AN_PlayersClient client = AN_Games.GetPlayersClient();
+client.GetCurrentPlayer((result) => {
+    if(result.IsSucceeded) {
+        AN_Player player = result.Data;
+        //Printing player info:
+        AN_Logger.Log("player.Id: " + player.Id);
+        AN_Logger.Log("player.Title: " + player.Title);
+        AN_Logger.Log("player.DisplayName: " + player.DisplayName);
+        AN_Logger.Log("player.HiResImageUri: " + player.HiResImageUri);
+        AN_Logger.Log("player.IconImageUri: " + player.IconImageUri);
+        AN_Logger.Log("player.HasIconImage: " + player.HasIconImage);
+        AN_Logger.Log("player.HasHiResImage: " + player.HasHiResImage);
+    } else {
+        AN_Logger.Log("Failed to load Current Player " + result.Error.FullMessage);
+    }
+});
 ```
 As you may notice the [**AN_Player**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html) object contains [**HiResImageUri**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html#SA_Android_GMS_Games_AN_Player_HiResImageUri) and [**IconImageUri**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Player.html#SA_Android_GMS_Games_AN_Player_IconImageUri) properties. Those URLs will be formatted similar to the example below:
 
-    content://com.google.android.gms.games.background/images/b4d1b8fd/2956
+content://com.google.android.gms.games.background/images/b4d1b8fd/2956
 
 This means you can't use [UnityWebRequest](https://docs.unity3d.com/ScriptReference/Networking.UnityWebRequest.html) to download the image using this URL. Since google play stores all the images locally. In order to obtain an image that you can use in your game, you need to use [Image Manager](https://github.com/StansAssets/com.stansassets.android-native/wiki/Image-Manager#load-an-image-by-url).
 
@@ -145,41 +145,41 @@ This means you can't use [UnityWebRequest](https://docs.unity3d.com/ScriptRefere
 
 You can display pop-up views in your game using the [**AN_GamesClient**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_GamesClient.html) class. For example, your game can display a “Welcome back” or an “Achievements unlocked” pop-up. To allow Google Play games services to launch pop-ups in views in your game, call the [**SetViewForPopups()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_GamesClient.html#SA_Android_GMS_Games_AN_GamesClient_SetViewForPopups_AN_Activity_) method. You can further customize where the pop-up appears in the screen by calling [**SetGravityForPopups().**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_GamesClient.html#SA_Android_GMS_Games_AN_GamesClient_SetGravityForPopups_System_Int32_)
 ```csharp
-    using SA.Android.App;
-    using SA.Android.App.View;
-    using SA.Android.GMS.Games;
-    ...
+using SA.Android.App;
+using SA.Android.App.View;
+using SA.Android.GMS.Games;
+...
 
-    //When Sign in is finished with successes
-    var gamesClient = AN_Games.GetGamesClient();
-    gamesClient.SetViewForPopups(AN_MainActivity.Instance);
+//When Sign in is finished with successes
+var gamesClient = AN_Games.GetGamesClient();
+gamesClient.SetViewForPopups(AN_MainActivity.Instance);
 
-    //optionally
-    gamesClient.SetGravityForPopups(AN_Gravity.TOP | AN_Gravity.CENTER_HORIZONTAL);
+//optionally
+gamesClient.SetGravityForPopups(AN_Gravity.TOP | AN_Gravity.CENTER_HORIZONTAL);
 ```
 ## Signing the player out
 
 Signing-out is done via call the [**SignOut()**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInClient.html#SA_Android_GMS_Auth_AN_GoogleSignInClient_SignOut_Action_) method on the [**AN_GoogleSignInClient.**](https://api.stansassets.com/android-native/SA.Android.GMS.Auth.AN_GoogleSignInClient.html)
 ```csharp
-    using SA.Android.GMS.Auth;
-    ...
+using SA.Android.GMS.Auth;
+...
 
-    AN_GoogleSignInOptions gso = new AN_GoogleSignInOptions.Builder(AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN).Build(); 
-    AN_GoogleSignInClient client = AN_GoogleSignIn.GetClient(gso);
+AN_GoogleSignInOptions gso = new AN_GoogleSignInOptions.Builder(AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN).Build(); 
+AN_GoogleSignInClient client = AN_GoogleSignIn.GetClient(gso);
 
-    client.SignOut(() => {
-        ClearAccountUI();
-    });
+client.SignOut(() => {
+    ClearAccountUI();
+});
 ```
 Applications are required to provide users that are signed in with Google the ability to disconnect their Google account from the app. If the user deletes their account, you must delete the information that your app obtained from the Google APIs. You can also use **RevokeAccess.** Method revokes access given to the current application. Future sign-in attempts will require the user to re-consent to all requested scopes.
 ```csharp
-    using SA.Android.GMS.Auth;
-    ...
+using SA.Android.GMS.Auth;
+...
 
-    AN_GoogleSignInOptions gso = new AN_GoogleSignInOptions.Builder(AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN).Build(); 
-    AN_GoogleSignInClient client = AN_GoogleSignIn.GetClient(gso);
+AN_GoogleSignInOptions gso = new AN_GoogleSignInOptions.Builder(AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN).Build(); 
+AN_GoogleSignInClient client = AN_GoogleSignIn.GetClient(gso);
 
-    client.RevokeAccess (() => {
-        ClearAccountUI();
-    });
+client.RevokeAccess (() => {
+    ClearAccountUI();
+});
 ```

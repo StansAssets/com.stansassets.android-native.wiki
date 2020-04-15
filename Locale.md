@@ -4,12 +4,12 @@ The Java Virtual Machine sets the default locale during startup based on the hos
 
 See the code snippet how to print locale info below:
 ```csharp
-    using SA.Android.App.Utils; 
-    ...
+using SA.Android.App.Utils; 
+...
 
-    var currentLocale = AN_Locale.GetDefault();
-    Debug.Log("currentLocale.CountryCode: " + currentLocale.CountryCode);
-    Debug.Log("currentLocale.CurrencyCode: " + currentLocale.CurrencyCode);
-    Debug.Log("currentLocale.LanguageCode: " + currentLocale.LanguageCode);
-    Debug.Log("currentLocale.CurrencySymbol: " + currentLocale.CurrencySymbol);
+var currentLocale = AN_Locale.GetDefault();
+Debug.Log("currentLocale.CountryCode: " + currentLocale.CountryCode);
+Debug.Log("currentLocale.CurrencyCode: " + currentLocale.CurrencyCode);
+Debug.Log("currentLocale.LanguageCode: " + currentLocale.LanguageCode);
+Debug.Log("currentLocale.CurrencySymbol: " + currentLocale.CurrencySymbol);
 ```

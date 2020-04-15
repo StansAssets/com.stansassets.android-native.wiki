@@ -18,20 +18,20 @@ To create a notification channel, follow these steps:
 2.  Optionally, specify the description that the user sees in the system settings with **SetDescription**().
 3.  Register the notification channel by passing it to [**CreateNotificationChannel**()](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html#SA_Android_App_AN_NotificationManager_CreateNotificationChannel_SA_Android_App_AN_NotificationChannel_).
 ```csharp
-    using SA.Android.OS;
-    using SA.Android.App;
-    ...
-    string channelId = "my_channel_id";
-    string name = "My Channel Name";
-    string description = "My Channel Description";
-    var importance = AN_NotificationManager.Importance.DEFAULT;
+using SA.Android.OS;
+using SA.Android.App;
+...
+string channelId = "my_channel_id";
+string name = "My Channel Name";
+string description = "My Channel Description";
+var importance = AN_NotificationManager.Importance.DEFAULT;
 
-    AN_NotificationChannel channel = new AN_NotificationChannel(channelId, name, importance);
-    channel.Description = description;
+AN_NotificationChannel channel = new AN_NotificationChannel(channelId, name, importance);
+channel.Description = description;
 
-    // Register the channel with the system; you can't change the importance
-    // or other notification behaviors after this
-    AN_NotificationManager.CreateNotificationChannel(channel);
+// Register the channel with the system; you can't change the importance
+// or other notification behaviors after this
+AN_NotificationManager.CreateNotificationChannel(channel);
 ```
 Creating an existing notification channel with its original values performs no operation, so it's safe to call this code when starting an app.
 
@@ -45,28 +45,28 @@ You may also provide a custom notification sound that will be used for all the n
 
 Users can modify the settings for notification channels, including behaviors such as vibration and alert sound. So if you'd like to know the settings a user has applied to your notification channels, Get the [**AN_NotificationChannel**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationChannel.html) object by calling either [**GetNotificationChannel()**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html#SA_Android_App_AN_NotificationManager_GetNotificationChannel_System_String_) or [**GetNotificationChannels()**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html#SA_Android_App_AN_NotificationManager_GetNotificationChannels)
 ```csharp
-    using SA.Android.OS;
-    using SA.Android.App;
-    ...
+using SA.Android.OS;
+using SA.Android.App;
+...
 
-    var channels = AN_NotificationManager.GetNotificationChannels();
-    foreach (var stsChannel in channels) {
-        PrintChannelInfo(stsChannel);
-    }
+var channels = AN_NotificationManager.GetNotificationChannels();
+foreach (var stsChannel in channels) {
+    PrintChannelInfo(stsChannel);
+}
 
-    string channelId = "my_channel_id";
-    channel = AN_NotificationManager.GetNotificationChannel(channelId);
-    if(channel == null) {
-       PrintChannelInfo(channel);
-    } 
+string channelId = "my_channel_id";
+channel = AN_NotificationManager.GetNotificationChannel(channelId);
+if(channel == null) {
+   PrintChannelInfo(channel);
+} 
 
-    ...
-    private void PrintChannelInfo(AN_NotificationChannel channel) {
-        Debug.Log("channel.Id: " + channel.Id);
-        Debug.Log("channel.Name: " + channel.Name);
-        Debug.Log("channel.Description: " + channel.Description);
-        Debug.Log("channel.Importance: " + channel.Importance);
-    }
+...
+private void PrintChannelInfo(AN_NotificationChannel channel) {
+    Debug.Log("channel.Id: " + channel.Id);
+    Debug.Log("channel.Name: " + channel.Name);
+    Debug.Log("channel.Description: " + channel.Description);
+    Debug.Log("channel.Importance: " + channel.Importance);
+}
 ```
 Then, if you detect a channel setting that you believe inhibits the intended behavior for your app, you can suggest the user change it and provide an action to open the channel settings (see the next section).
 
@@ -74,10 +74,10 @@ Then, if you detect a channel setting that you believe inhibits the intended beh
 
 You can delete notification channels by calling [**DeleteNotificationChannel()**](https://api.stansassets.com/android-native/SA.Android.App.AN_NotificationManager.html#SA_Android_App_AN_NotificationManager_DeleteNotificationChannel_System_String_). The following sample code demonstrates how to complete this process:
 ```csharp
-    using SA.Android.OS;
-    using SA.Android.App;
-    ...
+using SA.Android.OS;
+using SA.Android.App;
+...
 
-    string channelId = "my_channel_id";
-    AN_NotificationManager.DeleteNotificationChannel(channelId);
+string channelId = "my_channel_id";
+AN_NotificationManager.DeleteNotificationChannel(channelId);
 ```

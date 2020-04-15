@@ -20,57 +20,57 @@ To start using the snapshots API, your game must first obtain a [**AN_SnapshotsC
 
 Your app must specify the [**AN_Drive.SCOPE_APPFOLDER**](https://api.stansassets.com/android-native/SA.Android.GMS.Drive.AN_Drive.html#SA_Android_GMS_Drive_AN_Drive_SCOPE_APPFOLDER) scope when building the Google sign-in client. Here’s an example of how to do this in your Sign-in flow. Also, remember that you need to always do the Non-interactive sing-in when your app resumes. You can read more about it in [Android Games Sing-in guide.](https://github.com/StansAssets/com.stansassets.android-native/wiki/Android-Games-Sing-in)
 ```csharp
-    using SA.Android.GMS.Auth;
-    using SA.Android.GMS.Games;
-    using SA.Android.GMS.Drive;
-    ...
+using SA.Android.GMS.Auth;
+using SA.Android.GMS.Games;
+using SA.Android.GMS.Drive;
+...
 
-    private void SignInFlow() {
-        AN_Logger.Log("Play Services Sign In started....");
-        AN_GoogleSignInOptions.Builder builder = new AN_GoogleSignInOptions.Builder(AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN);
+private void SignInFlow() {
+    AN_Logger.Log("Play Services Sign In started....");
+    AN_GoogleSignInOptions.Builder builder = new AN_GoogleSignInOptions.Builder(AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN);
 
-        //Google play documentation syas that
-        // you don't need to use this, however, we recommend you still
-        // add those option to your Sing In builder. Some version of play service lib
-        // may retirn a signed account with all fileds empty if you will not add this.
-        // However according to the google documentation this step isn't required
-        // So the decision is up to you.
-        builder.RequestId();
-        builder.RequestEmail();
-        builder.RequestProfile();
+    //Google play documentation syas that
+    // you don't need to use this, however, we recommend you still
+    // add those option to your Sing In builder. Some version of play service lib
+    // may retirn a signed account with all fileds empty if you will not add this.
+    // However according to the google documentation this step isn't required
+    // So the decision is up to you.
+    builder.RequestId();
+    builder.RequestEmail();
+    builder.RequestProfile();
 
-        // Add the APPFOLDER scope for Snapshot support.
-        builder.RequestScope(AN_Drive.SCOPE_APPFOLDER);
+    // Add the APPFOLDER scope for Snapshot support.
+    builder.RequestScope(AN_Drive.SCOPE_APPFOLDER);
 
-        AN_GoogleSignInOptions gso = builder.Build();
-        AN_GoogleSignInClient client = AN_GoogleSignIn.GetClient(gso);
+    AN_GoogleSignInOptions gso = builder.Build();
+    AN_GoogleSignInClient client = AN_GoogleSignIn.GetClient(gso);
 
-        AN_Logger.Log("Let's try Silent SignIn first");
-        client.SilentSignIn((result) => {
-            if (result.IsSucceeded) {
-                AN_Logger.Log("SilentSignIn Succeeded");
-                UpdateUIWithAccount(result.Account);
-            } else {
+    AN_Logger.Log("Let's try Silent SignIn first");
+    client.SilentSignIn((result) => {
+        if (result.IsSucceeded) {
+            AN_Logger.Log("SilentSignIn Succeeded");
+            UpdateUIWithAccount(result.Account);
+        } else {
 
-                // Player will need to sign-in explicitly using via UI
+            // Player will need to sign-in explicitly using via UI
 
-                AN_Logger.Log("SilentSignIn Failed with code: " + result.Error.Code);
-                AN_Logger.Log("Starting the default Sign in flow");
+            AN_Logger.Log("SilentSignIn Failed with code: " + result.Error.Code);
+            AN_Logger.Log("Starting the default Sign in flow");
 
-                //Starting the interactive sign-in
-                client.SignIn((signInResult) => {
-                    AN_Logger.Log("Sign In StatusCode: " + signInResult.StatusCode);
-                    if (signInResult.IsSucceeded) {
-                        AN_Logger.Log("SignIn Succeeded");
-                        UpdateUIWithAccount(signInResult.Account);
-                    } else {
-                        AN_Logger.Log("SignIn filed: " + signInResult.Error.FullMessage);
-                    }
-                });
+            //Starting the interactive sign-in
+            client.SignIn((signInResult) => {
+                AN_Logger.Log("Sign In StatusCode: " + signInResult.StatusCode);
+                if (signInResult.IsSucceeded) {
+                    AN_Logger.Log("SignIn Succeeded");
+                    UpdateUIWithAccount(signInResult.Account);
+                } else {
+                    AN_Logger.Log("SignIn filed: " + signInResult.Error.FullMessage);
+                }
+            });
 
-            }
-        });
-    }
+        }
+    });
+}
 ```
 ### Displaying saved games
 
@@ -78,60 +78,60 @@ You can integrate the snapshots API wherever your game provides players with the
 
 Here’s an example of how to launch the default saved games selection UI:
 ```csharp
-    using SA.Android.GMS.Games;
-    ...
+using SA.Android.GMS.Games;
+...
 
-    var client = AN_Games.GetSnapshotsClient();
-    client.ShowSelectSnapshotIntent("Hello World!", (result) => {
+var client = AN_Games.GetSnapshotsClient();
+client.ShowSelectSnapshotIntent("Hello World!", (result) => {
 
-        if(result.IsSucceeded) {
-            switch (result.State) {
-                case AN_SnapshotUIResult.UserInteractionState.EXTRA_SNAPSHOT_METADATA:
-                    Debug.Log("User choosed to load the Snapshot");
-                    LoadSnapshot(result.Metadata);
-                    break;
-                case AN_SnapshotUIResult.UserInteractionState.EXTRA_SNAPSHOT_NEW:
-                    Debug.Log("User choosed to create the Snapshot");
-                    CreateSnapshot();
-                    break;
-            }
-        } else {
-            Debug.Log("Snapshots UI Failed: " + result.Error.FullMessage);
+    if(result.IsSucceeded) {
+        switch (result.State) {
+            case AN_SnapshotUIResult.UserInteractionState.EXTRA_SNAPSHOT_METADATA:
+                Debug.Log("User choosed to load the Snapshot");
+                LoadSnapshot(result.Metadata);
+                break;
+            case AN_SnapshotUIResult.UserInteractionState.EXTRA_SNAPSHOT_NEW:
+                Debug.Log("User choosed to create the Snapshot");
+                CreateSnapshot();
+                break;
         }
-    });
+    } else {
+        Debug.Log("Snapshots UI Failed: " + result.Error.FullMessage);
+    }
+});
 ```
 ### Loading Snapshots
 
 If instead of using the default Google Play UI, you would like to build your own snapshots in-game UI, you can load the snapshots metadata. See the snippet below:
 ```csharp
-    using SA.Android.GMS.Games;
-    ...
+using SA.Android.GMS.Games;
+...
 
-    var client = AN_Games.GetSnapshotsClient();
-    client.Load((result) => {
-        if(result.IsSucceeded) {
-            AN_Logger.Log("Load Snapshots Succeeded, count: " + result.Snapshots.Count);
-            foreach(var meta in result.Snapshots) {
-                PrintMeta(meta);
-            }
-        } else {
-            Debug.Log("Load Snapshots Failed: " + result.Error.FullMessage);
+var client = AN_Games.GetSnapshotsClient();
+client.Load((result) => {
+    if(result.IsSucceeded) {
+        AN_Logger.Log("Load Snapshots Succeeded, count: " + result.Snapshots.Count);
+        foreach(var meta in result.Snapshots) {
+            PrintMeta(meta);
         }
-    });
-
-    private void PrintMeta(AN_SnapshotMetadata meta) {
-        AN_Logger.Log("meta.CoverImageUri: " + meta.CoverImageUri);
-        AN_Logger.Log("meta.Title: " + meta.Title);
-        AN_Logger.Log("meta.Description: " + meta.Description);
-        AN_Logger.Log("meta.DeviceName: " + meta.DeviceName);
-        AN_Logger.Log("meta.PlayedTime: " + meta.PlayedTime);
-        AN_Logger.Log("meta.ProgressValue: " + meta.ProgressValue);
-        AN_Logger.Log("------------------------------------------------");
+    } else {
+        Debug.Log("Load Snapshots Failed: " + result.Error.FullMessage);
     }
+});
+
+private void PrintMeta(AN_SnapshotMetadata meta) {
+    AN_Logger.Log("meta.CoverImageUri: " + meta.CoverImageUri);
+    AN_Logger.Log("meta.Title: " + meta.Title);
+    AN_Logger.Log("meta.Description: " + meta.Description);
+    AN_Logger.Log("meta.DeviceName: " + meta.DeviceName);
+    AN_Logger.Log("meta.PlayedTime: " + meta.PlayedTime);
+    AN_Logger.Log("meta.ProgressValue: " + meta.ProgressValue);
+    AN_Logger.Log("------------------------------------------------");
+}
 ```
 As you may notice the [**AN_SnapshotMetadata**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotMetadata.html) object contains [**CoverImageUri**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotMetadata.html#SA_Android_GMS_Games_AN_SnapshotMetadata_CoverImageUri) property. The URL will be formatted similarly to the example below:
 
-    content://com.google.android.gms.games.background/images/b4d1b8fd/2956
+content://com.google.android.gms.games.background/images/b4d1b8fd/2956
 
 This means you can't use [UnityWebRequest](https://docs.unity3d.com/ScriptReference/Networking.UnityWebRequest.html) to download the image using such URL. Since google play stores all the images locally. In order to obtain an image that you can use in your game, you need to use [Image Manager](https://github.com/StansAssets/com.stansassets.android-native/wiki/Image-Manager#load-an-image-by-url).
 
@@ -145,59 +145,59 @@ To store content to a saved game:
 
 The following snippet shows how your game might commit changes to a saved game:
 ```csharp
-    using SA.Android.GMS.Games;
-    ...
+using SA.Android.GMS.Games;
+...
 
-    var client = AN_Games.GetSnapshotsClient();
+var client = AN_Games.GetSnapshotsClient();
 
-    bool createIfNotFound = true;
-    var conflictPolicy = AN_SnapshotsClient.ResolutionPolicy.LAST_KNOWN_GOOD;
+bool createIfNotFound = true;
+var conflictPolicy = AN_SnapshotsClient.ResolutionPolicy.LAST_KNOWN_GOOD;
 
-    client.Open(name, createIfNotFound, conflictPolicy, (result) => {
-        if(result.IsSucceeded) {
-            var resultData = result.Data;
-            if(resultData.IsConflict) {
-               //You can manually resolve conflict heer, it case conflictPolicy was set to MANUAL
-               return;
-            }
-
-            Debug.Log("We have a snapshot, reading data...");
-            AN_Snapshot snapshot = resultData.GetSnapshot();
-
-            byte[] data = snapshot.ReadFully();
-
-            long progress = snapshot.GetMetadata().ProgressValue;
-            long playedTime = snapshot.GetMetadata().PlayedTime;
-            string base64Text = Convert.ToBase64String(data);
-            Debug.Log("Snapshot data: " + base64Text);
-            Debug.Log("Snapshot progress: " + snapshot.GetMetadata().ProgressValue);
-            Debug.Log("Snapshot played time: " + snapshot.GetMetadata().PlayedTime);
-
-            Debug.Log("Writing data...");
-
-            string mydata = "My game data";
-            data = mydata.BytesFromBase64String();
-
-            snapshot.WriteBytes(data);
-
-            var changeBuilder = new AN_SnapshotMetadataChange.Builder();
-            changeBuilder.SetDescription("hello");
-            changeBuilder.SetProgressValue(progress + 10);
-            changeBuilder.SetPlayedTimeMillis(playedTime  + 1000);
-
-            AN_SnapshotMetadataChange changes = changeBuilder.Build();
-            client.CommitAndClose(snapshot, changes, (commitResult) => {
-                if (commitResult.IsSucceeded) {
-                    PrintMeta(commitResult.Metadata);
-                } else {
-                    Debug.Log("CommitAndClose Snapshots Failed: " + result.Error.FullMessage);
-                }
-            });
-
-        } else {
-            Debug.Log("Open Snapshots Failed: " + result.Error.FullMessage);
+client.Open(name, createIfNotFound, conflictPolicy, (result) => {
+    if(result.IsSucceeded) {
+        var resultData = result.Data;
+        if(resultData.IsConflict) {
+           //You can manually resolve conflict heer, it case conflictPolicy was set to MANUAL
+           return;
         }
-    });
+
+        Debug.Log("We have a snapshot, reading data...");
+        AN_Snapshot snapshot = resultData.GetSnapshot();
+
+        byte[] data = snapshot.ReadFully();
+
+        long progress = snapshot.GetMetadata().ProgressValue;
+        long playedTime = snapshot.GetMetadata().PlayedTime;
+        string base64Text = Convert.ToBase64String(data);
+        Debug.Log("Snapshot data: " + base64Text);
+        Debug.Log("Snapshot progress: " + snapshot.GetMetadata().ProgressValue);
+        Debug.Log("Snapshot played time: " + snapshot.GetMetadata().PlayedTime);
+
+        Debug.Log("Writing data...");
+
+        string mydata = "My game data";
+        data = mydata.BytesFromBase64String();
+
+        snapshot.WriteBytes(data);
+
+        var changeBuilder = new AN_SnapshotMetadataChange.Builder();
+        changeBuilder.SetDescription("hello");
+        changeBuilder.SetProgressValue(progress + 10);
+        changeBuilder.SetPlayedTimeMillis(playedTime  + 1000);
+
+        AN_SnapshotMetadataChange changes = changeBuilder.Build();
+        client.CommitAndClose(snapshot, changes, (commitResult) => {
+            if (commitResult.IsSucceeded) {
+                PrintMeta(commitResult.Metadata);
+            } else {
+                Debug.Log("CommitAndClose Snapshots Failed: " + result.Error.FullMessage);
+            }
+        });
+
+    } else {
+        Debug.Log("Open Snapshots Failed: " + result.Error.FullMessage);
+    }
+});
 ```
 If the player's device is not connected to a network when your app calls [**AN_SnapshotsClient.CommitAndClose()**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotsClient.html#SA_Android_GMS_Games_AN_SnapshotsClient_CommitAndClose_SA_Android_GMS_Games_AN_Snapshot_SA_Android_GMS_Games_AN_SnapshotMetadataChange_Action_SA_Android_GMS_Games_AN_SnapshotMetadataResult__), Google Play games services stores the saved game data locally on the device. Upon device re-connection, Google Play games services sync the locally cached saved game changes to Google's servers.
 
@@ -217,25 +217,25 @@ Android native does not support manual conflicts resolution so far. If for some 
 
 A user always can delete the game save if you present snapshots UI with the **allowDelete** parameter set to **true**. But using the Android Native API you can always manage snapshots yourself, or build a custom UI where the user may delete the saved game snapshot. The code example below ill demonstrate how you can delete the first snapshot in the list:
 ```csharp
-    using SA.Android.GMS.Games;
-    ...
+using SA.Android.GMS.Games;
+...
 
-    var client = AN_Games.GetSnapshotsClient();
-    client.Load((result) => {
-        if (result.IsSucceeded) {
-            if(result.Snapshots.Count == 0) {
-                SetResult(SA_TestResult.WithError("There are no spanpshot's. Can't test delete action"));
-                return;
+var client = AN_Games.GetSnapshotsClient();
+client.Load((result) => {
+    if (result.IsSucceeded) {
+        if(result.Snapshots.Count == 0) {
+            SetResult(SA_TestResult.WithError("There are no spanpshot's. Can't test delete action"));
+            return;
+        }
+
+        AN_SnapshotMetadata meta = result.Snapshots[0];
+        client.Delete(meta, (deleteResult) => {
+            if(deleteResult.IsSucceeded) {
+                AN_Logger.Log("deleteResult.SnapshotId: " + deleteResult.SnapshotId);
+            } else {
+                AN_Logger.Log(deleteResult.Error.FullMessage);
             }
-
-            AN_SnapshotMetadata meta = result.Snapshots[0];
-            client.Delete(meta, (deleteResult) => {
-                if(deleteResult.IsSucceeded) {
-                    AN_Logger.Log("deleteResult.SnapshotId: " + deleteResult.SnapshotId);
-                } else {
-                 	AN_Logger.Log(deleteResult.Error.FullMessage);
-                }
-            });
-        } 
-    });
+        });
+    } 
+});
 ```

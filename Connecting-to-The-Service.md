@@ -19,57 +19,57 @@ There is no point of making a long article of how to use a plugin, you can ready
 
 For example if, inside Google Documentation, you see service connection sample like this:
 ```csharp
-    private BillingClient billingClient;
-    ...
-    billingClient = BillingClient.newBuilder(activity).setListener(this).build();
-    billingClient.startConnection(new BillingClientStateListener() {
-        @Override
-        public void onBillingSetupFinished(BillingResult billingResult) {
-            if (billingResult.getResponseCode() == BillingResponse.OK) {
-                // The BillingClient is ready. You can query purchases here.
-            }
+private BillingClient billingClient;
+...
+billingClient = BillingClient.newBuilder(activity).setListener(this).build();
+billingClient.startConnection(new BillingClientStateListener() {
+    @Override
+    public void onBillingSetupFinished(BillingResult billingResult) {
+        if (billingResult.getResponseCode() == BillingResponse.OK) {
+            // The BillingClient is ready. You can query purchases here.
         }
-        @Override
-        public void onBillingServiceDisconnected() {
-            // Try to restart the connection on the next request to
-            // Google Play by calling the startConnection() method.
-        }
-    });
+    }
+    @Override
+    public void onBillingServiceDisconnected() {
+        // Try to restart the connection on the next request to
+        // Google Play by calling the startConnection() method.
+    }
+});
 ```
 The C# version would be:
 ```csharp
-    using SA.Android.Vending.BillingClient;
-    ...
+using SA.Android.Vending.BillingClient;
+...
 
-    public class BillingSample : AN_iBillingClientStateListener, AN_iPurchasesUpdatedListener
+public class BillingSample : AN_iBillingClientStateListener, AN_iPurchasesUpdatedListener
+{
+
+    private AN_BillingClient billingClient;
+
+    public void Connect()
     {
+        billingClient = AN_BillingClient.NewBuilder().SetListener(this).Build();
+        billingClient.StartConnection(this);
+    }
 
-        private AN_BillingClient billingClient;
-
-        public void Connect()
-        {
-            billingClient = AN_BillingClient.NewBuilder().SetListener(this).Build();
-            billingClient.StartConnection(this);
-        }
-
-        public void OnBillingSetupFinished(SA_iResult billingResult)
-        {
-            if (billingResult.IsSucceeded) {
-                // The BillingClient is ready. You can query purchases here.
-            }
-        }
-
-        public void OnBillingServiceDisconnected()
-        {
-            // Try to restart the connection on the next request to
-            // Google Play by calling the startConnection() method.
-        }
-
-        public void onPurchasesUpdated(SA_iResult billingResult, List<AN_Purchase> purchases)
-        {
-            //Handle Purchases
+    public void OnBillingSetupFinished(SA_iResult billingResult)
+    {
+        if (billingResult.IsSucceeded) {
+            // The BillingClient is ready. You can query purchases here.
         }
     }
+
+    public void OnBillingServiceDisconnected()
+    {
+        // Try to restart the connection on the next request to
+        // Google Play by calling the startConnection() method.
+    }
+
+    public void onPurchasesUpdated(SA_iResult billingResult, List<AN_Purchase> purchases)
+    {
+        //Handle Purchases
+    }
+}
 ```
 **Note:** This is an experimental way of documentation article.
 

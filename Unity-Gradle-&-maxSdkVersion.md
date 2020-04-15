@@ -2,27 +2,27 @@ I was working on some improvements for [Gallery API](https://github.com/StansAss
 
 The reason I was getting from the log was:
 ```csharp
-    Exception 'open failed: EACCES (Permission denied)' 
+Exception 'open failed: EACCES (Permission denied)' 
 ```
 Wich looks like I do not have proper permission to work with the external storage (I was trying to save an image to the device gallery). I was frustrated since I had following permissions I manifest + that API was working perfectly before.
 ```csharp
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 ```
 But since AndroidManifests are merged when you''re making an apk build, I was wondering if my permissions are 100% there. So I used an **aapt** to find out if I have permissions set in my apk.
 
 The **aapt** tool can be found inside android SDK build tools. In my case, it was located under
 
-    C:\Users\<User-name>\AppData\Local\Android\Sdk\build-tools\<version>\aapt.exe
+C:\Users\<User-name>\AppData\Local\Android\Sdk\build-tools\<version>\aapt.exe
 
 After using a command that will print all permissions form provided apk
 ```csharp
-    aapt d permissions <path-to-apk>
+aapt d permissions <path-to-apk>
 ```
 I found that my storage permissions look a bit weird:
 ```csharp
-    uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='18'
-    uses-permission: name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='18'
+uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='18'
+uses-permission: name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='18'
 ```
 So maxSdkVersion means, that this permission will only be requested with platforms that equal or bellow maxSdkVersion. Mine was above 18, so it's safe to say that it wasn't part of the app.
 
@@ -39,8 +39,8 @@ So I tried to use [Runtime Permissions](https://github.com/StansAssets/com.stans
 
 After a little bit more investigation, I found that I only have this issue when Unity build set to **Gradle**, If I build with **Internal**, there is no issue like this, and I my output from **aapt** looks like this:
 ```csharp
-    uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE'
-    uses-permission: name='android.permission.READ_EXTERNAL_STORAGE'
+uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE'
+uses-permission: name='android.permission.READ_EXTERNAL_STORAGE'
 ```
 And of course, API started to work again.
 
@@ -48,10 +48,10 @@ Make sense for me so far, It means that **maxSdkVersion** was simply removing th
 
 The next step was to try to add permission modifications like **tools:remove="android:maxSdkVersion"**
 ```csharp
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:remove="android:maxSdkVersion" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:remove="android:maxSdkVersion" />
 ```
 or **tools:node="replace"**
 ```csharp
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="replace"/>
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="replace"/>
 ```
 no luck so far.

@@ -17,26 +17,25 @@ and we want to assign a current signed player <span>avatar</span> image to it. S
 using SA.Android.GMS.Auth;
 using SA.Android.GMS.Common.Images;
 
-AN_PlayersClient client = AN_Games.GetPlayersClient();
-client.GetCurrentPlayer((result) => {
+var client = AN_Games.GetPlayersClient();
+client.GetCurrentPlayer(result => {
     if(result.IsSucceeded) {
-        AN_Player player = result.Data;
-        AN_Logger.Log("player.Id: " + player.Id);
-
+        var player = result.Data;
+        Debug.Log($"player.Id: {player.PlayerId}");
+        Debug.Log($"player.DisplayName: {player.DisplayName}");
+        Debug.Log($"player.HiResImageUri: {player.HiResImageUri}");
+        Debug.Log($"player.IconImageUri: {player.IconImageUri}");
+        Debug.Log($"player.HasIconImage: {player.HasIconImage}");
+        Debug.Log($"player.HasHiResImage: {player.HasHiResImage}");
         if (!player.HasHiResImage) {
-            var url = player.HiResImageUri;
-            AN_ImageManager manager = new AN_ImageManager();
-            manager.LoadImage(url, (imaheLoadResult) => {
-                if (imaheLoadResult.IsSucceeded) {
-                    m_userAvatar.texture = imaheLoadResult.Image;
-                } else {
-                    //Or you may want to assing some default texture here
-                    m_userAvatar.texture = null;
-                }
-            });
+             var url = player.HiResImageUri;
+             var manager = new AN_ImageManager();
+             manager.LoadImage(url, imaheLoadResult => {
+                  m_userAvatar.texture = imaheLoadResult.IsSucceeded ? imaheLoadResult.Image : null;
+             });
         }
     } else {
-        AN_Logger.Log("Failed to load Current Player " + result.Error.FullMessage);
+        Debug.LogError($"Failed to load Current Player {result.Error.FullMessage}");
     }
 });
 ```

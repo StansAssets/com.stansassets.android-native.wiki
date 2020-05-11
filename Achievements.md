@@ -50,7 +50,7 @@ using SA.Android.GMS.Games;
 
 string achievementId = "YOUR_AchievementId_HERE";
 client.RevealImmediate(achievementId, (result) => {
-    Debug.Log("Operation Succeeded: " + result.IsSucceeded);
+    Debug.Log($"Operation Succeeded: {result.IsSucceeded}");
 });
 ```
 ## Displaying achievements
@@ -120,19 +120,35 @@ client.Load(false, result => {
 ```
 #### AchievementState
 ```csharp
-public enum AchievementState 
-{
+public enum UM_AchievementState {
+    /// <summary>
+    /// Achievement is unlocked.
+    /// </summary>
     UNLOCKED = 0,
+
+    /// <summary>
+    /// Achievement is revealed.
+    /// </summary>
     REVEALED = 1,
-    HIDDEN = 2,
+
+    /// <summary>
+    /// Achievement is hidden.
+    /// </summary>
+    HIDDEN = 2
 }
 ```
 #### AchievementType
 ```csharp
-public enum AchievementType
-{
+public enum UM_AchievementType {
+    /// <summary>
+    /// Standard Achievement.
+    /// </summary>
     STANDARD = 0,
-    INCREMENTAL = 1,
+
+    /// <summary>
+    /// Incremental Achievement.
+    /// </summary>
+    INCREMENTAL = 1
 }
 ```
 As you may notice the [**AN_Achievement**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Achievement.html) object contains [**UnlockedImageUri**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Achievement.html#SA_Android_GMS_Games_AN_Achievement_UnlockedImageUri) property. The URL will be formatted similarly to the example below:

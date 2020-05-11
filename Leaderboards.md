@@ -20,29 +20,23 @@ You may also use the [**SubmitScoreImmediate**](https://api.stansassets.com/andr
 using SA.Android.GMS.Games;
 ...
 
-long score = 200;
-string scoreTag = "Tag";
-string leaderboardsId = "YOUR_LeaderboardsId_HERE";
-var leaderboards = AN_Games.GetLeaderboardsClient();
-leaderboards.SubmitScoreImmediate(leaderboardsId, score, scoreTag, (result) => {
-
-    if(result.IsSucceeded) {
-        var scoreSubmissionData = result.Data;
-        AN_Logger.Log("SubmitScoreImmediate completed");
-        AN_Logger.Log("scoreSubmissionData.PlayerId: " + scoreSubmissionData.PlayerId);
-        AN_Logger.Log("scoreSubmissionData.LeaderboardId: " + scoreSubmissionData.LeaderboardId);
-
-        foreach (AN_Leaderboard.TimeSpan span in (AN_Leaderboard.TimeSpan[])System.Enum.GetValues(typeof(AN_Leaderboard.TimeSpan))) {
-            var scoreSubmissionResult = scoreSubmissionData.GetScoreResult(span);
-            AN_Logger.Log("scoreSubmissionData.FormattedScore: " + scoreSubmissionResult.FormattedScore);
-            AN_Logger.Log("scoreSubmissionData.NewBest: " + scoreSubmissionResult.NewBest);
-            AN_Logger.Log("scoreSubmissionData.RawScore: " + scoreSubmissionResult.RawScore);
-            AN_Logger.Log("scoreSubmissionData.ScoreTag: " + scoreSubmissionResult.ScoreTag);
-        }
+ var leaderboards = AN_Games.GetLeaderboardsClient();
+ leaderboards.SubmitScoreImmediate(leaderboardId: leaderboardsId, score: 200, scoreTag: "Tag", callback: result => {
+     if(result.IsSucceeded) {
+         var scoreSubmissionData = result.Data;
+         Debug.Log("SubmitScoreImmediate completed");
+         Debug.Log($"scoreSubmissionData.PlayerId: {scoreSubmissionData.PlayerId}");
+         Debug.Log($"scoreSubmissionData.PlayerId: {scoreSubmissionData.LeaderboardId}");
+         foreach (var span in (AN_Leaderboard.TimeSpan[])System.Enum.GetValues(typeof(AN_Leaderboard.TimeSpan))) {
+             var scoreSubmissionResult = scoreSubmissionData.GetScoreResult(span);
+             Debug.Log($"scoreSubmissionData.FormattedScore: {scoreSubmissionResult.FormattedScore}");
+             Debug.Log($"scoreSubmissionData.NewBest: {scoreSubmissionResult.NewBest}");
+             Debug.Log($"scoreSubmissionData.RawScore: {scoreSubmissionResult.RawScore}");
+             Debug.Log($"scoreSubmissionData.ScoreTag: {scoreSubmissionResult.ScoreTag}");
+         }
     } else {
-        AN_Logger.Log("Failed to Submit Score Immediate " + result.Error.FullMessage);
+        Debug.Log($"Failed to Submit Score Immediate {result.Error.FullMessage}");
     }
-
 });
 ```
 ## Displaying a leaderboard

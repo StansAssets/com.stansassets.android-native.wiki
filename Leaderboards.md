@@ -35,7 +35,7 @@ using SA.Android.GMS.Games;
              Debug.Log($"scoreSubmissionData.ScoreTag: {scoreSubmissionResult.ScoreTag}");
          }
     } else {
-        Debug.Log($"Failed to Submit Score Immediate {result.Error.FullMessage}");
+        Debug.LogError($"Failed to Submit Score Immediate {result.Error.FullMessage}");
     }
 });
 ```
@@ -48,17 +48,16 @@ using SA.Android.GMS.Games;
 ...
 
 var leaderboards = AN_Games.GetLeaderboardsClient();
-leaderboards.GetAllLeaderboardsIntent((result) => {
+leaderboards.GetAllLeaderboardsIntent(result => {
     if (result.IsSucceeded) {
         var intent = result.Intent;
-        AN_ProxyActivity proxy = new AN_ProxyActivity();
-        proxy.StartActivityForResult(intent, (intentResult) => {
+        var proxy = new AN_ProxyActivity();
+        proxy.StartActivityForResult(intent, intentResult => {
             proxy.Finish();
-            //Note: you might want to check is user had sigend out with that UI
+            //TODO you might want to check is user had sigend out with that UI
         });
-
     } else {
-        Debug.Log("Failed to Get leaderboards Intent " + result.Error.FullMessage);
+        Debug.LogError($"Failed to Get leaderboards Intent {result.Error.FullMessage}");
     }
 });
 ```
@@ -84,42 +83,34 @@ using SA.Android.GMS.Games;
 ...
 
 var leaderboards = AN_Games.GetLeaderboardsClient();
-leaderboards.LoadLeaderboardMetadata(false, (result) => {
+leaderboards.LoadLeaderboardMetadata(false, result => {
     if (result.IsSucceeded) {
-        AN_Logger.Log("Load Leaderboards Metadata Succeeded, count: " + result.Leaderboards.Count);
-        PrintLeaderboardsInfo(result.Leaderboards);
-
+        Debug.Log($"Load Leaderboards Metadata Succeeded, count: {result.Leaderboards.Count}");
+        foreach (var leaderboard in result.Leaderboards) {
+            Debug.Log("------------------------------------------------");
+            Debug.Log($"leaderboard.LeaderboardId: {leaderboard.LeaderboardId}");
+            Debug.Log($"leaderboard.Description: {leaderboard.DisplayName}");
+            Debug.Log($"leaderboard.Name: {leaderboard.IconImageUri}");
+            Debug.Log($"leaderboard.UnlockedImageUri: {leaderboard.LeaderboardScoreOrder}");
+            Debug.Log($"leaderboard.Variants.Count: {leaderboard.Variants.Count}");
+            foreach (var variant in leaderboard.Variants) {
+                Debug.Log("***************************");
+                Debug.Log($"variant.Collection: {variant.Collection}");
+                Debug.Log($"variant.DisplayPlayerRank: {variant.DisplayPlayerRank}");
+                Debug.Log($"variant.DisplayPlayerScore: {variant.DisplayPlayerScore}");
+                Debug.Log($"variant.NumScores: {variant.NumScores}");
+                Debug.Log($"variant.PlayerRank: {variant.PlayerRank}");
+                Debug.Log($"variant.PlayerScoreTag: {variant.PlayerScoreTag}");
+                Debug.Log($"variant.RawPlayerScore: {variant.RawPlayerScore}");
+                Debug.Log($"variant.TimeSpan: {variant.TimeSpan}");
+                Debug.Log($"variant.HasPlayerInfo: {variant.HasPlayerInfo}");
+            }
+        }
     } else {
-        AN_Logger.Log("Load Leaderboards Failed: " + result.Error.FullMessage);
+        Debug.LogError($"Load Leaderboards Failed: {result.Error.FullMessage}");
     }
 });
 
-private void PrintLeaderboardsInfo(List<AN_Leaderboard> leaderboards) {
-    foreach (var leaderboard in leaderboards) {
-        AN_Logger.Log("------------------------------------------------");
-        AN_Logger.Log("leaderboard.LeaderboardId: " + leaderboard.LeaderboardId);
-        AN_Logger.Log("leaderboard.Description: " + leaderboard.DisplayName);
-        AN_Logger.Log("leaderboard.Name: " + leaderboard.IconImageUri);
-        AN_Logger.Log("leaderboard.UnlockedImageUri: " + leaderboard.LeaderboardScoreOrder);
-
-        AN_Logger.Log("leaderboard.Variants.Count: " + leaderboard.Variants.Count);
-
-        foreach (var variant in leaderboard.Variants) {
-            AN_Logger.Log("***************************");
-            AN_Logger.Log("variant.Collection: " + variant.Collection);
-            AN_Logger.Log("variant.DisplayPlayerRank: " + variant.DisplayPlayerRank);
-            AN_Logger.Log("variant.DisplayPlayerScore: " + variant.DisplayPlayerScore);
-            AN_Logger.Log("variant.NumScores: " + variant.NumScores);
-            AN_Logger.Log("variant.PlayerRank: " + variant.PlayerRank);
-            AN_Logger.Log("variant.PlayerScoreTag: " + variant.PlayerScoreTag);
-            AN_Logger.Log("variant.RawPlayerScore: " + variant.RawPlayerScore);
-            AN_Logger.Log("variant.TimeSpan: " + variant.TimeSpan);
-            AN_Logger.Log("variant.HasPlayerInfo: " + variant.HasPlayerInfo);
-
-        }
-    }
-    AN_Logger.Log("------------------------------------------------");
-}
 ```
 As you may notice the [**AN_Leaderboard**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Leaderboard.html) object contains [**IconImageUri**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_Leaderboard.html#SA_Android_GMS_Games_AN_Leaderboard_IconImageUri) property. The URL will be formatted similarly to the example below:
 

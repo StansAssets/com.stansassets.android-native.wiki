@@ -6,18 +6,18 @@ Before you begin to use any GMS API, you should consider checking if you can use
 ```csharp
 using SA.Android.GMS.Common;
 
-int responce =  AN_GoogleApiAvailability.IsGooglePlayServicesAvailable();
-if(responce == AN_ConnectionResult.SUCCESS) {
-    // All good you can use GMS API
-} else {
-    Debug.Log("Google Api not avaliable on current device, trying to resolve");
-    AN_GoogleApiAvailability.MakeGooglePlayServicesAvailable((result) => {
-        if(result.IsSucceeded) {
-           // Issue resolved you can use GMS API now
+int result = AN_GoogleApiAvailability.IsGooglePlayServicesAvailable();
+if (result != AN_ConnectionResult.SUCCESS) {
+    Debug.Log("Play Services does not available on this device. Resolving....");
+    AN_GoogleApiAvailability.MakeGooglePlayServicesAvailable(resolution => {
+        if (resolution.IsSucceeded) {
+            Debug.Log("Resolved! Play Services is available on this device");
         } else {
-           // Failed to resolve, all attempts to use GMS API on this device will fail
+            Debug.LogError($"Failed to resolve: {resolution.Error.Message}");
         }
     });
+} else {
+    Debug.Log("Play Services is available on this device");
 }
 ```
 ## Implementing player sign-in
@@ -51,22 +51,40 @@ The following code snippet shows how your app can perform silent sign-in:
 using SA.Android.GMS.Auth;
 ...
 
-AN_GoogleSignInOptions.Builder builder = new AN_GoogleSignInOptions.Builder(AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN);
+Debug.Log("Play Services Sign In started....");
+var builder = new AN_GoogleSignInOptions.Builder(AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN);
+//Google play documentation says that
+// you don't need to use this, however, we recommend you still
+// add those option to your Sing In builder. Some version of play service lib
+// may retirn a signed account with all fileds empty if you will not add this.
+// However according to the google documentation this step isn't required
+// So the decision is up to you.
 builder.RequestId();
 builder.RequestEmail();
 builder.RequestProfile();
-
-AN_GoogleSignInOptions gso = builder.Build();
-AN_GoogleSignInClient client = AN_GoogleSignIn.GetClient(gso);
-AN_Logger.Log("SignInNoSilent Start ");
-
-client.SilentSignIn((signInResult) => {
-    AN_Logger.Log("Sign In StatusCode: " + signInResult.StatusCode);
-    if (signInResult.IsSucceeded) {
-        AN_Logger.Log("SignIn Succeeded");
-        UpdateUIWithAccount(signInResult.Account);
+// Add the APPFOLDER scope for Snapshot support.
+builder.RequestScope(AN_Drive.SCOPE_APPFOLDER);
+var gso = builder.Build();
+Debug.Log("Let's try Silent SignIn first");
+var client = AN_GoogleSignIn.GetClient(gso);
+client.SilentSignIn(result => {
+    if (result.IsSucceeded) {
+        Debug.Log("SilentSignIn Succeeded");
+        UpdateUIWithAccount(result.Account);
     } else {
-        AN_Logger.Log("SignIn filed: " + signInResult.Error.FullMessage);
+        // Player will need to sign-in explicitly using via UI
+        Debug.Log($"SilentSignIn Failed with code: {result.Error.Code}");
+        Debug.Log("Starting the default Sign in flow");
+        //Starting the interactive sign-in
+        client.SignIn(signInResult => {
+            Debug.Log($"Sign In StatusCode: {signInResult.StatusCode}");
+            if (signInResult.IsSucceeded) {
+                Debug.Log("SignIn Succeeded");
+                UpdateUIWithAccount(signInResult.Account);
+            } else {
+                Debug.LogError($"SignIn failed: {signInResult.Error.FullMessage}");
+            }
+        });
     }
 });
 ```
@@ -80,30 +98,20 @@ As an example of how to perform the sign-in interactively, see the snippet below
 ```csharp
 using SA.Android.GMS.Auth;
 ...
-
-AN_GoogleSignInOptions.Builder builder = new AN_GoogleSignInOptions.Builder(AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN);
-
-//Google play documentation syas that
-// you don't need to use this, however, we recommend you still
-// add those option to your Sing In builder. Some version of play service lib
-// may retirn a signed account with all fileds empty if you will not add this.
-// However according to the google documentation this step isn't required
-// So the decision is up to you.
+var builder = new AN_GoogleSignInOptions.Builder(AN_GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN);
 builder.RequestId();
 builder.RequestEmail();
 builder.RequestProfile();
-
-AN_GoogleSignInOptions gso = builder.Build();
-AN_GoogleSignInClient client = AN_GoogleSignIn.GetClient(gso);
-
-AN_Logger.Log("Starting the default Sign in flow");
-client.SignIn((signInResult) => {
-    AN_Logger.Log("Sign In StatusCode: " + signInResult.StatusCode);
+var gso = builder.Build();
+var client = AN_GoogleSignIn.GetClient(gso);
+Debug.Log("SignInNoSilent Start");
+client.SignIn(signInResult => {
+    Debug.Log($"Sign In StatusCode: {signInResult.StatusCode}");
     if (signInResult.IsSucceeded) {
-        AN_Logger.Log("SignIn Succeeded");
+        Debug.Log("SignIn Succeeded");
         UpdateUIWithAccount(signInResult.Account);
     } else {
-        AN_Logger.Log("SignIn filed: " + signInResult.Error.FullMessage);
+        Debug.LogError($"SignIn filed: {signInResult.Error.FullMessage}");
     }
 });
 ```

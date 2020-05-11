@@ -62,17 +62,16 @@ using SA.Android.GMS.Games;
 ...
 
 var client = AN_Games.GetAchievementsClient();
-client.GetAchievementsIntent((result) => {
+client.GetAchievementsIntent(result => {
     if(result.IsSucceeded) {
         var intent = result.Intent;
-        AN_ProxyActivity proxy = new AN_ProxyActivity();
-        proxy.StartActivityForResult(intent, (intentResult) => {
+        var proxy = new AN_ProxyActivity();
+        proxy.StartActivityForResult(intent, intentResult => {
             proxy.Finish();
-            //TODO you might want to check is user had sigend out with that UI
+             //TODO you might want to check is user had sigend out with that UI
         });
-
     } else {
-        Debug.Log("Failed to Get Achievements Intent " + result.Error.FullMessage);
+         Debug.LogError($"Failed to Get Achievements Intent {result.Error.FullMessage}");
     }
 });
 ```
@@ -85,26 +84,39 @@ An example of the default achievements UI is shown below.
 If instead of using the default Google Play UI, you would like to build your own achievements in-game UI, you can load the achievements metadata. See the snippet below:
 ```csharp
 var client = AN_Games.GetAchievementsClient();
-client.Load(false, (result) => {       
+client.Load(false, result => {
     if (result.IsSucceeded) {
-        AN_Logger.Log("Load Achievements Succeeded, count: " + result.Achievements.Count);
+        Debug.Log($"Load Achievements Succeeded, count: {result.Achievements.Count}");
         foreach (var achievement in result.Achievements) {
-            AN_Logger.Log("------------------------------------------------");
-            AN_Logger.Log("achievement.AchievementId: " + achievement.AchievementId);
-            AN_Logger.Log("achievement.Description: " + achievement.Description);
-            AN_Logger.Log("achievement.Name: " + achievement.Name);
-            AN_Logger.Log("achievement.UnlockedImageUri: " + achievement.UnlockedImageUri);
-            AN_Logger.Log("achievement.CurrentSteps: " + achievement.CurrentSteps);
-            AN_Logger.Log("achievement.TotalSteps: " + achievement.TotalSteps);
-            AN_Logger.Log("achievement.Type: " + achievement.Type);
-            AN_Logger.Log("achievement.State: " + achievement.State);
+            Debug.Log("------------------------------------------------");
+            Debug.Log($"achievement.AchievementId: {achievement.AchievementId}");
+            Debug.Log($"achievement.Description: {achievement.Description}");
+            Debug.Log($"achievement.Name: {achievement.Name}");
+            Debug.Log($"achievement.UnlockedImageUri: {achievement.UnlockedImageUri}");
+            Debug.Log($"achievement.CurrentSteps: {achievement.CurrentSteps}");
+            Debug.Log($"achievement.TotalSteps: {achievement.TotalSteps}");
+            Debug.Log($"achievement.Type: {achievement.Type}");
+            Debug.Log($"achievement.Sate: {achievement.State}");
         }
-
-        AN_Logger.Log("------------------------------------------------");
-    } else {
-        Debug.Log("Load Achievements Failed: " + result.Error.FullMessage);
+        Debug.Log("------------------------------------------------");
     }
- });
+    else {
+        Debug.LogError($"Load Achievements Failed: {result.Error.FullMessage}");
+    }
+    foreach (var achievement in result.Achievements) {
+        if(achievement.Type == AN_Achievement.AchievementType.INCREMENTAL) {
+            client.Increment(achievement.AchievementId, 1);
+            continue;
+        }
+        if (achievement.State == AN_Achievement.AchievementState.HIDDEN) {
+             client.Reveal(achievement.AchievementId);
+             continue;
+        }
+        if (achievement.State != AN_Achievement.AchievementState.UNLOCKED) {
+             client.Unlock(achievement.AchievementId);
+        }
+    }
+});
 ```
 #### AchievementState
 ```csharp

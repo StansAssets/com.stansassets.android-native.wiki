@@ -82,8 +82,7 @@ using SA.Android.GMS.Games;
 ...
 
 var client = AN_Games.GetSnapshotsClient();
-client.ShowSelectSnapshotIntent("Hello World!", (result) => {
-
+client.ShowSelectSnapshotIntent("Hello World!", result => {
     if(result.IsSucceeded) {
         switch (result.State) {
             case AN_SnapshotUIResult.UserInteractionState.EXTRA_SNAPSHOT_METADATA:
@@ -96,7 +95,7 @@ client.ShowSelectSnapshotIntent("Hello World!", (result) => {
                 break;
         }
     } else {
-        Debug.Log("Snapshots UI Failed: " + result.Error.FullMessage);
+        Debug.LogError($"Snapshots UI Failed: {result.Error.FullMessage}");
     }
 });
 ```
@@ -110,24 +109,19 @@ using SA.Android.GMS.Games;
 var client = AN_Games.GetSnapshotsClient();
 client.Load((result) => {
     if(result.IsSucceeded) {
-        AN_Logger.Log("Load Snapshots Succeeded, count: " + result.Snapshots.Count);
+        Debug.Log($"Load Snapshots Succeeded, count: {result.Snapshots.Count}");
         foreach(var meta in result.Snapshots) {
-            PrintMeta(meta);
+            Debug.Log($"meta.CoverImageUri: {meta.CoverImageUri}");
+            Debug.Log($"meta.Title: {meta.Title}");
+            Debug.Log($"meta.Description: {meta.Description}");
+            Debug.Log($"meta.DeviceName: {meta.DeviceName}");
+            Debug.Log($"meta.PlayedTime: {meta.PlayedTime}");
+            Debug.Log($"meta.ProgressValue: {meta.ProgressValue}");
         }
     } else {
-        Debug.Log("Load Snapshots Failed: " + result.Error.FullMessage);
+        Debug.LogError($"Load Snapshots Failed: {result.Error.FullMessage}");
     }
 });
-
-private void PrintMeta(AN_SnapshotMetadata meta) {
-    AN_Logger.Log("meta.CoverImageUri: " + meta.CoverImageUri);
-    AN_Logger.Log("meta.Title: " + meta.Title);
-    AN_Logger.Log("meta.Description: " + meta.Description);
-    AN_Logger.Log("meta.DeviceName: " + meta.DeviceName);
-    AN_Logger.Log("meta.PlayedTime: " + meta.PlayedTime);
-    AN_Logger.Log("meta.ProgressValue: " + meta.ProgressValue);
-    AN_Logger.Log("------------------------------------------------");
-}
 ```
 As you may notice the [**AN_SnapshotMetadata**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotMetadata.html) object contains [**CoverImageUri**](https://api.stansassets.com/android-native/SA.Android.GMS.Games.AN_SnapshotMetadata.html#SA_Android_GMS_Games_AN_SnapshotMetadata_CoverImageUri) property. The URL will be formatted similarly to the example below:
 
@@ -149,53 +143,39 @@ using SA.Android.GMS.Games;
 ...
 
 var client = AN_Games.GetSnapshotsClient();
-
-bool createIfNotFound = true;
+var createIfNotFound = true;
 var conflictPolicy = AN_SnapshotsClient.ResolutionPolicy.LAST_KNOWN_GOOD;
-
-client.Open(name, createIfNotFound, conflictPolicy, (result) => {
+client.Open(name, createIfNotFound, conflictPolicy, result => {
     if(result.IsSucceeded) {
-        var resultData = result.Data;
-        if(resultData.IsConflict) {
-           //You can manually resolve conflict heer, it case conflictPolicy was set to MANUAL
-           return;
-        }
-
-        Debug.Log("We have a snapshot, reading data...");
-        AN_Snapshot snapshot = resultData.GetSnapshot();
-
+        Debug.Log("We have snapshot, reading data...");
+        var snapshot = result.Data.GetSnapshot();
         byte[] data = snapshot.ReadFully();
-
         long progress = snapshot.GetMetadata().ProgressValue;
-        long playedTime = snapshot.GetMetadata().PlayedTime;
-        string base64Text = Convert.ToBase64String(data);
-        Debug.Log("Snapshot data: " + base64Text);
-        Debug.Log("Snapshot progress: " + snapshot.GetMetadata().ProgressValue);
-        Debug.Log("Snapshot played time: " + snapshot.GetMetadata().PlayedTime);
-
+        var base64Text = Convert.ToBase64String(data);
+        Debug.Log($"Snapshot data: {base64Text}");
+        Debug.Log($"Snapshot progress: {snapshot.GetMetadata().ProgressValue}");
+        Debug.Log($"Snapshot played time: {snapshot.GetMetadata().PlayedTime}");
         Debug.Log("Writing data...");
-
-        string mydata = "My game data";
-        data = mydata.BytesFromBase64String();
-
+        var mydata = "My game data";
+        data = mydata.ToBytes();
         snapshot.WriteBytes(data);
-
-        var changeBuilder = new AN_SnapshotMetadataChange.Builder();
-        changeBuilder.SetDescription("hello");
-        changeBuilder.SetProgressValue(progress + 10);
-        changeBuilder.SetPlayedTimeMillis(playedTime  + 1000);
-
-        AN_SnapshotMetadataChange changes = changeBuilder.Build();
-        client.CommitAndClose(snapshot, changes, (commitResult) => {
-            if (commitResult.IsSucceeded) {
-                PrintMeta(commitResult.Metadata);
-            } else {
-                Debug.Log("CommitAndClose Snapshots Failed: " + result.Error.FullMessage);
-            }
+        SA_ScreenUtil.TakeScreenshot(512, screenshot => {
+            var changeBuilder = new AN_SnapshotMetadataChange.Builder();
+            changeBuilder.SetDescription("Hello Description");
+            changeBuilder.SetPlayedTimeMillis(10000);
+            changeBuilder.SetProgressValue(progress + 1);
+            changeBuilder.SetCoverImage(screenshot);
+            AN_SnapshotMetadataChange changes = changeBuilder.Build();
+            client.CommitAndClose(snapshot, changes, commitResult => {
+                if (commitResult.IsSucceeded) {
+                    PrintMeta(commitResult.Metadata);
+                } else {
+                    Debug.Log("CommitAndClose Snapshots Failed: " + result.Error.FullMessage);
+                }
+            });
         });
-
     } else {
-        Debug.Log("Open Snapshots Failed: " + result.Error.FullMessage);
+        Debug.LogError($"Open Snapshots Failed: {result.Error.FullMessage}");
     }
 });
 ```
@@ -221,19 +201,18 @@ using SA.Android.GMS.Games;
 ...
 
 var client = AN_Games.GetSnapshotsClient();
-client.Load((result) => {
+client.Load(result => {
     if (result.IsSucceeded) {
         if(result.Snapshots.Count == 0) {
-            SetResult(SA_TestResult.WithError("There are no spanpshot's. Can't test delete action"));
+            Debug.LogError("There are no spanpshot's. Can't test delete action");
             return;
         }
-
         AN_SnapshotMetadata meta = result.Snapshots[0];
-        client.Delete(meta, (deleteResult) => {
+        client.Delete(meta, deleteResult => {
             if(deleteResult.IsSucceeded) {
-                AN_Logger.Log("deleteResult.SnapshotId: " + deleteResult.SnapshotId);
+                Debug.Log($"deleteResult.SnapshotId: {deleteResult.SnapshotId}");
             } else {
-                AN_Logger.Log(deleteResult.Error.FullMessage);
+                Debug.LogError($"Delete Snapshots Failed: {deleteResult.Error.FullMessage}")
             }
         });
     } 

@@ -126,20 +126,25 @@ The [**AN_GoogleSignInAccount**](https://api.stansassets.com/android-native/SA.A
 using SA.Android.GMS.Games;
 ...
 
-AN_PlayersClient client = AN_Games.GetPlayersClient();
-client.GetCurrentPlayer((result) => {
+var client = AN_Games.GetPlayersClient();
+client.GetCurrentPlayer(result => {
     if(result.IsSucceeded) {
-        AN_Player player = result.Data;
-        //Printing player info:
-        AN_Logger.Log("player.Id: " + player.Id);
-        AN_Logger.Log("player.Title: " + player.Title);
-        AN_Logger.Log("player.DisplayName: " + player.DisplayName);
-        AN_Logger.Log("player.HiResImageUri: " + player.HiResImageUri);
-        AN_Logger.Log("player.IconImageUri: " + player.IconImageUri);
-        AN_Logger.Log("player.HasIconImage: " + player.HasIconImage);
-        AN_Logger.Log("player.HasHiResImage: " + player.HasHiResImage);
+        var player = result.Data;
+        Debug.Log($"player.Id: {player.PlayerId}");
+        Debug.Log($"player.DisplayName: {player.DisplayName}");
+        Debug.Log($"player.HiResImageUri: {player.HiResImageUri}");
+        Debug.Log($"player.IconImageUri: {player.IconImageUri}");
+        Debug.Log($"player.HasIconImage: {player.HasIconImage}");
+        Debug.Log($"player.HasHiResImage: {player.HasHiResImage}");
+        if (!player.HasHiResImage) {
+             var url = player.HiResImageUri;
+             var manager = new AN_ImageManager();
+             manager.LoadImage(url, imaheLoadResult => {
+                 m_userAvatar.texture = imaheLoadResult.IsSucceeded ? imaheLoadResult.Image : null;
+             });
+        }
     } else {
-        AN_Logger.Log("Failed to load Current Player " + result.Error.FullMessage);
+        Debug.LogError($"Failed to load Current Player {result.Error.FullMessage}");
     }
 });
 ```

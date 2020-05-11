@@ -133,32 +133,28 @@ Let's, for example, use the [**LoadTopScores**](https://api.stansassets.com/andr
 using SA.Android.GMS.Games;
 ...
 
-int maxResults = 20;
-string leaderboardsId = "YOUR_LeaderboardsId_HERE";
 var leaderboards = AN_Games.GetLeaderboardsClient();
-leaderboards.LoadTopScores(leaderboardsId, maxResults, (result) => {
-
+leaderboards.LoadTopScores(leaderboardId: leaderboardsId, maxResults: 20, callback: result => {
     if(result.IsSucceeded) {
         var scores = result.Data;
         var buffer = scores.Scores;
-        AN_Logger.Log("scores.Leaderboard.DisplayName: " + scores.Leaderboard.DisplayName);
-        AN_Logger.Log("Loaded scores Count: " + buffer.Scores.Count);
-
+        Debug.Log($"scores.Leaderboard.DisplayName: {scores.Leaderboard.DisplayName}");
+        Debug.Log($"Loaded scores Count: {buffer.Scores.Count}");
         foreach (var score in buffer.Scores) {
-            AN_Logger.Log("score.DisplayRank: " + score.DisplayRank);
-            AN_Logger.Log("score.DisplayScore: " + score.DisplayScore);
-            AN_Logger.Log("score.Rank: " + score.Rank);
-            AN_Logger.Log("score.RawScore: " + score.RawScore);
-            AN_Logger.Log("score.ScoreHolder: " + score.ScoreHolder);
-            AN_Logger.Log("score.ScoreHolderDisplayName: " + score.ScoreHolderDisplayName);
-            AN_Logger.Log("score.ScoreHolderIconImageUri: " + score.ScoreHolderIconImageUri);
-            AN_Logger.Log("score.ScoreHolderHiResImageUri: " + score.ScoreHolderHiResImageUri);
-            AN_Logger.Log("score.ScoreTag: " + score.ScoreTag);
-            AN_Logger.Log("score.TimestampMillis: " + score.TimestampMillis);
-            AN_Logger.Log("------------------------------------------------");
+            Debug.Log($"score.DisplayRank: {score.DisplayRank}");
+            Debug.Log($"score.DisplayScore: {score.DisplayScore}");
+            Debug.Log($"score.Rank: {score.Rank}");
+            Debug.Log($"score.RawScore: {score.RawScore}");
+            Debug.Log($"score.ScoreHolder: {score.ScoreHolder}");
+            Debug.Log($"score.ScoreHolderDisplayName: {score.ScoreHolderDisplayName}");
+            Debug.Log($"score.ScoreHolderIconImageUri: {score.ScoreHolderIconImageUri}");
+            Debug.Log($"score.ScoreHolderHiResImageUri: {score.ScoreHolderHiResImageUri}");
+            Debug.Log($"score.ScoreTag: {score.ScoreTag}");
+            Debug.Log($"score.TimestampMillis: {score.TimestampMillis}");
+            Debug.Log("------------------------------------------------");
         }
     } else {
-        AN_Logger.Log("Failed to Load Top Scores " + result.Error.FullMessage);
+        Debug.LogError("Failed to Load Top Scores " + result.Error.FullMessage);
     }
 });
 ```

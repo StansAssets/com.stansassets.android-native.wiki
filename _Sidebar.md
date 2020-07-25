@@ -42,6 +42,7 @@
 * [Achievements](https://github.com/StansAssets/com.stansassets.android-native/wiki/Achievements)
 * [Saved Games](https://github.com/StansAssets/com.stansassets.android-native/wiki/Saved-Games)
 * [Image Manager](https://github.com/StansAssets/com.stansassets.android-native/wiki/Image-Manager)
+* [Settings Intent](https://github.com/StansAssets/com.stansassets.android-native/wiki/Android-Games-Settings-Intent)
 
 #### Social
 

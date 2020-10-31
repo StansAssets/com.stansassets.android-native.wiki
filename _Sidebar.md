@@ -9,6 +9,7 @@
 #### Application
 
 * [Build Info](https://github.com/StansAssets/com.stansassets.android-native/wiki/Build-Info)
+* [Dark Mode](https://github.com/StansAssets/com.stansassets.android-native/wiki/Dark-Mode-(Theme))
 * [Package Info](https://github.com/StansAssets/com.stansassets.android-native/wiki/Package-Info)
 * [Runtime Permissions](https://github.com/StansAssets/com.stansassets.android-native/wiki/Runtime-Permissions)
 * [Run External App](https://github.com/StansAssets/com.stansassets.android-native/wiki/Run-External-App)

@@ -8,16 +8,22 @@ using SA.Android.App;
 using SA.Android.Content.Res;
 ...
 
+// Only supported from android 10.0 (api 29)
+if (AN_Build.VERSION.SDK_INT < AN_Build.VERSION_CODES.Q) {
+    Debug.Log("Not supported")
+    return;
+}
+
 var configuration = AN_MainActivity.Instance.GetResources().GetConfiguration();
 var currentNightMode =  configuration.UIMode & AN_Configuration.UI_MODE_NIGHT_MASK;
 switch (currentNightMode) {
     case AN_Configuration.UI_MODE_NIGHT_NO:
         // Night mode is not active, we're using the light theme
-        UM_DialogsUtility.ShowNotification("Night mode is not active, we're using the light theme");
+        Debug.Log("Night mode is not active, we're using the light theme");
         break;
     case AN_Configuration.UI_MODE_NIGHT_YES:
         // Night mode is active, we're using dark theme
-        UM_DialogsUtility.ShowNotification("Night mode is active, we're using dark theme");
+        Debug.Log("Night mode is active, we're using dark theme");
         break;
 }
 ```

@@ -16,7 +16,7 @@ Nex, Check the certificate fingerprint for the built APK
 
 1.  Find your certificate file and obtain its SHA1 fingerprint. To obtain the SHA1 fingerprint, run this command:
 
-    keytool -exportcert -alias your-key-name -keystore /path/to/your/keystore/file -list -v
+    `keytool -exportcert -alias your-key-name -keystore /path/to/your/keystore/file -list -v`
 
 2.  Take note of the sequence of hexadecimal digits labeled `SHA1:` in the output. That is your certificate's fingerprint.
 

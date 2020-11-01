@@ -23,3 +23,33 @@ After that, click the "Set Game Resource" button and paste the game resources in
 
 ### AN_GamesIds Code Generation
 For your convenience when you set the Resources you can see what values do you have inside using plugin UI:
+<img width="598" alt="GC_Sample_-_NativePluginsUnityProject_-_Android_-_Unity_2019_4_11f1__Metal_" src="https://user-images.githubusercontent.com/12031497/97817863-afd4b100-1ca7-11eb-99b1-1bf572a3c624.png">
+
+You can also press the **Generate AN_GamesIds.cs file** which will generate the `AN_GamesIds.cs` file in your project that would look similar to:
+
+```csharp
+namespace SA.Android.GMS.CodeGen
+{
+    public static class AN_GamesIds
+    {
+        public const string AppId = "721571874513";
+
+        public static class Achievements
+        {
+            public const string GrandPlayer = "CgkI0Y2kiIAVEAIQAg";
+            public const string ProApiUser = "CgkI0Y2kiIAVEAIQAw";
+            public const string GameMaster = "CgkI0Y2kiIAVEAIQBA";
+            public const string GreenDroid = "CgkI0Y2kiIAVEAIQBQ";
+            public const string Achievement5 = "CgkI0Y2kiIAVEAIQBg";
+            public const string SuperLongIncemental = "CgkI0Y2kiIAVEAIQCQ";
+            public const string DraftAchieve = "CgkI0Y2kiIAVEAIQDQ";
+        }
+
+        public static class Leaderboards
+        {
+            public const string BestApiUsers = "CgkI0Y2kiIAVEAIQBw";
+            public const string BestTime = "CgkI0Y2kiIAVEAIQCA";
+        }
+    }
+}
+```

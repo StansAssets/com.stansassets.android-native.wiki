@@ -2,6 +2,11 @@ To use the API, you must first [configure your game](https://developers.google.c
 
 If you intend to use real-time or turn-based multiplayer in your game, remember to activate those features in the Google Play Developer Console when creating your application instances.
 
+### Enable API
+Make sure that Google play API is enabled under the Android Native services.
+
+![GettingStarted4](https://user-images.githubusercontent.com/63166821/78920089-8bab4b80-7a9b-11ea-86bf-84a0dea2ecc7.jpg)
+
 ### Copy the game resources from the console
 
 Once you configure at least one resource (event, achievement, or leaderboard), copy the resource configuration from the Google Play Developer Console, and paste it into the setup configuration in Unity. To get the resources go to the Achievements tab, then click on **"Get resources"** on the bottom of the list.
@@ -16,6 +21,5 @@ After that, click the "Set Game Resource" button and paste the game resources in
 
 ![GettingStarted3](https://user-images.githubusercontent.com/63166821/78920092-8cdc7880-7a9b-11ea-9477-f7ca8e07e5ac.jpg)
 
-Once your game is fully configured with Google Play Console, you can now start using the google play API. Also, make sure that Google play API is enabled under the Android Native services.
-
-![GettingStarted4](https://user-images.githubusercontent.com/63166821/78920089-8bab4b80-7a9b-11ea-86bf-84a0dea2ecc7.jpg)
+### AN_GamesIds Code Generation
+For your convenience when you set the Resources you can see what values do you have inside using plugin UI:

@@ -9,17 +9,28 @@ AN_WheelPickerDialog picker = new AN_WheelPickerDialog(m_Values);
 ```
 Then just call [`Show()`](https://api.stansassets.com/android-native/SA.Android.App.AN_WheelPickerDialog.html#SA_Android_App_AN_WheelPickerDialog_Show_Action_SA_Android_App_AN_WheelPickerResult__) to show your picker:
 ```csharp
-picker.Show((pickerResult) =>
+picker.Show(result =>
 {
-    UM_WheelPickerResult result;
-    if(pickerResult.IsSucceeded)
+    if (result.HasError)
     {
-        var pickerValue = pickerResult.Value;
-        result = new UM_WheelPickerResult(pickerValue);
+        Debug.Log($"Error: {result.Error.FullMessage}");
     }
     else
     {
-        result = new UM_WheelPickerResult(pickerResult.Error);
+        switch (result.State)
+        {
+            case AN_WheelPickerState.InProgress:
+                Debug.Log($"User in progress, current picked value: {result.Value}");
+                break;
+            case AN_WheelPickerState.Done:
+                UM_DialogsUtility.ShowNotification($"User picked item: {result.Value}");
+                break;
+            case AN_WheelPickerState.Canceled:
+                UM_DialogsUtility.ShowNotification($"User canceled picker dialog.");
+                break;
+            default:
+                throw new ArgumentOutOfRangeException();
+        }
     }
 });
 ```

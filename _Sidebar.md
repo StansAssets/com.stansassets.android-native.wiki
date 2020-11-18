@@ -2,7 +2,7 @@
 
 * [How to use](https://github.com/StansAssets/com.stansassets.android-native/wiki/How-to-use-Android-Native-Pro)
 * [Compatibility](https://github.com/StansAssets/com.stansassets.android-native/wiki/Compatibility)
-* [Unity Jar Resolver](https://github.com/StansAssets/com.stansassets.android-native/wiki/Unity-Jar-Resolver)
+* [Unity Jar Resolver (EDM4U)](https://github.com/StansAssets/com.stansassets.android-native/wiki/Unity-Jar-Resolver-(EDM4U))
 * [Settings](https://github.com/StansAssets/com.stansassets.android-native/wiki/Settings)
 * [Preferred Images Storage](https://github.com/StansAssets/com.stansassets.android-native/wiki/Preferred-Images-Storage)
 

@@ -12,9 +12,12 @@ WTF Logging. On some Android devices, Log.d or Log.e methods will not print anyt
 
 ### Environment Management
 
-**Auto Manifest Managment.** The Android Native plugin will alter manifest automatically for your convenience. But in case you want to do it manually, you may untogle the checkbox below.
+**Auto Manifest Management.** The Android Native plugin will alter manifest automatically for your convenience. But in case you want to do it manually, you can always switch this behavior to "disbaled".
+
 
 The plugin manifest is located under _Assets/Plugins/StansAssets/NativePlugins/AndroidNativePro/Android/Core/an_library.bundle/AndroidManifest.xml_
+
+<img width="748" alt="Untitled_-_NativePluginsUnityProject_-_Android_-_Unity_2019_4_15f1__PREVIEW_PACKAGES_IN_USE___Metal_" src="https://user-images.githubusercontent.com/12031497/101239509-a5676600-36f0-11eb-9331-2cb2d55b4bb3.png">
 
 **Unity Jar Resolver.** The Android Resolver plugin will download and integrate Android library dependencies and handle any conflicts between plugins that share the same dependencies. The Resolver is an additional third-paty plugin. You need to download, install and configure it Before Android Native will able to rely on this plugin and disable internal libraries. [More about Jar Resolver.](https://github.com/StansAssets/com.stansassets.android-native/wiki/Unity-Jar-Resolver)
 

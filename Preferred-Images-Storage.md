@@ -23,6 +23,9 @@ When force internal storage is chosen plugin will only be saving images to the i
 *   You will able to remove `WRITE_EXTERNAL_STORAGE` & `READ_EXTERNAL_STORAGE` permissions
 *   Devices that do not have internal storage or have not enough space will not able to save an image internally.
 
+<img width="570" alt="Untitled_-_NativePluginsUnityProject_-_iOS_-_Unity_2019_4_15f1__PREVIEW_PACKAGES_IN_USE___Metal_" src="https://user-images.githubusercontent.com/12031497/101239780-114ace00-36f3-11eb-8ded-8437b0b59d1b.png">
+
+
 ## External storage
 
 Every Android device supports a shared "external storage" space that you can use to save files. This space is called external because it's not guaranteed to be accessible—it is a storage space that users can mount to a computer as an external storage device, and it might even be physically removable (such as an SD card). Files saved to the external storage are world-readable and can be modified by the user when they enable USB mass storage to transfer files on a computer.

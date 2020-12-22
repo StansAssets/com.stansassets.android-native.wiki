@@ -87,3 +87,4 @@
 * [Firebase & CocoaPods Issue](https://github.com/StansAssets/com.stansassets.android-native/wiki/Firebase-&-CocoaPods-Issue)
 * [Android Sign In issues](https://github.com/StansAssets/com.stansassets.android-native/wiki/Android-Sign-In-issues)
 * [Proguard](https://github.com/StansAssets/com.stansassets.android-native/wiki/Proguard)
+* [EDM4U (PlayService Resolver)](https://github.com/StansAssets/com.stansassets.android-native/wiki/External-Dependencies-Manager-Resolve-Could-not-initialize-class-org.codehaus.groovy.vmplugin.v7.Java7)

@@ -22,6 +22,7 @@
 * [Settings Page](https://github.com/StansAssets/com.stansassets.android-native/wiki/Settings-Page)
 * [Media Player](https://github.com/StansAssets/com.stansassets.android-native/wiki/Media-Player)
 * [Date Picker Dialog](https://github.com/StansAssets/com.stansassets.android-native/wiki/Date-Picker-Dialog)
+* [Time Picker Dialog](https://github.com/StansAssets/com.stansassets.android-native/wiki/Time-Picker-Dialog)
 * [Locale](https://github.com/StansAssets/com.stansassets.android-native/wiki/Locale)
 * [Wheel Picker Dialog](https://github.com/StansAssets/com.stansassets.android-native/wiki/Wheel-Picker-Dialog)
 
